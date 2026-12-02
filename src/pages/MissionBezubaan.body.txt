@@ -1,0 +1,222 @@
+﻿<div className="mission-bezubaan">
+        <section className="tax-box">
+          <h1>Mission Bezubaan</h1>
+        </section>
+
+        <MissionHero mission="bezubaan" />
+
+        <MissionDonate mission="bezubaan" />
+        <BankDetails />
+
+        <section className="hero-section">
+          <div className="hero-content">
+            <div className="hero-left">
+              <span className="mini-title">Mission Bezubaan</span>
+              <h1>
+                Be Their <span>Voice</span><br />
+                Feed & Protect Street Animals
+              </h1>
+              <p>
+                Mission Bezubaan by Being Sevak Charitable Trust supports stray animals with food,
+                care, shelter and compassion. Every paw deserves love, safety and a better tomorrow.
+              </p>
+              <div className="hero-buttons">
+                <a href="#donate" className="primary-btn">Donate Now</a>
+              </div>
+            </div>
+            <div className="hero-right">
+              <div className="image-box">
+                <img src="/images/b1.png" alt="Dog" />
+                <div className="floating-card card1">
+                  <h3>5000+</h3>
+                  <p>Animals Fed</p>
+                </div>
+                <div className="floating-card card2">
+                  <h3>24/7</h3>
+                  <p>Care Support</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="about-section" id="about">
+          <div className="about-image">
+            <img src="/images/b2.jpg" alt="Animals" />
+          </div>
+          <div className="about-content">
+            <span className="mini-title">About Bezubaan</span>
+            <h2>Compassion For Every <span>Silent Soul</span></h2>
+            <p>
+              Mission Bezubaan works to provide nutrition, safety and medical support for stray animals
+              living on streets. Our goal is to create a kinder and more caring world for voiceless companions.
+            </p>
+            <div className="about-grid">
+              <div className="about-box">
+                <h3>ðŸ¾ Daily Feeding</h3>
+                <p>Nutritious meals for hungry street animals.</p>
+              </div>
+              <div className="about-box">
+                <h3>â¤ï¸ Medical Care</h3>
+                <p>Emergency treatment and healthcare support.</p>
+              </div>
+              <div className="about-box">
+                <h3>ðŸš‘ Rescue Support</h3>
+                <p>Helping injured and abandoned animals.</p>
+              </div>
+              <div className="about-box">
+                <h3>ðŸ  Safe Shelter</h3>
+                <p>Providing warmth, care and protection.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="impact-section" id="impact">
+          <div className="impact-wrapper">
+            <div className="impact-content">
+              <span>Our Impact</span>
+              <h2>How We Help Street Animals</h2>
+              <p>
+                Through dedicated feeding drives, rescue missions and community awareness, Mission Bezubaan
+                is making a real difference in the lives of thousands of stray animals across India.
+              </p>
+              <div className="impact-stats">
+                <div><h3>10K+</h3><p>Meals Served</p></div>
+                <div><h3>1000+</h3><p>Animals Helped</p></div>
+                <div><h3>50+</h3><p>Rescue Drives</p></div>
+                <div><h3>24/7</h3><p>Care Support</p></div>
+              </div>
+            </div>
+            <div className="impact-image">
+              <img src="/images/b3.jpg" alt="Impact" />
+            </div>
+          </div>
+        </section>
+
+        <section className="pawzen-wrap">
+          <div className="pawzen-container">
+            <div className="pawzen-image-side">
+              <div className="pawzen-main-image">
+                <img src="/images/dog1.jpeg" alt="Paw Care Center" />
+              </div>
+              <div className="pawzen-gallery-row">
+                <img src="/images/b4.jpg" alt="Gallery 1" />
+                <img src="/images/b5.jpg" alt="Gallery 2" />
+                <img src="/images/b6.jpg" alt="Gallery 3" />
+              </div>
+            </div>
+            <div className="pawzen-content-side">
+              <span className="pawzen-mini-title">Paw Care Center</span>
+              <h2>We Have Opened A Dedicated Paw Care Center</h2>
+              <p>
+                We have opened a dedicated Paw Care Center in Goregaon to support and protect stray dogs in need.
+                Our center provides safe shelter, food, and proper care for abandoned and homeless dogs.
+              </p>
+              <p>
+                Through this initiative, we aim to create a compassionate space where every stray dog
+                gets love, protection, and a second chance at life.
+              </p>
+              <div className="pawzen-feature-grid">
+                <div className="pawzen-feature-card"><h3>Shelter Support</h3><span>Safe space for stray dogs</span></div>
+                <div className="pawzen-feature-card"><h3>Medical Care</h3><span>Treatment for injured dogs</span></div>
+                <div className="pawzen-feature-card"><h3>Daily Feeding</h3><span>Food & regular care support</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="about-section">
+          <div className="about-content">
+            <span className="mini-title">Spreading Care Across The Streets</span>
+            <h2>Helping Animals <span>With Love & Compassion</span></h2>
+            <p>
+              Through continuous feeding drives and rescue efforts, Mission Bezubaan is creating hope
+              and comfort for thousands of stray animals across communities.
+            </p>
+            <div className="about-grid">
+              <div className="about-box">
+                <h3>ðŸ• Food Distribution</h3>
+                <p>We regularly distribute food and water to hungry animals.</p>
+              </div>
+              <div className="about-box">
+                <h3>ðŸ¥ Rescue Activities</h3>
+                <p>Our team rescues injured and helpless animals.</p>
+              </div>
+              <div className="about-box">
+                <h3>ðŸ’• Care & Awareness</h3>
+                <p>We encourage kindness towards animals in communities.</p>
+              </div>
+              <div className="about-box">
+                <h3>ðŸ¡ Shelter Support</h3>
+                <p>Providing safe homes for abandoned animals.</p>
+              </div>
+            </div>
+          </div>
+          <div className="about-image">
+            <img src="/images/b7.jpeg" alt="Impact" />
+          </div>
+        </section>
+
+        <section className="gallery-section">
+          <div className="gallery-title">
+            <span>Gallery</span>
+            <h2>Moments Of Love & Care</h2>
+          </div>
+          <div className="gallery-grid">
+            <div className="gallery-card"><img src="/images/b2.jpg" alt="Gallery 1" /></div>
+            <div className="gallery-card"><img src="/images/b3.jpg" alt="Gallery 2" /></div>
+            <div className="gallery-card"><img src="/images/b4.jpg" alt="Gallery 3" /></div>
+            <div className="gallery-card"><img src="/images/b5.jpg" alt="Gallery 4" /></div>
+            <div className="gallery-card"><img src="/images/b6.jpg" alt="Gallery 5" /></div>
+            <div className="gallery-card"><img src="/images/b7.jpeg" alt="Gallery 6" /></div>
+            <div className="gallery-card"><img src="/images/dog1.jpeg" alt="Gallery 7" /></div>
+            <div className="gallery-card"><img src="/images/b1.png" alt="Gallery 8" /></div>
+          </div>
+        </section>
+
+        <section className="sevak-donation">
+          <div className="sevak-donation-content">
+            <div className="sevak-left">
+              <span className="sevak-tag">Mission Bezubaan</span>
+              <h2 className="sevak-title">Speak for Those Who Cannot Speak</h2>
+              <p className="sevak-desc">
+                Our mission is to protect and care for stray and voiceless animals by providing food,
+                medical support, shelter, and love.
+              </p>
+            </div>
+            <div className="sevak-right">
+              <Link to="/donate" className="sevak-btn">Donate Now</Link>
+            </div>
+          </div>
+        </section>
+
+        <section className="testimonial-section">
+          <div className="section-header">
+            <h2>What Our Donors Say</h2>
+          </div>
+          <div className="testimonial-grid">
+            <div className="testimonial-card">
+              <p>Being Sevak is doing incredible work for visually impaired and needy families. Proud to support this mission.</p>
+              <h4>Riya Sharma</h4>
+            </div>
+            <div className="testimonial-card">
+              <p>Transparent work, genuine impact, and a wonderful team dedicated to helping people with dignity.</p>
+              <h4>Rahul Mehta</h4>
+            </div>
+            <div className="testimonial-card">
+              <p>Every donation creates real change. Their food distribution drives truly touch lives.</p>
+              <h4>Anjali Verma</h4>
+            </div>
+          </div>
+        </section>
+
+        <section className="tax-box">
+          <p>Get <b>50% Exemption</b> on your donation under <b>Section 80G of Income Tax Act 1961</b></p>
+        </section>
+      </div>
+    </>
+  );
+};
+
+export default MissionBezubaan;

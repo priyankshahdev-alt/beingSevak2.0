@@ -1,5 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -48,8 +48,29 @@ import ImpactBottleCrusher from './pages/ImpactBottleCrusher';
 import ImpactBabyFeeding from './pages/ImpactBabyFeeding';
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  const { pathname, key } = useLocation();
+
+  // Do not let the browser restore an old scroll position on navigation.
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+  }, []);
+
+  // Jump to the top before the new page paints. Depending on `key` too means
+  // clicking a link to the page you are already on (e.g. Contact Us in the
+  // navbar) also takes you back to the top. The site sets
+  // `scroll-behavior: smooth` globally, which would otherwise animate the jump
+  // and let the new page render halfway down. Temporarily disabling it also
+  // covers browsers without support for `behavior: 'instant'`.
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    const previous = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    root.style.scrollBehavior = previous;
+  }, [pathname, key]);
+
   return null;
 }
 

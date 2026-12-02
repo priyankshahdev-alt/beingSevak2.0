@@ -1,20 +1,43 @@
 import { Link } from 'react-router-dom';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import InvolvedStrip from '../components/InvolvedStrip';
+import '../styles/getInvolved.css';
 
 const UNIT_PRICE = { annapurna: 500, vidhya: 400, aurat: 300, atma: 600, bezubaan: 200 };
 
 const missions = [
-  { key: 'annapurna', icon: '\u{1F33E}', name: 'Mission Annapurna', desc: 'Dry Ration Kits & Mid-Day Meals for Visually Impaired & Underprivileged Individuals' },
-  { key: 'vidhya', icon: '\u{1F4DA}', name: 'Mission Vidhya', desc: 'D.E.C \u2013 Digital Education Centre, Free digital education, Writing Pad & Stationery Kit Distribution' },
-  { key: 'aurat', icon: '\u{1F469}', name: 'Mission Aurat', desc: 'Sanitary Pad Distribution & Hygiene Kit Distribution for underprivileged women' },
-  { key: 'atma', icon: '\u{1F4AA}', name: 'Mission Atma Nirbhar', desc: 'Rozgaar Booth, Wheelchair & Tricycle Distribution, Sewing Machine & Flour Mill Distribution' },
-  { key: 'bezubaan', icon: '\u{1F43E}', name: 'Mission Bezubaan', desc: 'Animal Feeding Center, Biscuit, Milk & Pedigree Distribution for stray animals' },
+  { key: 'annapurna', icon: '\u{1F33E}', tag: 'Nutrition', name: 'Mission Annapurna', desc: 'Dry ration kits & mid-day meals for visually impaired & underprivileged individuals.' },
+  { key: 'vidhya', icon: '\u{1F4DA}', tag: 'Education', name: 'Mission Vidhya', desc: 'Free digital education, writing pads & stationery kits for children who need them.' },
+  { key: 'aurat', icon: '\u{1F469}', tag: 'Dignity', name: 'Mission Aurat', desc: 'Sanitary pad & hygiene kit distribution for underprivileged women.' },
+  { key: 'atma', icon: '\u{1F4AA}', tag: 'Livelihood', name: 'Mission Atma Nirbhar', desc: 'Rozgaar booths, wheelchairs, tricycles, sewing machines & flour mills for self-reliance.' },
+  { key: 'bezubaan', icon: '\u{1F43E}', tag: 'Compassion', name: 'Mission Bezubaan', desc: 'Animal feeding centres with biscuits, milk & pedigrees for stray animals.' },
+];
+
+const STEPS = [
+  {
+    icon: 'fa-hand-pointer',
+    title: 'Pick a cause',
+    desc: 'Choose one or more missions that speak to you. Every mission has a clear per-unit cost.',
+  },
+  {
+    icon: 'fa-basket-shopping',
+    title: 'Build your basket',
+    desc: 'Adjust the quantity of each item. Your total updates instantly — no hidden charges.',
+  },
+  {
+    icon: 'fa-shield-heart',
+    title: 'Give securely',
+    desc: 'Pay through Razorpay by card, UPI or Google Pay. Your details stay safe.',
+  },
+];
+
+const TRUST = [
+  { icon: 'fa-receipt', title: '80G tax benefit', desc: 'Your contribution may be eligible for tax exemption under Section 80G.' },
+  { icon: 'fa-lock', title: 'Secure payments', desc: 'All payments are processed securely through Razorpay — we never store card details.' },
+  { icon: 'fa-eye', title: 'Transparent giving', desc: 'Every mission has a defined unit cost, so you know exactly what your money supports.' },
 ];
 
 export default function IndividualDonation() {
-  const [quickAmt, setQuickAmt] = useState('');
-  const [activePreset, setActivePreset] = useState(200);
-
   const [basketOpen, setBasketOpen] = useState(false);
   const [cartQty, setCartQty] = useState({ annapurna: 0, vidhya: 0, aurat: 0, atma: 0, bezubaan: 0 });
   const [name, setName] = useState('');
@@ -22,11 +45,7 @@ export default function IndividualDonation() {
   const [email, setEmail] = useState('');
   const [showEmptyMsg, setShowEmptyMsg] = useState(false);
   const [phoneErr, setPhoneErr] = useState('');
-
-  const handlePreset = (val) => {
-    setQuickAmt(val);
-    setActivePreset(val);
-  };
+  const panelRef = useRef(null);
 
   const addMission = (key) => {
     setCartQty(prev => ({ ...prev, [key]: 1 }));
@@ -41,10 +60,32 @@ export default function IndividualDonation() {
   };
 
   const total = Object.keys(cartQty).reduce((s, k) => s + cartQty[k] * UNIT_PRICE[k], 0);
+  const itemCount = Object.values(cartQty).reduce((sum, qty) => sum + qty, 0);
 
-  const quickDonate = () => {
-    setBasketOpen(true);
-  };
+  const cartSummary = () => Object.entries(cartQty)
+    .filter(([, qty]) => qty > 0)
+    .map(([key, qty]) => key + 'x' + qty)
+    .join(', ');
+
+  useEffect(() => {
+    if (!basketOpen) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    const previousFocus = document.activeElement;
+    document.body.style.overflow = 'hidden';
+    const focusTimer = setTimeout(() => {
+      panelRef.current?.querySelector('.basket-close')?.focus();
+    }, 60);
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setBasketOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      clearTimeout(focusTimer);
+      window.removeEventListener('keydown', onKeyDown);
+      if (previousFocus instanceof HTMLElement) previousFocus.focus();
+    };
+  }, [basketOpen]);
 
   const proceedDonate = () => {
     if (total === 0) {
@@ -55,7 +96,7 @@ export default function IndividualDonation() {
     if (!name) { alert('Please enter your name.'); return; }
     if (!email) { alert('Please enter your email.'); return; }
     if (!phone || phone.length !== 10) { alert('Please enter a valid 10-digit phone number.'); return; }
-    const items = Object.entries(cartQty).filter(([, q]) => q > 0).map(([k, q]) => k + 'x' + q).join(', ');
+    const items = cartSummary();
     const rzp = new window.Razorpay({
       key: 'rzp_live_StUN8QoR2STezo',
       amount: total * 100,
@@ -85,7 +126,7 @@ export default function IndividualDonation() {
     if (!name) { alert('Please enter your name.'); return; }
     if (!email) { alert('Please enter your email.'); return; }
     if (!phone || phone.length !== 10) { alert('Please enter a valid 10-digit phone number.'); return; }
-    const items = Object.entries(cartQty).filter(([, q]) => q > 0).map(([k, q]) => k + 'x' + q).join(', ');
+    const items = cartSummary();
     const rzp = new window.Razorpay({
       key: 'rzp_live_StUN8QoR2STezo',
       amount: total * 100,
@@ -129,474 +170,179 @@ export default function IndividualDonation() {
   };
 
   return (
-    <>
-      <style>{`
-        .alert-banner {
-          background: linear-gradient(90deg, #00a3da, #315270);
-          color: #fff;
-          text-align: center;
-          padding: 10px 20px;
-          font-family: 'Montserrat', sans-serif;
-          font-weight: 600;
-          font-size: 14px;
-          letter-spacing: 1px;
-        }
-        .alert-banner .alert-link {
-          color: #fff;
-          text-decoration: underline;
-          margin-left: 12px;
-          font-weight: 700;
-        }
-        .quick-donate-bar {
-          background: #fff;
-          border-bottom: 2px solid #e6f7fd;
-          padding: 14px 8%;
-          position: sticky;
-          top: 0;
-          z-index: 100;
-          box-shadow: 0 4px 15px rgba(0,0,0,0.06);
-        }
-        .qd-inner {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          justify-content: center;
-          flex-wrap: nowrap;
-        }
-        .currency-select {
-          display: flex;
-          align-items: center;
-          gap: 6px;
-          background: #f0f8fc;
-          border: 1.5px solid #c8dce6;
-          border-radius: 8px;
-          padding: 8px 14px;
-          font-size: 14px;
-          font-weight: 600;
-          color: #000;
-          cursor: pointer;
-        }
-        .amount-input-wrap {
-          flex: 0 0 auto;
-        }
-        .amount-input {
-          width: 120px;
-          border: 1.5px solid #c8dce6;
-          border-radius: 8px;
-          padding: 8px 12px;
-          font-size: 14px;
-          outline: none;
-          font-family: 'Open Sans', sans-serif;
-        }
-        .amount-input:focus { border-color: #00A3DA; }
-        .preset-amt {
-          background: #f0f8fc;
-          border: 1.5px solid #c8dce6;
-          border-radius: 8px;
-          padding: 8px 14px;
-          font-size: 13px;
-          font-weight: 600;
-          color: #000;
-          cursor: pointer;
-          transition: all 0.2s;
-          font-family: 'Open Sans', sans-serif;
-        }
-        .preset-amt:hover { border-color: #00A3DA; }
-        .preset-amt.active {
-          background: #00A3DA;
-          color: #000;
-          border-color: #00A3DA;
-        }
-        .category-select {
-          position: relative;
-        }
-        .category-select select {
-          appearance: none;
-          border: 1.5px solid #c8dce6;
-          border-radius: 8px;
-          padding: 8px 30px 8px 12px;
-          font-size: 13px;
-          font-family: 'Open Sans', sans-serif;
-          color: #000;
-          background: #f0f8fc;
-          cursor: pointer;
-          outline: none;
-        }
-        .category-select select:focus { border-color: #00A3DA; }
-        .category-select i {
-          position: absolute;
-          right: 10px;
-          top: 50%;
-          transform: translateY(-50%);
-          font-size: 10px;
-          color: #315371;
-          pointer-events: none;
-        }
-        .payment-icons {
-          display: flex;
-          gap: 6px;
-          align-items: center;
-          min-width: 200px;
-        }
-        .pay-icon { width: 30px; height: 20px; object-fit: contain; border: none; }
-        .pay-icon.visa { filter: invert(28%) sepia(88%) saturate(5000%) hue-rotate(200deg) brightness(90%) contrast(90%); }
-        .pay-icon.mc { filter: invert(13%) sepia(85%) saturate(5000%) hue-rotate(-5deg) brightness(90%) contrast(110%); }
-        .pay-icon-text {
-          font-size: 11px;
-          font-weight: 700;
-          color: #315371;
-          border: 1px solid #c8dce6;
-          border-radius: 4px;
-          padding: 2px 6px;
-          font-family: 'Montserrat', sans-serif;
-        }
-        .pay-icon-text.mc { color: #eb001b; border: none; }
-        .pay-icon-fb { font-size: 9px; color: #555; }
-        .quick-donate-pulse-wrap { position: relative; display: flex; align-items: center; justify-content: center; flex-shrink: 0; z-index: 999; margin-left: 10px; }
-        .quick-donate-pulse-ring {
-          position: absolute;
-          inset: -5px;
-          border-radius: 8px;
-          border: 2px solid #00a3da;
-          animation: pulseRingSquare 2s ease-out infinite;
-          pointer-events: none;
-        }
-        .quick-donate-pulse-ring.ring2 { animation-delay: 1s; }
-        @keyframes pulseRingSquare {
-          0% { transform: scale(1); opacity: 1; }
-          100% { transform: scale(1.5); opacity: 0; }
-        }
-        .quick-donate-btn {
-          background: linear-gradient(135deg, #00A3DA, #0088bb);
-          color: white;
-          font-family: 'Montserrat', sans-serif;
-          font-weight: 800;
-          font-size: 13px;
-          padding: 10px 22px;
-          border-radius: 6px;
-          letter-spacing: 0.5px;
-          white-space: nowrap;
-          transition: background 0.2s, transform 0.1s;
-          border: none;
-          cursor: pointer;
-          box-shadow: 0 8px 25px rgba(0,163,218,0.35);
-        }
-        .quick-donate-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,163,218,0.45); }
-        .individual-hero {
-          padding: 100px 8% 60px;
-          text-align: center;
-          background: linear-gradient(135deg, #f4f6f8, #eef8ff);
-        }
-        .individual-hero h1 { font-size: 42px; font-weight: 800; color: #003b73; margin-bottom: 16px; }
-        .individual-hero p { font-size: 18px; color: #555; line-height: 1.7; }
-        .individual-content { padding: 60px 8%; }
-        .individual-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-          gap: 30px;
-          max-width: 1100px;
-          margin: 0 auto;
-        }
-        .individual-card {
-          background: #fff;
-          border-radius: 20px;
-          padding: 30px;
-          box-shadow: 0 8px 25px rgba(0,0,0,0.08);
-          text-align: center;
-          transition: 0.3s ease;
-        }
-        .individual-card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.12); }
-        .individual-card i { font-size: 40px; color: #00a3da; margin-bottom: 16px; }
-        .individual-card h3 { font-size: 20px; color: #003b73; margin-bottom: 10px; }
-        .individual-card p { font-size: 15px; color: #666; line-height: 1.6; }
-        @media (max-width: 600px) {
-          .individual-hero { padding: 80px 5% 40px; }
-          .individual-hero h1 { font-size: 30px; }
-          .individual-hero p { font-size: 16px; }
-          .individual-content { padding: 40px 5%; }
-          .individual-grid { grid-template-columns: 1fr; }
-          .quick-donate-bar { padding: 10px 12px; }
-          .qd-inner { flex-wrap: nowrap; gap: 8px; justify-content: flex-start; }
-          .currency-select { padding: 4px 8px; font-size: 11px; gap: 3px; }
-          .amount-input-wrap { flex: 0 0 85px; }
-          .amount-input { width: 100%; padding: 7px 10px; font-size: 13px; }
-          .preset-amt { display: none; }
-          .payment-icons { display: none; }
-          .quick-donate-pulse-wrap { margin-left: 0; }
-          .quick-donate-btn { width: auto; text-align: center; }
-        }
-        .basket-overlay {
-          display: block !important;
-          position: fixed;
-          inset: 0;
-          background: rgba(30, 51, 71, 0.45);
-          z-index: 999;
-        }
-        .basket-panel {
-          position: fixed;
-          top: 0; right: -480px;
-          width: 460px;
-          max-width: 100vw;
-          height: 100vh;
-          background: #fff;
-          z-index: 1000;
-          display: flex;
-          flex-direction: column;
-          box-shadow: -4px 0 30px rgba(0,0,0,0.18);
-          transition: right 0.35s cubic-bezier(.4,0,.2,1);
-          font-family: 'Open Sans', sans-serif;
-          overflow: hidden;
-        }
-        .basket-panel.open { right: 0; }
-        .basket-header {
-          display: flex; align-items: center; justify-content: space-between;
-          padding: 18px 22px 14px;
-          border-bottom: 2px solid #e6f7fd;
-          flex-shrink: 0; background: #fff;
-        }
-        .basket-title {
-          font-family: 'Montserrat', sans-serif;
-          font-size: 16px; font-weight: 800;
-          color: #315371; letter-spacing: 1px; margin: 0;
-        }
-        .basket-close {
-          background: none; border: none;
-          font-size: 18px; color: #315371;
-          cursor: pointer; padding: 4px 8px;
-          border-radius: 4px; transition: background 0.15s;
-        }
-        .basket-close:hover { background: #e6f7fd; }
-        .basket-scroll { flex: 1; overflow-y: auto; display: flex; flex-direction: column; }
-        .mission-card {
-          display: flex; align-items: flex-start; gap: 12px;
-          padding: 14px 20px;
-          border-bottom: 1px solid #eef5f8;
-          transition: background 0.15s;
-        }
-        .mission-card:hover { background: #f6fbfc; }
-        .mission-card.in-cart { background: #e6f7fd; border-left: 3px solid #00A3DA; }
-        .mission-icon {
-          font-size: 22px; flex-shrink: 0;
-          width: 42px; height: 42px;
-          background: #e6f7fd; border-radius: 50%;
-          display: flex; align-items: center; justify-content: center;
-        }
-        .mission-info { flex: 1; min-width: 0; }
-        .mission-name {
-          font-family: 'Montserrat', sans-serif;
-          font-size: 13px; font-weight: 700;
-          color: #315371; margin-bottom: 4px;
-        }
-        .mission-desc { font-size: 11.5px; color: #666; line-height: 1.5; }
-        .mission-right {
-          display: flex; flex-direction: column;
-          align-items: flex-end; gap: 6px;
-          flex-shrink: 0; min-width: 80px;
-        }
-        .mission-price {
-          font-family: 'Montserrat', sans-serif;
-          font-size: 14px; font-weight: 700; color: #315371;
-        }
-        .mission-qty-row {
-          display: none; align-items: center; gap: 8px;
-          background: white;
-          border: 1.5px solid #00A3DA;
-          border-radius: 20px; padding: 3px 8px;
-        }
-        .mission-card.in-cart .mission-qty-row { display: flex; }
-        .qty-btn {
-          background: none; border: none;
-          color: #315371; font-size: 10px;
-          cursor: pointer; padding: 2px 3px;
-          border-radius: 3px; transition: background 0.1s;
-        }
-        .qty-btn:hover { background: #e6f7fd; }
-        .qty-val {
-          font-family: 'Montserrat', sans-serif;
-          font-size: 13px; font-weight: 700;
-          color: #315371; min-width: 20px; text-align: center;
-        }
-        .add-btn {
-          background: #00A3DA; color: white; border: none;
-          padding: 6px 14px; border-radius: 4px;
-          font-size: 12px; font-weight: 700;
-          font-family: 'Montserrat', sans-serif;
-          cursor: pointer; transition: background 0.15s;
-        }
-        .add-btn:hover { background: #0088bb; }
-        .mission-card.in-cart .add-btn { display: none; }
-        .remove-btn {
-          display: none;
-        }
-        .basket-divider { height: 1px; background: #e6f7fd; margin: 0 20px; flex-shrink: 0; }
-        .basket-personal { padding: 14px 20px 8px; flex-shrink: 0; }
-        .basket-section-title {
-          font-family: 'Montserrat', sans-serif;
-          font-size: 13px; font-weight: 700;
-          color: #315371; margin-bottom: 10px;
-        }
-        .basket-input {
-          width: 100%;
-          border: 1.5px solid #c8dce6;
-          border-radius: 6px;
-          padding: 9px 12px;
-          font-size: 13px;
-          font-family: 'Open Sans', sans-serif;
-          color: #333; margin-bottom: 8px;
-          outline: none; transition: border-color 0.2s;
-          box-sizing: border-box;
-        }
-        .basket-input:focus { border-color: #00A3DA; }
-        .basket-phone-row {
-          display: flex; align-items: center;
-          gap: 8px; margin-bottom: 8px;
-        }
-        .phone-flag {
-          background: #f0f8fc;
-          border: 1.5px solid #c8dce6;
-          border-radius: 6px;
-          padding: 9px 10px;
-          font-size: 13px;
-          white-space: nowrap; flex-shrink: 0;
-        }
-        .phone-inp { margin-bottom: 0 !important; flex: 1; }
-        .basket-checkboxes { padding: 6px 20px 10px; flex-shrink: 0; }
-        .basket-check {
-          display: flex; align-items: flex-start; gap: 8px;
-          font-size: 12px; color: #555;
-          margin-bottom: 7px; cursor: pointer; line-height: 1.5;
-        }
-        .basket-check input[type="checkbox"] {
-          accent-color: #00A3DA;
-          width: 14px; height: 14px;
-          flex-shrink: 0; margin-top: 2px;
-        }
-        .basket-footer {
-          padding: 16px 20px 28px;
-          border-top: 2px solid #e6f7fd;
-          background: #f6fbfc;
-          margin-top: auto;
-        }
-        .basket-total-row {
-          display: flex; justify-content: space-between;
-          align-items: center; margin-bottom: 14px;
-        }
-        .basket-total-label {
-          font-family: 'Montserrat', sans-serif;
-          font-size: 18px; font-weight: 800; color: #315371;
-        }
-        .basket-total-amt {
-          font-family: 'Montserrat', sans-serif;
-          font-size: 20px; font-weight: 800; color: #315371;
-        }
-        .gpay-btn {
-          width: 100%; background: #000; color: white;
-          border: none; padding: 14px; border-radius: 6px;
-          font-family: 'Montserrat', sans-serif;
-          font-size: 16px; font-weight: 600;
-          cursor: pointer; display: flex;
-          align-items: center; justify-content: center;
-          margin-bottom: 10px;
-          transition: background 0.2s; letter-spacing: 0.5px;
-        }
-        .gpay-btn:hover { background: #1a1a1a; }
-        .basket-donate-btn {
-          width: 100%; background: #315371; color: white;
-          border: none; padding: 14px; border-radius: 6px;
-          font-family: 'Montserrat', sans-serif;
-          font-size: 15px; font-weight: 700;
-          cursor: pointer; display: flex;
-          align-items: center; justify-content: center;
-          gap: 8px; transition: background 0.2s; letter-spacing: 0.5px;
-        }
-        .basket-donate-btn:hover { background: #00A3DA; }
-        .basket-empty-msg {
-          display: none; text-align: center;
-          color: #e53935; font-size: 12px;
-          margin-top: 8px;
-          font-family: 'Montserrat', sans-serif;
-        }
-        .basket-empty-msg.show { display: block; }
-        .basket-field-err{display:block;color:#e53935;font-size:11px;margin-top:4px;font-family:'Open Sans',sans-serif;padding-left:80px}
-        @media (max-width: 500px) {
-          .basket-panel { width: 100vw; }
-        }
-      `}</style>
+    <div className="gi-page gi-donate">
+      <InvolvedStrip title="Individual Donation" />
 
-      <div className="alert-banner">
-        <span className="alert-text">Being Sevak Charitable Trust</span>
-        <Link to="/about" className="alert-link">Learn More</Link>
-      </div>
+      <section className="gi-section gi-anchor" id="missions">
+        <div className="gi-wrap">
+          <div className="gi-section-top">
+            <div className="gi-head">
+              <span className="gi-kicker">Choose Your Cause</span>
+              <h2>Five missions. <span>One big heart.</span></h2>
+              <p>Pick a mission and add it to your basket. You can give to more than one cause in a single checkout.</p>
+            </div>
+            <a href="#how" className="gi-link-arrow">
+              How your donation works <i className="fas fa-arrow-right" aria-hidden="true" />
+            </a>
+          </div>
 
-      <div className="quick-donate-bar">
-        <div className="qd-inner">
-          <div className="currency-select">
-            <span className="flag">&#127470;&#127475;</span>
-            <span className="cur-code">INR</span>
-            <i className="fas fa-chevron-down"></i>
+          <div className="gi-missions">
+            {missions.map((mission) => {
+              const qty = cartQty[mission.key];
+              return (
+                <article className={`gi-mission${qty > 0 ? ' is-added' : ''}`} key={mission.key}>
+                  <div className="gi-mission__icon" aria-hidden="true">{mission.icon}</div>
+                  <h3>{mission.name}</h3>
+                  <p>{mission.desc}</p>
+                  <div className="gi-mission__foot">
+                    <div className="gi-price">
+                      <strong>&#8377;{UNIT_PRICE[mission.key].toLocaleString('en-IN')}</strong>
+                      <span>{mission.tag}</span>
+                    </div>
+                    {qty > 0 ? (
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <div className="gi-stepper">
+                          <button type="button" onClick={() => changeQty(mission.key, -1)} aria-label={`Decrease ${mission.name} quantity`}>
+                            <i className="fas fa-minus" aria-hidden="true" />
+                          </button>
+                          <span aria-live="polite">{qty}</span>
+                          <button type="button" onClick={() => changeQty(mission.key, 1)} aria-label={`Increase ${mission.name} quantity`}>
+                            <i className="fas fa-plus" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <button
+                          type="button"
+                          className="gi-mission-remove"
+                          onClick={() => removeMission(mission.key)}
+                          aria-label={`Remove ${mission.name} from basket`}
+                        >
+                          <i className="fas fa-xmark" aria-hidden="true" />
+                        </button>
+                      </div>
+                    ) : (
+                      <button type="button" className="gi-add" onClick={() => addMission(mission.key)} aria-label={`Add ${mission.name} to basket`}>
+                        Add <i className="fas fa-plus" aria-hidden="true" />
+                      </button>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
           </div>
-          <div className="amount-input-wrap">
-            <input type="number" placeholder="Amount" className="amount-input" id="quickAmt" value={quickAmt || ''} onChange={e => setQuickAmt(e.target.value ? Number(e.target.value) : '')} />
-          </div>
-          {[100, 150, 200, 500].map(val => (
-            <button key={val} className={`preset-amt${activePreset === val ? ' active' : ''}`} onClick={() => handlePreset(val)}>
-              &#8377;{val} INR
-            </button>
-          ))}
-          <div className="payment-icons">
-            <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/paypal.svg" alt="PayPal" className="pay-icon" />
-            <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/visa.svg" alt="VISA" className="pay-icon visa" />
-            <span className="pay-icon-text mc">MC</span>
-            <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/applepay.svg" alt="Apple Pay" className="pay-icon" />
-            <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/googlepay.svg" alt="Google Pay" className="pay-icon" />
-          </div>
-          <div className="quick-donate-pulse-wrap">
-            <div className="quick-donate-pulse-ring"></div>
-            <div className="quick-donate-pulse-ring ring2"></div>
-            <button className="quick-donate-btn" onClick={quickDonate}>QUICK DONATE</button>
+
+          <div className="gi-basket-bar">
+            <div className="gi-basket-bar__info">
+              <i className="fas fa-basket-shopping" aria-hidden="true" />
+              <div>
+                <strong>
+                  {itemCount === 0 ? 'Your basket is empty' : `${itemCount} item${itemCount > 1 ? 's' : ''} · ₹${total.toLocaleString('en-IN')}`}
+                </strong>
+                <span>{itemCount === 0 ? 'Add a mission above to get started.' : 'Review your basket and complete your donation.'}</span>
+              </div>
+            </div>
+            <div className="gi-basket-bar__actions">
+              <a href="#missions" className="gi-btn gi-btn--outline gi-btn--sm">Keep browsing</a>
+              <button type="button" className="gi-btn gi-btn--primary gi-btn--sm" onClick={() => setBasketOpen(true)}>
+                Review basket <i className="fas fa-arrow-right" aria-hidden="true" />
+              </button>
+            </div>
           </div>
         </div>
-      </div>
-
-      <section className="individual-hero">
-        <h1>Individual</h1>
-        <p>Every individual has the power to make a difference. Join us in our mission to serve humanity with compassion, dignity, and hope.</p>
       </section>
 
-      <section className="individual-content">
-        <div className="individual-grid">
-          <div className="individual-card">
-            <i className="fas fa-hands-helping"></i>
-            <h3>Make an Impact</h3>
-            <p>Your support helps us provide food, education, healthcare, and hope to those who need it most.</p>
+      <section className="gi-section gi-section--soft gi-anchor" id="how">
+        <div className="gi-wrap">
+          <div className="gi-head gi-head--center">
+            <span className="gi-kicker">How It Works</span>
+            <h2>Three steps to <span>real impact</span></h2>
+            <p>Simple, transparent, and secure — from the moment you choose a cause to the moment it reaches someone.</p>
           </div>
-          <div className="individual-card">
-            <i className="fas fa-users"></i>
-            <h3>Join Our Community</h3>
-            <p>Become part of a growing movement of individuals committed to positive change and compassionate service.</p>
+
+          <div className="gi-steps" style={{ marginTop: 'clamp(30px, 4vw, 44px)' }}>
+            {STEPS.map((step, index) => (
+              <article className="gi-step" key={step.title}>
+                <span className="gi-step__num">{String(index + 1).padStart(2, '0')}</span>
+                <span className="gi-icon"><i className={`fas ${step.icon}`} aria-hidden="true" /></span>
+                <h3>{step.title}</h3>
+                <p>{step.desc}</p>
+              </article>
+            ))}
           </div>
-          <div className="individual-card">
-            <i className="fas fa-heart"></i>
-            <h3>Spread Kindness</h3>
-            <p>Every act of kindness creates ripples. Together we can build a better future for communities in need.</p>
+
+          <div className="gi-trust" style={{ marginTop: '18px' }}>
+            {TRUST.map((item) => (
+              <div className="gi-card" key={item.title}>
+                <span className="gi-icon"><i className={`fas ${item.icon}`} aria-hidden="true" /></span>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="gi-section" style={{ paddingTop: 0 }}>
+        <div className="gi-wrap">
+          <div className="gi-cta">
+            <div className="gi-cta__row">
+              <div>
+                <span className="gi-eyebrow">Other Ways to Give</span>
+                <h2 style={{ marginTop: '14px' }}>Every kind of kindness <span>counts</span></h2>
+                <p>Prefer a one-time gift without choosing a mission? Use Quick Donate, or reach out and our team will guide you.</p>
+                <div className="gi-cta__actions">
+                  <Link to="/quick-donate" className="gi-btn gi-btn--primary">
+                    Quick donate <i className="fas fa-heart" aria-hidden="true" />
+                  </Link>
+                  <Link to="/contact" className="gi-btn gi-btn--ghost">
+                    Talk to our team <i className="fas fa-arrow-right" aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+
+              <div className="gi-contact-list">
+                <a href="mailto:being.sevak@gmail.com">
+                  <i className="fas fa-envelope" aria-hidden="true" /> being.sevak@gmail.com
+                </a>
+                <a href="tel:+918879035035">
+                  <i className="fas fa-phone" aria-hidden="true" /> +91 8879035035
+                </a>
+                <span>
+                  <i className="fas fa-circle-info" aria-hidden="true" /> Donations are processed via Razorpay
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Basket overlay */}
-      {basketOpen && <div className="basket-overlay" onClick={() => setBasketOpen(false)}></div>}
+      {basketOpen && <div className="basket-overlay" onClick={() => setBasketOpen(false)} aria-hidden="true" />}
 
       {/* Basket panel */}
-      <div className={`basket-panel${basketOpen ? ' open' : ''}`}>
+      <div
+        className={`basket-panel${basketOpen ? ' open' : ''}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Your donation basket"
+        inert={!basketOpen}
+        ref={panelRef}
+      >
         <div className="basket-header">
-          <h2 className="basket-title">YOUR DONATION BASKET</h2>
-          <button className="basket-close" onClick={() => setBasketOpen(false)}><i className="fas fa-times"></i></button>
+          <h2 className="basket-title">
+            Your Donation Basket
+            <span>Review &amp; complete your gift</span>
+          </h2>
+          <button type="button" className="basket-close" onClick={() => setBasketOpen(false)} aria-label="Close donation basket">
+            <i className="fas fa-times" aria-hidden="true" />
+          </button>
         </div>
 
         <div className="basket-scroll">
           {missions.map(m => (
             <div key={m.key} className={`mission-card${cartQty[m.key] > 0 ? ' in-cart' : ''}`}>
-              <div className="mission-icon">{m.icon}</div>
+              <div className="mission-icon" aria-hidden="true">{m.icon}</div>
               <div className="mission-info">
                 <div className="mission-name">{m.name}</div>
                 <div className="mission-desc">{m.desc}</div>
@@ -604,33 +350,42 @@ export default function IndividualDonation() {
               <div className="mission-right">
                 <div className="mission-price">{cartQty[m.key] > 0 ? `\u20B9${(cartQty[m.key] * UNIT_PRICE[m.key]).toLocaleString('en-IN')}` : '\u20B90'}</div>
                 <div className="mission-qty-row">
-                  <button className="qty-btn" onClick={() => changeQty(m.key, -1)}><i className="fas fa-minus"></i></button>
+                  <button type="button" className="qty-btn" onClick={() => changeQty(m.key, -1)} aria-label={`Decrease ${m.name} quantity`}>
+                    <i className="fas fa-minus" aria-hidden="true" />
+                  </button>
                   <span className="qty-val">{cartQty[m.key]}</span>
-                  <button className="qty-btn" onClick={() => changeQty(m.key, 1)}><i className="fas fa-plus"></i></button>
+                  <button type="button" className="qty-btn" onClick={() => changeQty(m.key, 1)} aria-label={`Increase ${m.name} quantity`}>
+                    <i className="fas fa-plus" aria-hidden="true" />
+                  </button>
                 </div>
-                <button className="add-btn" onClick={() => addMission(m.key)}>Add</button>
-                <button className="remove-btn" onClick={() => removeMission(m.key)}><i className="fas fa-times"></i> Remove</button>
+                <button type="button" className="add-btn" onClick={() => addMission(m.key)} aria-label={`Add ${m.name} to basket`}>Add</button>
+                <button type="button" className="remove-btn" onClick={() => removeMission(m.key)}>
+                  <i className="fas fa-times" aria-hidden="true" /> Remove
+                </button>
               </div>
             </div>
           ))}
 
-          <div className="basket-divider"></div>
+          <div className="basket-divider" />
 
           <div className="basket-personal">
             <h3 className="basket-section-title">Your Details</h3>
-            <input type="text" className="basket-input" placeholder="Enter your name" value={name} onChange={e => setName(e.target.value)} />
+            <input type="text" className="basket-input" placeholder="Enter your name" aria-label="Your name" value={name} onChange={e => setName(e.target.value)} />
             <div className="basket-phone-row">
               <span className="phone-flag">&#127470;&#127475; +91</span>
-              <input type="tel" className="basket-input phone-inp" placeholder="Phone number" value={phone} onChange={handlePhoneChange} />
+              <input type="tel" className="basket-input phone-inp" placeholder="Phone number" aria-label="Phone number" value={phone} onChange={handlePhoneChange} />
             </div>
             {phoneErr && <span className="basket-field-err">{phoneErr}</span>}
-            <input type="email" className="basket-input" placeholder="Enter your email" value={email} onChange={e => setEmail(e.target.value)} />
+            <input type="email" className="basket-input" placeholder="Enter your email" aria-label="Email address" value={email} onChange={e => setEmail(e.target.value)} />
           </div>
 
           <div className="basket-checkboxes">
             <label className="basket-check"><input type="checkbox" /> Send me impact updates via email</label>
             <label className="basket-check"><input type="checkbox" /> Send me WhatsApp/SMS updates</label>
-            <label className="basket-check"><input type="checkbox" /> I have read and understood the <Link to="/terms" style={{color: '#00A3DA'}}>donation policy</Link></label>
+            <label className="basket-check">
+              <input type="checkbox" /> I have read and understood the{' '}
+              <Link to="/terms" style={{ color: '#00a3da', textDecoration: 'underline' }}>donation policy</Link>
+            </label>
           </div>
 
           <div className="basket-footer">
@@ -638,14 +393,14 @@ export default function IndividualDonation() {
               <span className="basket-total-label">Total</span>
               <span className="basket-total-amt">{'\u20B9'}{total.toLocaleString('en-IN')} INR</span>
             </div>
-            <button className="gpay-btn" onClick={() => handleGooglePay()}>Google Pay</button>
-            <button className="basket-donate-btn" onClick={() => proceedDonate()}>
-              <i className="fas fa-heart"></i> Donate Now
+            <button type="button" className="gpay-btn" onClick={() => handleGooglePay()}>Google Pay</button>
+            <button type="button" className="basket-donate-btn" onClick={() => proceedDonate()}>
+              <i className="fas fa-heart" aria-hidden="true" /> Donate Now
             </button>
             <p className={`basket-empty-msg${showEmptyMsg ? ' show' : ''}`}>Please add at least one mission to donate.</p>
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 }

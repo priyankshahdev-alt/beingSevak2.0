@@ -1,0 +1,160 @@
+﻿<div className="mission-eco">
+        <section className="tax-box">
+          <h1>Mission Eco-Warriors</h1>
+        </section>
+
+        <MissionHero mission="ecoWarriors" />
+
+        <MissionDonate mission="ecoWarriors" />
+        <BankDetails />
+
+        <section className="hero" style={{ width: '100%', padding: '48px 7% 32px', background: '#f4fcff', marginBottom: 0 }}>
+          <div className="hero-content" style={{ width: '100%', maxWidth: '800px', margin: 'auto' }}>
+            <div className="hero-left" style={{ flex: 1 }}>
+              <span className="tag" style={{ color: '#00a3da', display: 'inline-block', marginBottom: '12px', fontWeight: 800, fontSize: '24px', letterSpacing: '0', background: 'none' }}>Eco Warriors Initiative</span>
+              <h1 style={{ fontSize: '46px', lineHeight: '1.15', marginBottom: '14px' }}>Protect Our <span style={{ color: '#00a3da' }}>Planet</span></h1>
+              <p style={{ fontSize: '18px', color: '#6b7280', lineHeight: '1.9', marginBottom: '35px' }}>Mission Eco-Warriors drives tree plantation, cleanliness drives, water conservation and plastic-free initiatives to create a greener, more sustainable future.</p>
+              <div className="btns" style={{ display: 'flex', gap: '15px', flexWrap: 'wrap' }}>
+                <a href="#donate" className="btn primary" style={{ padding: '16px 34px', borderRadius: '50px', textDecoration: 'none', fontWeight: '600', fontSize: '18px', transition: '0.3s', background: '#00a3da', color: '#fff', boxShadow: '0 15px 35px rgba(0,163,218,0.35)' }}>Support Eco Mission</a>
+              </div>
+            </div>
+            <div className="hero-right" style={{ flex: 1, display: 'flex', justifyContent: 'center' }}>
+              <img src="/images/eco main..jpg" alt="Tree Plantation" style={{ width: '100%', maxWidth: '520px', height: '550px', objectFit: 'cover', borderRadius: '40px', transition: '0.6s ease', transform: 'perspective(1000px) rotateY(-10deg)', boxShadow: '0 30px 60px rgba(0,0,0,0.18)', animation: 'meFloatImage 4s ease-in-out infinite' }} />
+            </div>
+          </div>
+        </section>
+
+        <section className="impact">
+          <div className="box">
+            <div className="card"><h2>25+</h2><p>Machines Installed</p></div>
+            <div className="card"><h2>10K+</h2><p>Bottles Recycled</p></div>
+            <div className="card"><h2>15+</h2><p>Metro Stations</p></div>
+          </div>
+        </section>
+
+        <section className="work">
+          <h2>Our Activities</h2>
+          <div className="grid">
+            <div className="item"><img src="/images/eco5.jpeg" alt="" /></div>
+            <div className="item"><img src="/images/eco3.jpeg" alt="" /></div>
+            <div className="item"><img src="/images/eco2.jpeg" alt="" /></div>
+            <div className="item"><img src="/images/eco7.jpeg" alt="" /></div>
+            <div className="item"><img src="/images/eco66.jpeg" alt="" /></div>
+            <div className="item"><img src="/images/eco44.jpeg" alt="" /></div>
+          </div>
+        </section>
+
+        <section className="green-earth-wrap">
+          <div className="green-earth-container">
+            <div className="green-earth-gallery">
+              <div className="green-earth-main-img">
+                <img src="/images/tree1.jpg" alt="" />
+              </div>
+              <div className="green-earth-bottom-grid">
+                <div className="green-earth-small-card"><img src="/images/tree2.jpg" alt="" /></div>
+                <div className="green-earth-small-card"><img src="/images/tree3.jpg" alt="" /></div>
+                <div className="green-earth-small-card"><img src="/images/tree4.jpg" alt="" /></div>
+              </div>
+            </div>
+            <div className="green-earth-content">
+              <h2>Tree Plantation</h2>
+              <p>
+                Our Tree Plantation initiative is dedicated to creating a greener, healthier, and more sustainable future for
+                communities. Through collective efforts, we plant trees in schools, public spaces, villages, and urban areas
+                to improve air quality and protect nature.
+              </p>
+              <p>
+                Every tree planted is a step toward reducing pollution, conserving biodiversity, and spreading environmental
+                awareness among people. Together, we aim to inspire communities to care for the planet and build a cleaner tomorrow.
+              </p>
+              <div className="green-earth-points">
+                <div className="green-earth-box"><h3>500+</h3><span>Trees Planted</span></div>
+                <div className="green-earth-box"><h3>20+</h3><span>Volunteer Teams</span></div>
+                <div className="green-earth-box"><h3>15+</h3><span>Communities Reached</span></div>
+              </div>
+              <Link to="/donate" className="green-earth-btn">Join The Mission</Link>
+            </div>
+          </div>
+        </section>
+
+        <section className="hero">
+          <div className="hero-content">
+            <div className="hero-left">
+              <span className="tag">Beach Sevak Initiative</span>
+              <h1>Clean Beaches, Safe Oceans, Better Future</h1>
+              <p>
+                Beach Sevak by Being Sevak focuses on cleaning coastal areas,
+                protecting marine life and spreading awareness about ocean waste.
+              </p>
+              <div className="btns">
+                <a href="#impact" className="btn primary">Join Mission</a>
+              </div>
+            </div>
+            <div className="hero-right">
+              <img src="/images/beach1.png" alt="Beach Sevak" />
+            </div>
+          </div>
+        </section>
+
+        <section className="impact">
+          <div className="box">
+            <div className="card"><h2>120+</h2><p>Clean Drives</p></div>
+            <div className="card"><h2>5T+</h2><p>Waste Removed</p></div>
+            <div className="card"><h2>500+</h2><p>Volunteers</p></div>
+          </div>
+        </section>
+
+        <section className="work">
+          <h2>Our Activities</h2>
+          <div className="grid">
+            <div className="item"><img src="/images/beach2.jpeg" alt="" /></div>
+            <div className="item"><img src="/images/beach3.jpeg" alt="" /></div>
+            <div className="item"><img src="/images/beach4.jpeg" alt="" /></div>
+          </div>
+        </section>
+
+        <section className="sevak-donation" id="donate">
+          <div className="sevak-donation-content">
+            <div className="sevak-left">
+              <span className="sevak-tag">Mission Eco Warriors</span>
+              <h2 className="sevak-title">Fight Today for a Greener Tomorrow</h2>
+              <p className="sevak-desc">
+                Join our Eco Warriors movement to protect nature through tree plantation,
+                waste management, recycling awareness, and climate action for a sustainable future.
+              </p>
+            </div>
+            <div className="sevak-right">
+              <Link to="/donate" className="sevak-btn">Donate Now</Link>
+            </div>
+          </div>
+        </section>
+
+        <br />
+
+        <section className="testimonial-section">
+          <div className="section-header">
+            <h2>What Our Donors Say</h2>
+          </div>
+          <div className="testimonial-grid">
+            <div className="testimonial-card">
+              <p>"Being Sevak is doing incredible work for visually impaired and needy families. Proud to support this mission."</p>
+              <h4>Riya Sharma</h4>
+            </div>
+            <div className="testimonial-card">
+              <p>"Transparent work, genuine impact, and a wonderful team dedicated to helping people with dignity."</p>
+              <h4>Rahul Mehta</h4>
+            </div>
+            <div className="testimonial-card">
+              <p>"Every donation creates real change. Their food distribution drives truly touch lives."</p>
+              <h4>Anjali Verma</h4>
+            </div>
+          </div>
+        </section>
+
+        <section className="tax-box">
+          <p>Get <b>50% Exemption</b> on your donation under <b>Section 80G of Income Tax Act 1961</b></p>
+        </section>
+      </div>
+    </>
+  );
+}

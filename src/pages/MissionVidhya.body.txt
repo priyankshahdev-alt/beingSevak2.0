@@ -1,0 +1,130 @@
+﻿<div className="mission-vidhya">
+        <section className="tax-box">
+          <h1>Mission Vidhya</h1>
+        </section>
+
+        <MissionHero mission="vidhya" />
+
+        <MissionDonate mission="vidhya" />
+        <BankDetails />
+
+        <section className="hero-section">
+          <div className="hero-left">
+            <span className="tag">Education For Every Child</span>
+            <h1><span>Vidhya</span> Project</h1>
+            <p>Being Sevak Charitable Trust presents Project Vidhya â€“ Fight Against Illiteracy, an initiative dedicated to empowering disabled and underprivileged children through education and personal development.</p>
+            <div className="hero-buttons">
+              <a href="#donate" className="primary-btn">Support Education</a>
+            </div>
+          </div>
+          <div className="hero-right">
+            <div className="main-image-card">
+              <img src="/images/v1.jpg" alt="Children Education" style={{ borderRadius: '20px' }} />
+              <div className="floating-card card1">
+                <h3>12K+</h3>
+                <p>Students Helped</p>
+              </div>
+              <div className="floating-card card2">
+                <h3>150+</h3>
+                <p>Education Drives</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="about-section" id="about" style={{ marginTop: '1px' }}>
+          <div className="about-image">
+            <img src="/images/v2.jpg" alt="Education" />
+          </div>
+          <div className="about-content">
+            <span className="mini-title">About Programme</span>
+            <h2>Building Future Through <span>Education</span></h2>
+            <p>Our mission is to empower children from financially weak backgrounds by providing quality education support. From notebooks and school kits to awareness programmes and mentorship â€” we aim to create equal opportunities for every child.</p>
+            <div className="feature-boxes">
+              <div className="feature-card">
+                <div className="icon">&#128218;</div>
+                <h4>School Kits</h4>
+                <p>Educational support material for children.</p>
+              </div>
+              <div className="feature-card">
+                <div className="icon">&#127891;</div>
+                <h4>Learning Support</h4>
+                <p>Helping children continue quality education.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="impact-section" id="impact">
+          <div className="section-heading">
+            <span>Our Impact</span>
+            <h2>Changing Lives Through Learning</h2>
+          </div>
+          <div className="impact-grid">
+            <div className="impact-card">
+              <h3>10,000+</h3>
+              <p>Educational Kits Distributed</p>
+            </div>
+            <div className="impact-card">
+              <h3>50+</h3>
+              <p>Communities Reached</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="gallery-section" id="gallery">
+          <div className="section-heading">
+            <span>Gallery</span>
+            <h2>Moments Of Hope & Education</h2>
+          </div>
+          <div className="gallery-grid">
+            <div className="gallery-item"><img src="/images/V3.jpg" alt="" /></div>
+            <div className="gallery-item big"><img src="/images/v4.png" alt="" /></div>
+            <div className="gallery-item"><img src="/images/V5.jpg" alt="" /></div>
+            <div className="gallery-item"><img src="/images/v6.jpg" alt="" /></div>
+            <div className="gallery-item"><img src="/images/v7.jpeg" alt="" /></div>
+          </div>
+        </section>
+
+        <section className="sevak-donation">
+          <div className="sevak-donation-content">
+            <div className="sevak-left">
+              <span className="sevak-tag">Support A Child</span>
+              <h2 className="sevak-title">Help Us Continue This Educational Mission</h2>
+              <p className="sevak-desc">Your donation helps children receive books, school kits and access to learning opportunities.</p>
+            </div>
+            <div className="sevak-right">
+              <a href="#" className="sevak-btn">Donate Now</a>
+            </div>
+          </div>
+        </section>
+
+        <section className="testimonial-section">
+          <div className="section-header">
+            <h2>What Our Donors Say</h2>
+          </div>
+          <div className="testimonial-grid">
+            <div className="testimonial-card">
+              <p>"Being Sevak is doing incredible work for visually impaired and needy families. Proud to support this mission."</p>
+              <h4>Riya Sharma</h4>
+            </div>
+            <div className="testimonial-card">
+              <p>"Transparent work, genuine impact, and a wonderful team dedicated to helping people with dignity."</p>
+              <h4>Rahul Mehta</h4>
+            </div>
+            <div className="testimonial-card">
+              <p>"Every donation creates real change. Their food distribution drives truly touch lives."</p>
+              <h4>Anjali Verma</h4>
+            </div>
+          </div>
+        </section>
+
+        <section className="tax-box">
+          <p>Get <b>50% Exemption</b> on your donation under <b>Section 80G of Income Tax Act 1961</b></p>
+        </section>
+      </div>
+    </>
+  );
+};
+
+export default MissionVidhya;

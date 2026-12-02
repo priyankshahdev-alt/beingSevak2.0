@@ -1,0 +1,206 @@
+﻿<div className="mission-aurat">
+        <section className="tax-box">
+          <h1>Mission Aurat</h1>
+        </section>
+
+        <MissionHero mission="aurat" />
+
+        <MissionDonate mission="aurat" />
+        <BankDetails />
+
+        <section className="hero">
+          <div className="hero-content">
+            <div className="hero-left">
+              <span className="mini-title">Women Empowerment Initiative</span>
+              <h1>Empowering <span>Women</span><br />Creating Brighter Futures</h1>
+              <p>Aurat is dedicated to uplifting women through education, skill development, healthcare awareness and self-reliance. Together we can build stronger families and empowered communities.</p>
+              <div className="hero-buttons">
+                <a href="#donate" className="primary-btn">Support Mission</a>
+              </div>
+            </div>
+            <div className="hero-right">
+              <div className="image-box">
+                <img src="/images/aurat7.jpg" alt="Women Empowerment" />
+                <div className="floating-card card1">
+                  <h3>15K+</h3>
+                  <p>Women Supported</p>
+                </div>
+                <div className="floating-card card2">
+                  <h3>120+</h3>
+                  <p>Awareness Drives</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="about-section" id="about">
+          <div className="about-image">
+            <img src="/images/aurat6.jpg" alt="Women" />
+          </div>
+          <div className="about-content">
+            <span>About Aurat</span>
+            <h2>Supporting Women With Dignity & Opportunity</h2>
+            <p>Aurat focuses on helping women become independent and confident through education, awareness campaigns, vocational training and community support.</p>
+            <div className="about-grid">
+              <div className="about-box">
+                <h3>Education</h3>
+                <p>Encouraging girls and women towards learning opportunities.</p>
+              </div>
+              <div className="about-box">
+                <h3>Skill Training</h3>
+                <p>Providing practical training to create sustainable livelihoods.</p>
+              </div>
+              <div className="about-box">
+                <h3>Health Support</h3>
+                <p>Promoting healthcare awareness and hygiene initiatives.</p>
+              </div>
+              <div className="about-box">
+                <h3>Self Reliance</h3>
+                <p>Helping women build confidence and financial independence.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <section className="mission-section" id="mission">
+          <div className="impact-content">
+            <span>Our Mission</span>
+            <h2>Building Hope Through Empowerment</h2>
+          </div>
+          <div className="mission-cards">
+            <div className="mission-card">
+              <div className="icon">01</div>
+              <h3>Awareness Programs</h3>
+              <p>Conducting campaigns to spread awareness about women's rights, health and education.</p>
+            </div>
+            <div className="mission-card">
+              <div className="icon">02</div>
+              <h3>Skill Development</h3>
+              <p>Creating opportunities for women through practical training and workshops.</p>
+            </div>
+            <div className="mission-card">
+              <div className="icon">03</div>
+              <h3>Community Support</h3>
+              <p>Building safe and supportive communities where women can grow confidently.</p>
+            </div>
+          </div>
+        </section>
+
+<section className="about-section">
+          <div className="about-content">
+            <span className="mini-title" style={{ textAlign: "center", display: "block" }}>Baby Feeding Project</span>
+            <h2 style={{ textAlign: "center" }}>Safe Feeding Spaces For Mothers & Babies</h2>
+            <p>
+              Our Baby Feeding Project initiative creates safe and comfortable feeding
+              spaces where mothers can feed and care for their babies peacefully in
+              public places with privacy, hygiene and proper support.
+            </p>
+            <div className="about-grid">
+              <div className="about-box">
+                <h3>Baby Feeding Rooms</h3>
+                <p>Providing clean and safe feeding areas for mothers and babies.</p>
+              </div>
+              <div className="about-box">
+                <h3>Mother Support</h3>
+                <p>Helping mothers with comfortable care facilities in public places.</p>
+              </div>
+              <div className="about-box">
+                <h3>Hygienic Environment</h3>
+                <p>Maintaining cleanliness and safety for newborn baby care.</p>
+              </div>
+              <div className="about-box">
+                <h3>Public Care Centers</h3>
+                <p>Setting up baby care centers at different public locations.</p>
+              </div>
+            </div>
+          </div>
+          <div className="about-image">
+            <img src="/images/g1.jpeg" alt="Baby Feeding Project" />
+          </div>
+        </section>
+
+        <section className="impact-section" id="impact">
+          <div className="impact-wrapper">
+            <div className="impact-content">
+              <span>Our Impact</span>
+              <h2>Creating Positive Change Every Day</h2>
+              <p>Through continuous outreach and empowerment initiatives, Aurat is helping women discover confidence, independence and hope.</p>
+              <div className="impact-stats">
+                <div>
+                  <h3>500+</h3>
+                  <p>Training Sessions</p>
+                </div>
+                <div>
+                  <h3>20+</h3>
+                  <p>Communities Reached</p>
+                </div>
+                <div>
+                  <h3>10K+</h3>
+                  <p>Lives Impacted</p>
+                </div>
+              </div>
+            </div>
+            <div className="impact-image">
+              <img src="/images/auratImpact.jpeg" alt="" />
+            </div>
+          </div>
+        </section>
+
+        <section className="gallery-section" id="gallery">
+          <div className="gallery-title">
+            <span>Program Highlights</span>
+            <h2>Moments Of Empowerment</h2>
+            <p>Together we create opportunities, confidence and hope for women through impactful community initiatives.</p>
+          </div>
+          <div className="gallery-grid">
+            <div className="gallery-card"><img src="/images/aurat1.jpg" alt="Awareness Drive" /></div>
+            <div className="gallery-card"><img src="/images/aurat2.jpg" alt="Women Support" /></div>
+            <div className="gallery-card"><img src="/images/aurat3.jpg" alt="Skill Training" /></div>
+            <div className="gallery-card"><img src="/images/aurat4.jpg" alt="Community Care" /></div>
+          </div>
+        </section>
+
+        <section className="sevak-donation" id="donation-section">
+          <div className="sevak-donation-content">
+            <div className="sevak-left">
+              <span className="sevak-tag">Mission Aurat</span>
+              <h2 className="sevak-title">Empower Her, Empower Society</h2>
+              <p className="sevak-desc">Help women gain education, skills, healthcare, and opportunities to lead independent and dignified lives.</p>
+            </div>
+            <div className="sevak-right">
+              <a href="#" className="sevak-btn">Donate Now</a>
+            </div>
+          </div>
+        </section>
+
+        <section className="testimonial-section">
+          <div className="section-header">
+            <h2>What Our Donors Say</h2>
+          </div>
+          <div className="testimonial-grid">
+            <div className="testimonial-card">
+              <p>Being Sevak is doing incredible work for visually impaired and needy families. Proud to support this mission.</p>
+              <h4>Riya Sharma</h4>
+            </div>
+            <div className="testimonial-card">
+              <p>Transparent work, genuine impact, and a wonderful team dedicated to helping people with dignity.</p>
+              <h4>Rahul Mehta</h4>
+            </div>
+            <div className="testimonial-card">
+              <p>Every donation creates real change. Their food distribution drives truly touch lives.</p>
+              <h4>Anjali Verma</h4>
+            </div>
+          </div>
+        </section>
+
+        <section className="tax-box">
+          <p>Get <b>50% Exemption</b> on your donation under <b>Section 80G of Income Tax Act 1961</b></p>
+        </section>
+      </div>
+    </>
+  );
+};
+
+export default MissionAurat;
