@@ -296,7 +296,8 @@ export default function Home() {
     { id: 'month-jun', label: 'Jun 2026', img: 'images/JUNE.jpeg' },
     { id: 'month-jul', label: 'Jul 2026', img: 'images/JULY.jpeg' },
     { id: 'month-aug', label: 'Aug 2026', img: 'images/agust report.jpeg' },
-    { id: 'month-sep', label: 'Sep 2026', img: 'images/SEPT.jpeg' }
+    { id: 'month-sep', label: 'Sep 2026', img: 'images/SEPT.jpeg' },
+    { id: 'month-oct', label: 'Oct 2026', img: 'latesUpdates/OCT.jpeg' }
   ];
 
   const celebrityNotes = [
