@@ -1,0 +1,6511 @@
+{
+ "url": "http://localhost:5173",
+ "at": "2026-10-28T07:25:54.691Z",
+ "allow": [],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 12,
+   "filled": [
+    0.88,
+    1,
+    0.53,
+    1,
+    1,
+    1,
+    1,
+    0.95,
+    0.85,
+    1,
+    0.81,
+    1
+   ],
+   "motion": {
+    "elements": 68,
+    "css": 18,
+    "transitions": 50,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 11409,
+     "screens": 12.7,
+     "words": 2519,
+     "img": 153,
+     "video": 0,
+     "canvas": 0,
+     "svg": 0,
+     "sections": 18,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 76,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "bs.png",
+      "about1.png",
+      "m1.jpeg",
+      "eye.jpeg",
+      "PO2.jpeg",
+      "sharman.jpg",
+      "shankar.jpg",
+      "ghansyam.jpg"
+     ],
+     "blendText": 0,
+     "sideScrollers": 1,
+     "brokenImages": [
+      "http://localhost:5173/banner.jpg"
+     ],
+     "emoji": [
+      "❝",
+      "🌾",
+      "📚",
+      "👩",
+      "💪",
+      "🐾"
+     ],
+     "videosNoPoster": 0
+    },
+    "hero": null,
+    "h1": {
+     "text": "Nourishing Lives Through Every Meal & Ration Kit",
+     "words": 8,
+     "lines": 3,
+     "size": 36,
+     "font": "Poppins"
+    },
+    "headings": [
+     {
+      "text": "ABOUT BEING SEVAK CHARITABLE TRUST",
+      "words": 5,
+      "chars": 34,
+      "lines": 1,
+      "size": 30,
+      "vw": 2.1,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.4,
+      "top": 1093,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Support Education",
+      "words": 2,
+      "chars": 17,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Poppins",
+      "weight": 700,
+      "tracking": 0.036,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.36,
+      "top": 1993,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Nourishing Lives Through Every Meal & Ration Kit",
+      "words": 8,
+      "chars": 48,
+      "lines": 3,
+      "size": 36,
+      "vw": 2.5,
+      "font": "Poppins",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.36,
+      "top": 2035,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Help Us Transform A Child's Life",
+      "words": 6,
+      "chars": 32,
+      "lines": 2,
+      "size": 55,
+      "vw": 3.8,
+      "font": "Poppins",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.36,
+      "top": 2163,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Sevak Eye Health Programme",
+      "words": 4,
+      "chars": 26,
+      "lines": 1,
+      "size": 50,
+      "vw": 3.5,
+      "font": "Poppins",
+      "weight": 600,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.55,
+      "top": 2857,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Protecting Vision With Compassion",
+      "words": 4,
+      "chars": 33,
+      "lines": 2,
+      "size": 54,
+      "vw": 3.8,
+      "font": "Poppins",
+      "weight": 800,
+      "tracking": 0,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.6,
+      "top": 2972,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "9225+",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.12,
+      "top": 3225,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "5156+",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.12,
+      "top": 3225,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "4389+",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "right",
+      "widthRatio": 0.12,
+      "top": 3225,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "767+",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "right",
+      "widthRatio": 0.12,
+      "top": 3225,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Urgent Appeals",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 48,
+      "vw": 3.3,
+      "font": "Montserrat",
+      "weight": 800,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.97,
+      "top": 3507,
+      "mixedFonts": [
+       "Montserrat",
+       "Poppins"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Stories That Matter.",
+      "words": 3,
+      "chars": 20,
+      "lines": 1,
+      "size": 54,
+      "vw": 3.8,
+      "font": "Montserrat",
+      "weight": 800,
+      "tracking": -0.033,
+      "leading": 1.12,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.37,
+      "top": 4304,
+      "mixedFonts": [
+       "Montserrat",
+       "Poppins"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "07",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 30,
+      "vw": 2.1,
+      "font": "Poppins",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.02,
+      "top": 4353,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Health To Hygiene",
+      "words": 3,
+      "chars": 17,
+      "lines": 1,
+      "size": 39,
+      "vw": 2.7,
+      "font": "Montserrat",
+      "weight": 800,
+      "tracking": -0.026,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.28,
+      "top": 4524,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Most Needed",
+      "words": 2,
+      "chars": 11,
+      "lines": 1,
+      "size": 48,
+      "vw": 3.3,
+      "font": "Montserrat",
+      "weight": 800,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.97,
+      "top": 5100,
+      "mixedFonts": [
+       "Montserrat",
+       "Poppins"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Celebrity Notes",
+      "words": 2,
+      "chars": 15,
+      "lines": 1,
+      "size": 48,
+      "vw": 3.3,
+      "font": "Poppins",
+      "weight": 800,
+      "tracking": -0.01,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.45,
+      "top": 5864,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Transforming Metro Stations with Care & Community",
+      "words": 7,
+      "chars": 49,
+      "lines": 2,
+      "size": 34,
+      "vw": 2.4,
+      "font": "Montserrat",
+      "weight": 800,
+      "tracking": -0.018,
+      "leading": 1.14,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.46,
+      "top": 6599,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "OUR PROMISE TO YOU :",
+      "words": 5,
+      "chars": 20,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "Montserrat",
+      "weight": 800,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.7,
+      "top": 7365,
+      "mixedFonts": [
+       "Montserrat",
+       "Poppins"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Our Activities",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 48,
+      "vw": 3.3,
+      "font": "Montserrat",
+      "weight": 800,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 1,
+      "top": 7635,
+      "mixedFonts": [
+       "Montserrat",
+       "Poppins"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "OUR PARTNERS",
+      "words": 2,
+      "chars": 12,
+      "lines": 1,
+      "size": 42,
+      "vw": 2.9,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0.048,
+      "leading": 1.5,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.23,
+      "top": 8248,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "11 Years of Impact",
+      "words": 4,
+      "chars": 18,
+      "lines": 1,
+      "size": 40,
+      "vw": 2.8,
+      "font": "Montserrat",
+      "weight": 800,
+      "tracking": -0.028,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.25,
+      "top": 8694,
+      "mixedFonts": [
+       "Montserrat",
+       "Poppins"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "0 1 2 3 4 5 6 7 8 9",
+      "words": 10,
+      "chars": 19,
+      "lines": 10,
+      "size": 37.6,
+      "vw": 2.6,
+      "font": "Poppins",
+      "weight": 900,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.02,
+      "top": 8784,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "0 1 2 3 4 5 6 7 8 9",
+      "words": 10,
+      "chars": 19,
+      "lines": 10,
+      "size": 37.6,
+      "vw": 2.6,
+      "font": "Poppins",
+      "weight": 900,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.02,
+      "top": 8784,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": ",",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 37.6,
+      "vw": 2.6,
+      "font": "Poppins",
+      "weight": 900,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "left",
+      "widthRatio": 0.01,
+      "top": 8784,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "0 1 2 3 4 5 6 7 8 9",
+      "words": 10,
+      "chars": 19,
+      "lines": 10,
+      "size": 37.6,
+      "vw": 2.6,
+      "font": "Poppins",
+      "weight": 900,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.02,
+      "top": 8784,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "0 1 2 3 4 5 6 7 8 9",
+      "words": 10,
+      "chars": 19,
+      "lines": 10,
+      "size": 37.6,
+      "vw": 2.6,
+      "font": "Poppins",
+      "weight": 900,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.02,
+      "top": 8784,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": ",",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 37.6,
+      "vw": 2.6,
+      "font": "Poppins",
+      "weight": 900,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "left",
+      "widthRatio": 0.01,
+      "top": 8784,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9",
+      "words": 20,
+      "chars": 39,
+      "lines": 20,
+      "size": 37.6,
+      "vw": 2.6,
+      "font": "Poppins",
+      "weight": 900,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.02,
+      "top": 8784,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9",
+      "words": 30,
+      "chars": 59,
+      "lines": 30,
+      "size": 37.6,
+      "vw": 2.6,
+      "font": "Poppins",
+      "weight": 900,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.02,
+      "top": 8784,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9",
+      "words": 40,
+      "chars": 79,
+      "lines": 40,
+      "size": 37.6,
+      "vw": 2.6,
+      "font": "Poppins",
+      "weight": 900,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.02,
+      "top": 8784,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "What Our Donors Says",
+      "words": 4,
+      "chars": 20,
+      "lines": 1,
+      "size": 42,
+      "vw": 2.9,
+      "font": "Poppins",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.84,
+      "top": 9033,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "❝",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.15,
+      "top": 9205,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "❝",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.15,
+      "top": 9205,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "❝",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.15,
+      "top": 9205,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "❝",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.15,
+      "top": 9205,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "❝",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.15,
+      "top": 9205,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "❝",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.15,
+      "top": 9205,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "❝",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.15,
+      "top": 9205,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "❝",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.15,
+      "top": 9205,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "❝",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.15,
+      "top": 9205,
+      "tag": "div",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 44,
+     "maxLines": 40,
+     "over2Lines": 1,
+     "statements": 9,
+     "centered": 13,
+     "medianWords": 2,
+     "mixedFontHeadings": 8
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Poppins",
+       "share": 0.83,
+       "mono": false
+      },
+      {
+       "family": "Montserrat",
+       "share": 0.11,
+       "mono": false
+      },
+      {
+       "family": "Open Sans",
+       "share": 0.06,
+       "mono": false
+      },
+      {
+       "family": "JetBrains Mono",
+       "share": 0,
+       "mono": false
+      }
+     ],
+     "familyCount": 4,
+     "sizes": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      24,
+      25,
+      27,
+      28,
+      30,
+      32,
+      34,
+      36,
+      38,
+      39,
+      40,
+      42,
+      46,
+      48,
+      50,
+      54,
+      55
+     ],
+     "sizeCount": 32,
+     "notLoaded": [
+      "JetBrains Mono"
+     ],
+     "body": {
+      "font": "Poppins",
+      "size": 15,
+      "leading": 1.9,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 7.2
+     },
+     "measureChars": 77,
+     "max": {
+      "size": 55,
+      "vw": 3.8,
+      "font": "Poppins",
+      "text": "Help Us Transform A Child's Life"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 24,
+     "microLabelShare": 0.03,
+     "microSamples": [
+      "OUR IMPACT",
+      "REAL PEOPLE. REAL CHANGE.",
+      "HEALTH & HYGIENE",
+      "BEING SEVAK CHARITABLE TRUST",
+      "WORDS OF APPRECIATION",
+      "Urban Infrastructure Initiative"
+     ],
+     "upperShare": 0.05,
+     "centerShare": 0.13,
+     "smallText": 112
+    },
+    "eyebrows": [
+     {
+      "text": "REAL PEOPLE. REAL CHANGE.",
+      "above": "Stories That Matter.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 10,
+      "top": 4274
+     },
+     {
+      "text": "HEALTH & HYGIENE",
+      "above": "Health To Hygiene",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 9,
+      "top": 4488
+     },
+     {
+      "text": "WORDS OF APPRECIATION",
+      "above": "Celebrity Notes",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 5833
+     },
+     {
+      "text": "Urban Infrastructure Initiative",
+      "above": "Transforming Metro Stations with Care & ",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 10,
+      "top": 6573
+     },
+     {
+      "text": "Read More →",
+      "above": "OUR PARTNERS",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 8151
+     },
+     {
+      "text": "Since 2015 · 11 Years of Impact",
+      "above": "11 Years of Impact",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": true,
+      "size": 10,
+      "top": 8655
+     }
+    ],
+    "numbered": [
+     {
+      "text": "07",
+      "size": 30,
+      "top": 4353
+     },
+     {
+      "text": "01",
+      "size": 9,
+      "top": 4948
+     },
+     {
+      "text": "02",
+      "size": 9,
+      "top": 4948
+     },
+     {
+      "text": "03",
+      "size": 9,
+      "top": 4948
+     },
+     {
+      "text": "04",
+      "size": 9,
+      "top": 4948
+     },
+     {
+      "text": "05",
+      "size": 9,
+      "top": 4948
+     },
+     {
+      "text": "06",
+      "size": 9,
+      "top": 4948
+     },
+     {
+      "text": "07",
+      "size": 9,
+      "top": 4948
+     },
+     {
+      "text": "08",
+      "size": 9,
+      "top": 4948
+     },
+     {
+      "text": "09",
+      "size": 9,
+      "top": 4948
+     },
+     {
+      "text": "01",
+      "size": 10,
+      "top": 6713
+     },
+     {
+      "text": "02",
+      "size": 10,
+      "top": 6713
+     }
+    ],
+    "color": {
+     "bodyBg": "#f5fcfd",
+     "bodyBgHsl": {
+      "h": 187,
+      "s": 0.67,
+      "l": 0.98
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#111111",
+       "top": 245,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0.07
+       }
+      },
+      {
+       "color": "#f8fbfc",
+       "top": 889,
+       "hsl": {
+        "h": 195,
+        "s": 0.4,
+        "l": 0.98
+       }
+      },
+      {
+       "color": "#f4f6f8",
+       "top": 2771,
+       "hsl": {
+        "h": 210,
+        "s": 0.22,
+        "l": 0.96
+       }
+      },
+      {
+       "color": "#f6f9fb",
+       "top": 4184,
+       "hsl": {
+        "h": 204,
+        "s": 0.38,
+        "l": 0.97
+       }
+      },
+      {
+       "color": "#ffffff",
+       "top": 4439,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      },
+      {
+       "color": "#f6f9fc",
+       "top": 5758,
+       "hsl": {
+        "h": 210,
+        "s": 0.5,
+        "l": 0.98
+       }
+      },
+      {
+       "color": "#04183d",
+       "top": 10888,
+       "hsl": {
+        "h": 219,
+        "s": 0.88,
+        "l": 0.13
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#666666",
+       "share": 0.28
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.17
+      },
+      {
+       "color": "#000000",
+       "share": 0.1
+      },
+      {
+       "color": "#657384",
+       "share": 0.1
+      },
+      {
+       "color": "#00a3da",
+       "share": 0.06
+      }
+     ],
+     "button": {
+      "bg": "#00a3da",
+      "hsl": {
+       "h": 195,
+       "s": 1,
+       "l": 0.43
+      },
+      "fg": "#ffffff"
+     },
+     "lowContrast": [
+      {
+       "text": "VISA",
+       "ratio": 2.7,
+       "need": 4.5,
+       "size": 10,
+       "fg": "#00a3d4",
+       "bg": "#f0f4ff"
+      },
+      {
+       "text": "Appeals",
+       "ratio": 2.7,
+       "need": 3,
+       "size": 48,
+       "fg": "#00a3da",
+       "bg": "#f4f6f8"
+      },
+      {
+       "text": "REAL PEOPLE. REAL CHANGE.",
+       "ratio": 2.7,
+       "need": 4.5,
+       "size": 10,
+       "fg": "#00a3da",
+       "bg": "#f6f9fb"
+      },
+      {
+       "text": "Matter.",
+       "ratio": 2.7,
+       "need": 3,
+       "size": 54,
+       "fg": "#00a3da",
+       "bg": "#f6f9fb"
+      },
+      {
+       "text": "Health To Hygiene",
+       "ratio": 2.7,
+       "need": 4.5,
+       "size": 10,
+       "fg": "#00a3da",
+       "bg": "#f6f9fb"
+      },
+      {
+       "text": "Needed",
+       "ratio": 2.7,
+       "need": 3,
+       "size": 48,
+       "fg": "#00a3da",
+       "bg": "#f4f6f8"
+      }
+     ]
+    },
+    "buttons": {
+     "count": 38,
+     "inHero": 7,
+     "radius": 8,
+     "height": 40,
+     "withShadow": 3,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "DONATE",
+      "₹1,000 INR",
+      "₹5,000 INR",
+      "₹10,000 INR",
+      "₹15,000 INR"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 132,
+     "shadowOverlay": 3,
+     "shadowSamples": [
+      "div.quick-donate-bar → rgba(0, 0, 0, 0.06) 0px 2px 8px 0px",
+      "section.hero-slider → rgba(0, 0, 0, 0.18) 0px 8px 32px 0px",
+      "img.about-img → rgba(0, 0, 0, 0.18) 0px 25px 45px 0px, rgba(244, 45, 146, 0.18) 0px 10px 20px 0p",
+      "div.about-box → rgba(0, 0, 0, 0.08) 0px 10px 30px 0px"
+     ],
+     "gradients": 5,
+     "scrims": 1,
+     "gradientSamples": [
+      "header.navbar → linear-gradient(to right, rgb(0, 155, 212) 0%, rgb(2, 133, 195) 25%, rgb(4, 111, 177) 50%, rgb(7, 77, 151) 75%",
+      "div.impact-image-shade → linear-gradient(rgba(12, 34, 52, 0.25) 0%, rgba(0, 0, 0, 0) 36%, rgba(12, 34, 52, 0.5) 100%)",
+      "div.overlay → linear-gradient(to right, rgb(0, 155, 212) 0%, rgb(2, 133, 195) 25%, rgb(4, 111, 177) 50%, rgb(7, 77, 151) 75%",
+      "section.impact-section.imp-impact → linear-gradient(to right, rgb(0, 155, 212) 0%, rgb(2, 133, 195) 25%, rgb(4, 111, 177) 50%, rgb(7, 77, 151) 75%"
+     ],
+     "gradientText": 0,
+     "hairlines": 9,
+     "hairlineSamples": [
+      "div.quick-donate-bar 1440px",
+      "ul.ms-stats 575px",
+      "div.b-mission-card 460px",
+      "div.b-mission-card 460px",
+      "div.b-mission-card 460px"
+     ],
+     "outlinedBoxes": 13,
+     "dashed": 0,
+     "blurred": 5,
+     "roundedBoxes": 104,
+     "boxRadius": 30,
+     "squareMedia": 7,
+     "roundedMedia": 67,
+     "mediaRadius": 30,
+     "textShadow": 10,
+     "cardRows": [
+      {
+       "count": 4,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 3207
+      },
+      {
+       "count": 8,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 3628
+      },
+      {
+       "count": 4,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 5201
+      },
+      {
+       "count": 4,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 5995
+      },
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 6703
+      },
+      {
+       "count": 35,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 7756
+      },
+      {
+       "count": 10,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 9183
+      }
+     ]
+    },
+    "heroMedia": [
+     {
+      "type": "bg-image",
+      "ratio": 0.7
+     },
+     {
+      "type": "bg-image",
+      "ratio": 0.64
+     },
+     {
+      "type": "bg-image",
+      "ratio": 0.62
+     },
+     {
+      "type": "bg-image",
+      "ratio": 0.62
+     }
+    ],
+    "nav": {
+     "links": 18,
+     "fixed": true,
+     "height": 118,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "montserrat",
+     "open sans",
+     "poppins",
+     "font awesome 6 brands",
+     "font awesome 6 free"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 11409,
+    "margins": {
+     "left": 35,
+     "right": 58
+    },
+    "sections": [
+     {
+      "sel": "section.hero-slider",
+      "tag": "section",
+      "top": 245,
+      "height": 620,
+      "words": 0,
+      "media": 0,
+      "middle": 200,
+      "heading": null,
+      "left": 582,
+      "right": 582,
+      "textLeft": null,
+      "textRight": null,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.about-section",
+      "tag": "section",
+      "top": 889,
+      "height": 900,
+      "words": 78,
+      "media": 1,
+      "middle": 80,
+      "heading": {
+       "text": "ABOUT BEING SEVAK CHARITABLE TRUST",
+       "size": 30,
+       "tag": "h2"
+      },
+      "left": 143,
+      "right": 115,
+      "textLeft": 750,
+      "textRight": 115,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.donation-section",
+      "tag": "section",
+      "top": 1871,
+      "height": 900,
+      "words": 44,
+      "media": 1,
+      "middle": 70,
+      "heading": {
+       "text": "Help Us Transform",
+       "size": 55,
+       "tag": "h1"
+      },
+      "left": 175,
+      "right": 175,
+      "textLeft": 745,
+      "textRight": 175,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.eye-health-slide",
+      "tag": "section",
+      "top": 2771,
+      "height": 714,
+      "words": 49,
+      "media": 1,
+      "middle": 60,
+      "heading": {
+       "text": "Protecting Vision",
+       "size": 54,
+       "tag": "h2"
+      },
+      "left": 70,
+      "right": 70,
+      "textLeft": 510,
+      "textRight": 70,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.causes-section",
+      "tag": "section",
+      "top": 3485,
+      "height": 700,
+      "words": 94,
+      "media": 8,
+      "middle": 434,
+      "heading": {
+       "text": "Urgent",
+       "size": 48,
+       "tag": "h2"
+      },
+      "left": 0,
+      "right": 0,
+      "textLeft": 20,
+      "textRight": 20,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.impact-stories",
+      "tag": "section",
+      "top": 4184,
+      "height": 894,
+      "words": 83,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "Stories That",
+       "size": 54,
+       "tag": "h2"
+      },
+      "left": 80,
+      "right": 80,
+      "textLeft": 80,
+      "textRight": 80,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.causes-section",
+      "tag": "section",
+      "top": 5078,
+      "height": 680,
+      "words": 84,
+      "media": 4,
+      "middle": 24,
+      "heading": {
+       "text": "Most",
+       "size": 48,
+       "tag": "h2"
+      },
+      "left": 70,
+      "right": 70,
+      "textLeft": 90,
+      "textRight": 90,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.celebrity-notes-section",
+      "tag": "section",
+      "top": 5758,
+      "height": 758,
+      "words": 123,
+      "media": 4,
+      "middle": 24,
+      "heading": {
+       "text": "Celebrity",
+       "size": 48,
+       "tag": "h2"
+      },
+      "left": 87,
+      "right": 87,
+      "textLeft": 103,
+      "textRight": 103,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.ms-section",
+      "tag": "section",
+      "top": 6516,
+      "height": 766,
+      "words": 182,
+      "media": 2,
+      "middle": 0,
+      "heading": {
+       "text": "Transforming Metro Stations with Care & Community",
+       "size": 34,
+       "tag": "h2"
+      },
+      "left": 130,
+      "right": 137,
+      "textLeft": 130,
+      "textRight": 137,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.promise-xection",
+      "tag": "section",
+      "top": 7282,
+      "height": 353,
+      "words": 68,
+      "media": 1,
+      "middle": 100,
+      "heading": {
+       "text": "OUR PROMISE",
+       "size": 36,
+       "tag": "h2"
+      },
+      "left": 121,
+      "right": 78,
+      "textLeft": 371,
+      "textRight": 78,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.how-we-work",
+      "tag": "section",
+      "top": 7635,
+      "height": 570,
+      "words": 90,
+      "media": 35,
+      "middle": 5170,
+      "heading": {
+       "text": "Our",
+       "size": 48,
+       "tag": "h2"
+      },
+      "left": 0,
+      "right": 0,
+      "textLeft": 0,
+      "textRight": 0,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.projects-section",
+      "tag": "section",
+      "top": 8205,
+      "height": 410,
+      "words": 2,
+      "media": 0,
+      "middle": 4150,
+      "heading": {
+       "text": "OUR",
+       "size": 42,
+       "tag": "h1"
+      },
+      "left": 0,
+      "right": 0,
+      "textLeft": 558,
+      "textRight": 558,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.impact-section.imp-impact",
+      "tag": "section",
+      "top": 8615,
+      "height": 314,
+      "words": 514,
+      "media": 0,
+      "middle": 76,
+      "heading": {
+       "text": "11 Years of",
+       "size": 40,
+       "tag": "h2"
+      },
+      "left": 100,
+      "right": 122,
+      "textLeft": 100,
+      "textRight": 122,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.donor-testimonial-section",
+      "tag": "section",
+      "top": 8953,
+      "height": 680,
+      "words": 146,
+      "media": 0,
+      "middle": 70,
+      "heading": {
+       "text": "What Our Donors Says",
+       "size": 42,
+       "tag": "h2"
+      },
+      "left": 25,
+      "right": 35,
+      "textLeft": 25,
+      "textRight": 35,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.how-we-work",
+      "tag": "section",
+      "top": 9633,
+      "height": 152,
+      "words": 20,
+      "media": 0,
+      "middle": 12,
+      "heading": {
+       "text": "Latest",
+       "size": 48,
+       "tag": "h2"
+      },
+      "left": 94,
+      "right": 94,
+      "textLeft": 124,
+      "textRight": 124,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.fs-section",
+      "tag": "section",
+      "top": 9824,
+      "height": 824,
+      "words": 33,
+      "media": 6,
+      "middle": 713,
+      "heading": {
+       "text": "Featured projects",
+       "size": 46,
+       "tag": "h2"
+      },
+      "left": 40,
+      "right": 0,
+      "textLeft": 40,
+      "textRight": 203,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.newsletter-section",
+      "tag": "section",
+      "top": 10648,
+      "height": 216,
+      "words": 13,
+      "media": 0,
+      "middle": 40,
+      "heading": {
+       "text": "Stay",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 270,
+      "right": 270,
+      "textLeft": 270,
+      "textRight": 294,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.footer",
+      "tag": "footer",
+      "top": 10888,
+      "height": 496,
+      "words": 53,
+      "media": 2,
+      "middle": 203,
+      "heading": {
+       "text": "Get in Touch",
+       "size": 22,
+       "tag": "h4"
+      },
+      "left": 40,
+      "right": 40,
+      "textLeft": 40,
+      "textRight": 40,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Nourishing Lives Through Every Meal & Ration Kit",
+      "size": 36,
+      "top": 2035,
+      "firstScreen": false
+     },
+     {
+      "text": "Help Us Transform A Child's Life",
+      "size": 55,
+      "top": 2163,
+      "firstScreen": false
+     },
+     {
+      "text": "OUR PARTNERS",
+      "size": 42,
+      "top": 8248,
+      "firstScreen": false
+     }
+    ],
+    "edgeText": [
+     {
+      "text": "House Repairing Activity",
+      "side": "left",
+      "px": 0
+     },
+     {
+      "text": "Sevak team arranged house repairing activities for",
+      "side": "left",
+      "px": 0
+     },
+     {
+      "text": "Distributing healthy snack kits to underserved com",
+      "side": "right",
+      "px": 0
+     }
+    ],
+    "edges": [
+     {
+      "x": 745,
+      "n": 9
+     },
+     {
+      "x": 510,
+      "n": 4
+     },
+     {
+      "x": 770,
+      "n": 4
+     },
+     {
+      "x": 80,
+      "n": 3
+     },
+     {
+      "x": 371,
+      "n": 3
+     },
+     {
+      "x": 417,
+      "n": 3
+     },
+     {
+      "x": 1070,
+      "n": 3
+     },
+     {
+      "x": 40,
+      "n": 2
+     },
+     {
+      "x": 100,
+      "n": 2
+     },
+     {
+      "x": 312,
+      "n": 2
+     },
+     {
+      "x": 913,
+      "n": 2
+     },
+     {
+      "x": 25,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 50,
+    "bodySize": 15,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0.01,
+    "voidBox": {
+     "x": 0,
+     "y": 120,
+     "w": 300,
+     "h": 60
+    }
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 12,
+   "filled": [
+    0.98,
+    1,
+    0.54,
+    0.45,
+    0.6,
+    0.98,
+    0.75,
+    0.98,
+    1,
+    0.89,
+    0.92,
+    0.51
+   ],
+   "motion": {
+    "elements": 61,
+    "css": 13,
+    "transitions": 48,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 14455,
+     "screens": 14.1,
+     "words": 2504,
+     "img": 153,
+     "video": 0,
+     "canvas": 0,
+     "svg": 0,
+     "sections": 18,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 73,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "about1.png",
+      "m1.jpeg",
+      "eye.jpeg",
+      "i5.jpg",
+      "sharman.jpg",
+      "shankar.jpg",
+      "ghansyam.jpg",
+      "anuu.jpg"
+     ],
+     "blendText": 0,
+     "sideScrollers": 1,
+     "brokenImages": [
+      "http://localhost:5173/banner.jpg"
+     ],
+     "emoji": [
+      "❝",
+      "🌾",
+      "📚",
+      "👩",
+      "💪",
+      "🐾"
+     ],
+     "videosNoPoster": 0
+    },
+    "hero": null,
+    "h1": {
+     "text": "Nourishing Lives Through Every Meal & Ration Kit",
+     "words": 8,
+     "lines": 2,
+     "size": 34.6,
+     "font": "Poppins"
+    },
+    "headings": [
+     {
+      "text": "Nourishing Lives Through Every Meal & Ration Kit",
+      "words": 8,
+      "chars": 48,
+      "lines": 2,
+      "size": 34.6,
+      "vw": 4.5,
+      "font": "Poppins",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.85,
+      "top": 2659,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Help Us Transform A Child's Life",
+      "words": 6,
+      "chars": 32,
+      "lines": 2,
+      "size": 36,
+      "vw": 4.7,
+      "font": "Poppins",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.85,
+      "top": 2742,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Sevak Eye Health Programme",
+      "words": 4,
+      "chars": 26,
+      "lines": 2,
+      "size": 50,
+      "vw": 6.5,
+      "font": "Poppins",
+      "weight": 600,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.93,
+      "top": 3813,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Protecting Vision With Compassion",
+      "words": 4,
+      "chars": 33,
+      "lines": 2,
+      "size": 40,
+      "vw": 5.2,
+      "font": "Poppins",
+      "weight": 800,
+      "tracking": 0,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.93,
+      "top": 4003,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "9225+",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "left",
+      "widthRatio": 0.41,
+      "top": 4256,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "5156+",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "right",
+      "widthRatio": 0.41,
+      "top": 4256,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "4389+",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "left",
+      "widthRatio": 0.41,
+      "top": 4379,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "767+",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "right",
+      "widthRatio": 0.41,
+      "top": 4379,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Urgent Appeals",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Montserrat",
+      "weight": 800,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.95,
+      "top": 4614,
+      "mixedFonts": [
+       "Montserrat",
+       "Poppins"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Stories That Matter.",
+      "words": 3,
+      "chars": 20,
+      "lines": 1,
+      "size": 33,
+      "vw": 4.3,
+      "font": "Montserrat",
+      "weight": 800,
+      "tracking": -0.055,
+      "leading": 1.12,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.63,
+      "top": 5362,
+      "mixedFonts": [
+       "Montserrat",
+       "Poppins"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "06",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 30,
+      "vw": 3.9,
+      "font": "Poppins",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.05,
+      "top": 5387,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Medical Support",
+      "words": 2,
+      "chars": 15,
+      "lines": 1,
+      "size": 27,
+      "vw": 3.5,
+      "font": "Montserrat",
+      "weight": 800,
+      "tracking": -0.037,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.35,
+      "top": 5536,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Most Needed",
+      "words": 2,
+      "chars": 11,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Montserrat",
+      "weight": 800,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.95,
+      "top": 6200,
+      "mixedFonts": [
+       "Montserrat",
+       "Poppins"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Celebrity Notes",
+      "words": 2,
+      "chars": 15,
+      "lines": 1,
+      "size": 34.6,
+      "vw": 4.5,
+      "font": "Poppins",
+      "weight": 800,
+      "tracking": -0.014,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.85,
+      "top": 7478,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "OUR PROMISE TO YOU :",
+      "words": 5,
+      "chars": 20,
+      "lines": 1,
+      "size": 30,
+      "vw": 3.9,
+      "font": "Montserrat",
+      "weight": 800,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.65,
+      "top": 9899,
+      "mixedFonts": [
+       "Montserrat",
+       "Poppins"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Our Activities",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Montserrat",
+      "weight": 800,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 1,
+      "top": 10209,
+      "mixedFonts": [
+       "Montserrat",
+       "Poppins"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "OUR PARTNERS",
+      "words": 2,
+      "chars": 12,
+      "lines": 1,
+      "size": 26,
+      "vw": 3.4,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0.038,
+      "leading": 1.5,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.26,
+      "top": 10685,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "11 Years of Impact",
+      "words": 4,
+      "chars": 18,
+      "lines": 1,
+      "size": 26.1,
+      "vw": 3.4,
+      "font": "Montserrat",
+      "weight": 800,
+      "tracking": -0.042,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.36,
+      "top": 11044,
+      "mixedFonts": [
+       "Montserrat",
+       "Poppins"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "0 1 2 3 4 5 6 7 8 9",
+      "words": 10,
+      "chars": 19,
+      "lines": 10,
+      "size": 30.7,
+      "vw": 4,
+      "font": "Poppins",
+      "weight": 900,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.03,
+      "top": 11117,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "0 1 2 3 4 5 6 7 8 9",
+      "words": 10,
+      "chars": 19,
+      "lines": 10,
+      "size": 30.7,
+      "vw": 4,
+      "font": "Poppins",
+      "weight": 900,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.03,
+      "top": 11117,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": ",",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 30.7,
+      "vw": 4,
+      "font": "Poppins",
+      "weight": 900,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "left",
+      "widthRatio": 0.01,
+      "top": 11117,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "0 1 2 3 4 5 6 7 8 9",
+      "words": 10,
+      "chars": 19,
+      "lines": 10,
+      "size": 30.7,
+      "vw": 4,
+      "font": "Poppins",
+      "weight": 900,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.03,
+      "top": 11117,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "0 1 2 3 4 5 6 7 8 9",
+      "words": 10,
+      "chars": 19,
+      "lines": 10,
+      "size": 30.7,
+      "vw": 4,
+      "font": "Poppins",
+      "weight": 900,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.03,
+      "top": 11117,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": ",",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 30.7,
+      "vw": 4,
+      "font": "Poppins",
+      "weight": 900,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "left",
+      "widthRatio": 0.01,
+      "top": 11117,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9",
+      "words": 20,
+      "chars": 39,
+      "lines": 20,
+      "size": 30.7,
+      "vw": 4,
+      "font": "Poppins",
+      "weight": 900,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.03,
+      "top": 11117,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9",
+      "words": 30,
+      "chars": 59,
+      "lines": 30,
+      "size": 30.7,
+      "vw": 4,
+      "font": "Poppins",
+      "weight": 900,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.03,
+      "top": 11117,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9",
+      "words": 40,
+      "chars": 79,
+      "lines": 40,
+      "size": 30.7,
+      "vw": 4,
+      "font": "Poppins",
+      "weight": 900,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.03,
+      "top": 11117,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "What Our Donors Says",
+      "words": 4,
+      "chars": 20,
+      "lines": 1,
+      "size": 42,
+      "vw": 5.5,
+      "font": "Poppins",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.84,
+      "top": 11524,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "❝",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 36,
+      "vw": 4.7,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.23,
+      "top": 11696,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "❝",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 36,
+      "vw": 4.7,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.23,
+      "top": 11696,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "❝",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 36,
+      "vw": 4.7,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.23,
+      "top": 11696,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "❝",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 36,
+      "vw": 4.7,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.23,
+      "top": 11696,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "❝",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 36,
+      "vw": 4.7,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.23,
+      "top": 11696,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "❝",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 36,
+      "vw": 4.7,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.23,
+      "top": 11696,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "❝",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 36,
+      "vw": 4.7,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.23,
+      "top": 11696,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "❝",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 36,
+      "vw": 4.7,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.23,
+      "top": 11696,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "❝",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 36,
+      "vw": 4.7,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.23,
+      "top": 11696,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "❝",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 36,
+      "vw": 4.7,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.23,
+      "top": 11696,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "Latest Updates",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Montserrat",
+      "weight": 800,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 1,
+      "top": 12124,
+      "mixedFonts": [
+       "Montserrat",
+       "Poppins"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Featured projects",
+      "words": 2,
+      "chars": 17,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Montserrat",
+      "weight": 800,
+      "tracking": -0.02,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.96,
+      "top": 12395,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 41,
+     "maxLines": 40,
+     "over2Lines": 0,
+     "statements": 9,
+     "centered": 15,
+     "medianWords": 2,
+     "mixedFontHeadings": 8
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Poppins",
+       "share": 0.83,
+       "mono": false
+      },
+      {
+       "family": "Montserrat",
+       "share": 0.11,
+       "mono": false
+      },
+      {
+       "family": "Open Sans",
+       "share": 0.06,
+       "mono": false
+      },
+      {
+       "family": "JetBrains Mono",
+       "share": 0,
+       "mono": false
+      }
+     ],
+     "familyCount": 4,
+     "sizes": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      24,
+      25,
+      26,
+      27,
+      28,
+      30,
+      31,
+      32,
+      33,
+      35,
+      36,
+      40,
+      42,
+      50
+     ],
+     "sizeCount": 29,
+     "notLoaded": [
+      "JetBrains Mono"
+     ],
+     "body": {
+      "font": "Poppins",
+      "size": 15,
+      "leading": 1.9,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 7.2
+     },
+     "measureChars": 92,
+     "max": {
+      "size": 50,
+      "vw": 6.5,
+      "font": "Poppins",
+      "text": "Sevak Eye Health Programme"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 24,
+     "microLabelShare": 0.03,
+     "microSamples": [
+      "OUR IMPACT",
+      "REAL PEOPLE. REAL CHANGE.",
+      "HEALTHCARE & WELLNESS",
+      "BEING SEVAK CHARITABLE TRUST",
+      "WORDS OF APPRECIATION",
+      "Urban Infrastructure Initiative"
+     ],
+     "upperShare": 0.04,
+     "centerShare": 0.19,
+     "smallText": 110
+    },
+    "eyebrows": [
+     {
+      "text": "Support Education",
+      "above": "Nourishing Lives Through Every Meal & Ra",
+      "upper": false,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 16,
+      "top": 2635
+     },
+     {
+      "text": "Donate Now",
+      "above": "Urgent Appeals",
+      "upper": false,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 4504
+     },
+     {
+      "text": "REAL PEOPLE. REAL CHANGE.",
+      "above": "Stories That Matter.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 10,
+      "top": 5332
+     },
+     {
+      "text": "HEALTHCARE & WELLNESS",
+      "above": "Medical Support",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 9,
+      "top": 5500
+     },
+     {
+      "text": "WORDS OF APPRECIATION",
+      "above": "Celebrity Notes",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 7447
+     },
+     {
+      "text": "Since 2015 · 11 Years of Impact",
+      "above": "11 Years of Impact",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": true,
+      "size": 10,
+      "top": 11005
+     }
+    ],
+    "numbered": [
+     {
+      "text": "06",
+      "size": 30,
+      "top": 5387
+     },
+     {
+      "text": "01",
+      "size": 9,
+      "top": 5930
+     },
+     {
+      "text": "02",
+      "size": 9,
+      "top": 5930
+     },
+     {
+      "text": "03",
+      "size": 9,
+      "top": 5930
+     },
+     {
+      "text": "04",
+      "size": 9,
+      "top": 5930
+     },
+     {
+      "text": "05",
+      "size": 9,
+      "top": 5930
+     },
+     {
+      "text": "06",
+      "size": 9,
+      "top": 6067
+     },
+     {
+      "text": "07",
+      "size": 9,
+      "top": 6067
+     },
+     {
+      "text": "08",
+      "size": 9,
+      "top": 6067
+     },
+     {
+      "text": "09",
+      "size": 9,
+      "top": 6067
+     },
+     {
+      "text": "01",
+      "size": 10,
+      "top": 8874
+     },
+     {
+      "text": "02",
+      "size": 10,
+      "top": 8874
+     }
+    ],
+    "color": {
+     "bodyBg": "#f4f6f8",
+     "bodyBgHsl": {
+      "h": 210,
+      "s": 0.22,
+      "l": 0.96
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#111111",
+       "top": 275,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0.07
+       }
+      },
+      {
+       "color": "#f8fbfc",
+       "top": 699,
+       "hsl": {
+        "h": 195,
+        "s": 0.4,
+        "l": 0.98
+       }
+      },
+      {
+       "color": "#ffffff",
+       "top": 729,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      },
+      {
+       "color": "#f4f6f8",
+       "top": 3139,
+       "hsl": {
+        "h": 210,
+        "s": 0.22,
+        "l": 0.96
+       }
+      },
+      {
+       "color": "#f6f9fb",
+       "top": 5267,
+       "hsl": {
+        "h": 204,
+        "s": 0.38,
+        "l": 0.97
+       }
+      },
+      {
+       "color": "#f6f9fc",
+       "top": 7372,
+       "hsl": {
+        "h": 210,
+        "s": 0.5,
+        "l": 0.98
+       }
+      },
+      {
+       "color": "#04183d",
+       "top": 13697,
+       "hsl": {
+        "h": 219,
+        "s": 0.88,
+        "l": 0.13
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#666666",
+       "share": 0.28
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.17
+      },
+      {
+       "color": "#000000",
+       "share": 0.1
+      },
+      {
+       "color": "#657384",
+       "share": 0.1
+      },
+      {
+       "color": "#00a3da",
+       "share": 0.06
+      }
+     ],
+     "button": {
+      "bg": "#00a3da",
+      "hsl": {
+       "h": 195,
+       "s": 1,
+       "l": 0.43
+      },
+      "fg": "#ffffff"
+     },
+     "lowContrast": [
+      {
+       "text": "Support Education",
+       "ratio": 2.7,
+       "need": 4.5,
+       "size": 16,
+       "fg": "#00a3da",
+       "bg": "#f4f6f8"
+      },
+      {
+       "text": "Appeals",
+       "ratio": 2.7,
+       "need": 3,
+       "size": 32,
+       "fg": "#00a3da",
+       "bg": "#f4f6f8"
+      },
+      {
+       "text": "REAL PEOPLE. REAL CHANGE.",
+       "ratio": 2.7,
+       "need": 4.5,
+       "size": 10,
+       "fg": "#00a3da",
+       "bg": "#f6f9fb"
+      },
+      {
+       "text": "Matter.",
+       "ratio": 2.7,
+       "need": 3,
+       "size": 33,
+       "fg": "#00a3da",
+       "bg": "#f6f9fb"
+      },
+      {
+       "text": "Medical Support",
+       "ratio": 2.7,
+       "need": 4.5,
+       "size": 10,
+       "fg": "#00a3da",
+       "bg": "#f6f9fb"
+      },
+      {
+       "text": "ABOUT BEING SEVAK CHARITABLE TRUST",
+       "ratio": 2.8,
+       "need": 3,
+       "size": 24,
+       "fg": "#00a3da",
+       "bg": "#f8fbfc"
+      }
+     ]
+    },
+    "buttons": {
+     "count": 38,
+     "inHero": 8,
+     "radius": 8,
+     "height": 40,
+     "withShadow": 2,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "DONATE",
+      "₹1,000 INR",
+      "₹5,000 INR",
+      "₹10,000 INR",
+      "₹15,000 INR"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 107,
+     "shadowOverlay": 4,
+     "shadowSamples": [
+      "div.quick-donate-bar → rgba(0, 0, 0, 0.06) 0px 2px 8px 0px",
+      "section.hero-slider → rgba(0, 0, 0, 0.18) 0px 8px 32px 0px",
+      "img.about-img → rgba(0, 0, 0, 0.18) 0px 25px 45px 0px, rgba(244, 45, 146, 0.18) 0px 10px 20px 0p",
+      "div.about-box → rgba(0, 0, 0, 0.08) 0px 10px 30px 0px"
+     ],
+     "gradients": 5,
+     "scrims": 1,
+     "gradientSamples": [
+      "header.navbar → linear-gradient(to right, rgb(0, 155, 212) 0%, rgb(2, 133, 195) 25%, rgb(4, 111, 177) 50%, rgb(7, 77, 151) 75%",
+      "div.impact-image-shade → linear-gradient(rgba(12, 34, 52, 0.25) 0%, rgba(0, 0, 0, 0) 36%, rgba(12, 34, 52, 0.5) 100%)",
+      "div.overlay → linear-gradient(to right, rgb(0, 155, 212) 0%, rgb(2, 133, 195) 25%, rgb(4, 111, 177) 50%, rgb(7, 77, 151) 75%",
+      "section.impact-section.imp-impact → linear-gradient(to right, rgb(0, 155, 212) 0%, rgb(2, 133, 195) 25%, rgb(4, 111, 177) 50%, rgb(7, 77, 151) 75%"
+     ],
+     "gradientText": 0,
+     "hairlines": 9,
+     "hairlineSamples": [
+      "div.quick-donate-bar 768px",
+      "ul.ms-stats 707px",
+      "div.b-mission-card 460px",
+      "div.b-mission-card 460px",
+      "div.b-mission-card 460px"
+     ],
+     "outlinedBoxes": 13,
+     "dashed": 0,
+     "blurred": 5,
+     "roundedBoxes": 85,
+     "boxRadius": 30,
+     "squareMedia": 6,
+     "roundedMedia": 67,
+     "mediaRadius": 30,
+     "textShadow": 10,
+     "cardRows": [
+      {
+       "count": 4,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 4238
+      },
+      {
+       "count": 8,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 4710
+      },
+      {
+       "count": 4,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 6276
+      },
+      {
+       "count": 4,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 7593
+      },
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 8864
+      },
+      {
+       "count": 35,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 10305
+      },
+      {
+       "count": 10,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 11674
+      }
+     ]
+    },
+    "heroMedia": [
+     {
+      "type": "bg-image",
+      "ratio": 0.4
+     },
+     {
+      "type": "bg-image",
+      "ratio": 0.4
+     },
+     {
+      "type": "bg-image",
+      "ratio": 0.37
+     },
+     {
+      "type": "bg-image",
+      "ratio": 0.37
+     }
+    ],
+    "nav": {
+     "links": 4,
+     "fixed": true,
+     "height": 106,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "montserrat",
+     "open sans",
+     "poppins",
+     "font awesome 6 brands",
+     "font awesome 6 free"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "pageH": 14455,
+    "margins": {
+     "left": 16,
+     "right": 20
+    },
+    "sections": [
+     {
+      "sel": "section.hero-slider",
+      "tag": "section",
+      "top": 275,
+      "height": 400,
+      "words": 0,
+      "media": 0,
+      "middle": 200,
+      "heading": null,
+      "left": 246,
+      "right": 246,
+      "textLeft": null,
+      "textRight": null,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.about-section",
+      "tag": "section",
+      "top": 699,
+      "height": 1402,
+      "words": 78,
+      "media": 1,
+      "middle": 0,
+      "heading": null,
+      "left": 38,
+      "right": 38,
+      "textLeft": 42,
+      "textRight": 42,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.donation-section",
+      "tag": "section",
+      "top": 2183,
+      "height": 956,
+      "words": 44,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "Nourishing Lives",
+       "size": 35,
+       "tag": "h1"
+      },
+      "left": 76,
+      "right": 76,
+      "textLeft": 76,
+      "textRight": 76,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.eye-health-slide",
+      "tag": "section",
+      "top": 3139,
+      "height": 1453,
+      "words": 49,
+      "media": 1,
+      "middle": 0,
+      "heading": null,
+      "left": 25,
+      "right": 25,
+      "textLeft": 25,
+      "textRight": 25,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.causes-section",
+      "tag": "section",
+      "top": 4592,
+      "height": 675,
+      "words": 42,
+      "media": 8,
+      "middle": 661,
+      "heading": {
+       "text": "Urgent",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 0,
+      "right": 0,
+      "textLeft": 71,
+      "textRight": 73,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.impact-stories",
+      "tag": "section",
+      "top": 5267,
+      "height": 911,
+      "words": 56,
+      "media": 0,
+      "middle": 12,
+      "heading": {
+       "text": "Stories That",
+       "size": 33,
+       "tag": "h2"
+      },
+      "left": 31,
+      "right": 31,
+      "textLeft": 31,
+      "textRight": 31,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.causes-section",
+      "tag": "section",
+      "top": 6178,
+      "height": 1194,
+      "words": 84,
+      "media": 4,
+      "middle": 0,
+      "heading": {
+       "text": "Most",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 40,
+      "textRight": 40,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.celebrity-notes-section",
+      "tag": "section",
+      "top": 7372,
+      "height": 1268,
+      "words": 123,
+      "media": 4,
+      "middle": 0,
+      "heading": {
+       "text": "Celebrity",
+       "size": 35,
+       "tag": "h2"
+      },
+      "left": 47,
+      "right": 47,
+      "textLeft": 63,
+      "textRight": 63,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.ms-section",
+      "tag": "section",
+      "top": 8640,
+      "height": 1195,
+      "words": 182,
+      "media": 2,
+      "middle": 0,
+      "heading": {
+       "text": "Transforming Metro Stations with Care & Community",
+       "size": 25,
+       "tag": "h2"
+      },
+      "left": 31,
+      "right": 32,
+      "textLeft": 31,
+      "textRight": 40,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.promise-xection",
+      "tag": "section",
+      "top": 9834,
+      "height": 375,
+      "words": 68,
+      "media": 0,
+      "middle": 32,
+      "heading": {
+       "text": "OUR PROMISE",
+       "size": 30,
+       "tag": "h2"
+      },
+      "left": 53,
+      "right": 55,
+      "textLeft": 214,
+      "textRight": 55,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.how-we-work",
+      "tag": "section",
+      "top": 10209,
+      "height": 445,
+      "words": 62,
+      "media": 35,
+      "middle": 5247,
+      "heading": {
+       "text": "Our",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 0,
+      "right": 0,
+      "textLeft": 0,
+      "textRight": 0,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.projects-section",
+      "tag": "section",
+      "top": 10655,
+      "height": 310,
+      "words": 2,
+      "media": 0,
+      "middle": 1499,
+      "heading": {
+       "text": "OUR",
+       "size": 26,
+       "tag": "h1"
+      },
+      "left": 0,
+      "right": 0,
+      "textLeft": 285,
+      "textRight": 285,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.impact-section.imp-impact",
+      "tag": "section",
+      "top": 10965,
+      "height": 455,
+      "words": 514,
+      "media": 0,
+      "middle": 43,
+      "heading": {
+       "text": "0 1 2 3 4 5 6 7 8 9",
+       "size": 31,
+       "tag": "span"
+      },
+      "left": 31,
+      "right": 53,
+      "textLeft": 31,
+      "textRight": 53,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.donor-testimonial-section",
+      "tag": "section",
+      "top": 11444,
+      "height": 680,
+      "words": 120,
+      "media": 0,
+      "middle": 70,
+      "heading": {
+       "text": "What Our Donors Says",
+       "size": 42,
+       "tag": "h2"
+      },
+      "left": 5,
+      "right": 0,
+      "textLeft": 5,
+      "textRight": 0,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.how-we-work",
+      "tag": "section",
+      "top": 12124,
+      "height": 171,
+      "words": 20,
+      "media": 0,
+      "middle": 8,
+      "heading": {
+       "text": "Latest",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 52,
+      "right": 52,
+      "textLeft": 74,
+      "textRight": 74,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.fs-section",
+      "tag": "section",
+      "top": 12335,
+      "height": 1053,
+      "words": 33,
+      "media": 6,
+      "middle": 1071,
+      "heading": {
+       "text": "Featured projects",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 16,
+      "right": 0,
+      "textLeft": 16,
+      "textRight": 16,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.newsletter-section",
+      "tag": "section",
+      "top": 13388,
+      "height": 309,
+      "words": 13,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Stay",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 300,
+      "textLeft": 20,
+      "textRight": 300,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.footer",
+      "tag": "footer",
+      "top": 13697,
+      "height": 758,
+      "words": 53,
+      "media": 2,
+      "middle": 0,
+      "heading": {
+       "text": "Get in Touch",
+       "size": 22,
+       "tag": "h4"
+      },
+      "left": 28,
+      "right": 115,
+      "textLeft": 28,
+      "textRight": 115,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Nourishing Lives Through Every Meal & Ration Kit",
+      "size": 35,
+      "top": 2659,
+      "firstScreen": false
+     },
+     {
+      "text": "Help Us Transform A Child's Life",
+      "size": 36,
+      "top": 2742,
+      "firstScreen": false
+     },
+     {
+      "text": "OUR PARTNERS",
+      "size": 26,
+      "top": 10685,
+      "firstScreen": false
+     }
+    ],
+    "edgeText": [
+     {
+      "text": "As we all know couples are made in heaven and",
+      "side": "left",
+      "px": 0
+     },
+     {
+      "text": "Pandemic relief support for Covid-19",
+      "side": "right",
+      "px": 0
+     },
+     {
+      "text": "Starting April 2020, Being Sevak Charitable Trust ",
+      "side": "right",
+      "px": 0
+     },
+     {
+      "text": "I feel proud to be connected with such a beautiful",
+      "side": "left",
+      "px": 5
+     },
+     {
+      "text": "Neha Patel",
+      "side": "left",
+      "px": 5
+     },
+     {
+      "text": "Kind Heart Donor",
+      "side": "left",
+      "px": 5
+     },
+     {
+      "text": "Supporting this NGO has been one of the most meani",
+      "side": "right",
+      "px": 0
+     },
+     {
+      "text": "Riya Sharma",
+      "side": "right",
+      "px": 0
+     }
+    ],
+    "edges": [
+     {
+      "x": 16,
+      "n": 6
+     },
+     {
+      "x": 31,
+      "n": 6
+     },
+     {
+      "x": 412,
+      "n": 5
+     },
+     {
+      "x": 63,
+      "n": 3
+     },
+     {
+      "x": 214,
+      "n": 3
+     },
+     {
+      "x": 5,
+      "n": 1
+     },
+     {
+      "x": 76,
+      "n": 1
+     },
+     {
+      "x": 104,
+      "n": 1
+     },
+     {
+      "x": 165,
+      "n": 1
+     },
+     {
+      "x": 228,
+      "n": 1
+     },
+     {
+      "x": 255,
+      "n": 1
+     },
+     {
+      "x": 357,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 33,
+    "bodySize": 15,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 12,
+   "filled": [
+    0.98,
+    0.94,
+    0.66,
+    0.75,
+    0.6,
+    0.87,
+    0.95,
+    0.92,
+    0.79,
+    0.9,
+    1,
+    1
+   ],
+   "motion": {
+    "elements": 35,
+    "css": 16,
+    "transitions": 19,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 16782,
+     "screens": 19.9,
+     "words": 2494,
+     "img": 153,
+     "video": 0,
+     "canvas": 0,
+     "svg": 0,
+     "sections": 18,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 68,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "about1.png",
+      "m1.jpeg",
+      "eye.jpeg",
+      "floormill.png",
+      "sharman.jpg",
+      "shankar.jpg",
+      "ghansyam.jpg",
+      "anuu.jpg"
+     ],
+     "blendText": 0,
+     "sideScrollers": 1,
+     "brokenImages": [
+      "http://localhost:5173/banner.jpg"
+     ],
+     "emoji": [
+      "❝",
+      "🌾",
+      "📚",
+      "👩",
+      "💪",
+      "🐾"
+     ],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "🌾",
+     "words": 1,
+     "chars": 2,
+     "lines": 1,
+     "size": 22,
+     "vw": 5.6,
+     "font": "Poppins",
+     "weight": 400,
+     "tracking": 0,
+     "leading": 1.5,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "right",
+     "widthRatio": 0.11,
+     "top": 83,
+     "tag": "div",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Nourishing Lives Through Every Meal & Ration Kit",
+     "words": 8,
+     "lines": 3,
+     "size": 24,
+     "font": "Poppins"
+    },
+    "headings": [
+     {
+      "text": "🌾",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.11,
+      "top": 83,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "📚",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.11,
+      "top": 187,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "👩",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.11,
+      "top": 292,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "💪",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.11,
+      "top": 396,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "🐾",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.11,
+      "top": 500,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "ABOUT BEING SEVAK CHARITABLE TRUST",
+      "words": 5,
+      "chars": 34,
+      "lines": 2,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 829,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Our Vision",
+      "words": 2,
+      "chars": 10,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.75,
+      "top": 1123,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Our Mission",
+      "words": 2,
+      "chars": 11,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.75,
+      "top": 1340,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Nourishing Lives Through Every Meal & Ration Kit",
+      "words": 8,
+      "chars": 48,
+      "lines": 3,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Poppins",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 2019,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Help Us Transform A Child's Life",
+      "words": 6,
+      "chars": 32,
+      "lines": 2,
+      "size": 28,
+      "vw": 7.2,
+      "font": "Poppins",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 2106,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Protecting Vision With Compassion",
+      "words": 4,
+      "chars": 33,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Poppins",
+      "weight": 800,
+      "tracking": 0,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.87,
+      "top": 3194,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Urgent Appeals",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Montserrat",
+      "weight": 800,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 3981,
+      "mixedFonts": [
+       "Montserrat",
+       "Poppins"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Stories That Matter.",
+      "words": 3,
+      "chars": 20,
+      "lines": 2,
+      "size": 31.2,
+      "vw": 8,
+      "font": "Montserrat",
+      "weight": 800,
+      "tracking": -0.032,
+      "leading": 1.12,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.71,
+      "top": 4726,
+      "mixedFonts": [
+       "Montserrat",
+       "Poppins"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "05",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Poppins",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.07,
+      "top": 4812,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "↗",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.1,
+      "top": 4886,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Flour Mill Distribution",
+      "words": 3,
+      "chars": 23,
+      "lines": 1,
+      "size": 27.3,
+      "vw": 7,
+      "font": "Montserrat",
+      "weight": 800,
+      "tracking": -0.029,
+      "leading": 1.13,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.79,
+      "top": 5186,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Most Needed",
+      "words": 2,
+      "chars": 11,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Montserrat",
+      "weight": 800,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 5692,
+      "mixedFonts": [
+       "Montserrat",
+       "Poppins"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Celebrity Notes",
+      "words": 2,
+      "chars": 15,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Poppins",
+      "weight": 800,
+      "tracking": -0.016,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.91,
+      "top": 8023,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Transforming Metro Stations with Care & Community",
+      "words": 7,
+      "chars": 49,
+      "lines": 3,
+      "size": 25.7,
+      "vw": 6.6,
+      "font": "Montserrat",
+      "weight": 800,
+      "tracking": -0.023,
+      "leading": 1.14,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.94,
+      "top": 9958,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "OUR PROMISE TO YOU :",
+      "words": 5,
+      "chars": 20,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Montserrat",
+      "weight": 800,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.81,
+      "top": 12179,
+      "mixedFonts": [
+       "Montserrat",
+       "Poppins"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Our Activities",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Montserrat",
+      "weight": 800,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 1,
+      "top": 12522,
+      "mixedFonts": [
+       "Montserrat",
+       "Poppins"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "OUR PARTNERS",
+      "words": 2,
+      "chars": 12,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0.023,
+      "leading": 1.5,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.42,
+      "top": 12967,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "11 Years of Impact",
+      "words": 4,
+      "chars": 18,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Montserrat",
+      "weight": 800,
+      "tracking": -0.046,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.6,
+      "top": 13279,
+      "mixedFonts": [
+       "Montserrat",
+       "Poppins"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "0 1 2 3 4 5 6 7 8 9",
+      "words": 10,
+      "chars": 19,
+      "lines": 10,
+      "size": 24.2,
+      "vw": 6.2,
+      "font": "Poppins",
+      "weight": 900,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.04,
+      "top": 13396,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "0 1 2 3 4 5 6 7 8 9",
+      "words": 10,
+      "chars": 19,
+      "lines": 10,
+      "size": 24.2,
+      "vw": 6.2,
+      "font": "Poppins",
+      "weight": 900,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.04,
+      "top": 13396,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": ",",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 24.2,
+      "vw": 6.2,
+      "font": "Poppins",
+      "weight": 900,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "left",
+      "widthRatio": 0.02,
+      "top": 13396,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "0 1 2 3 4 5 6 7 8 9",
+      "words": 10,
+      "chars": 19,
+      "lines": 10,
+      "size": 24.2,
+      "vw": 6.2,
+      "font": "Poppins",
+      "weight": 900,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.04,
+      "top": 13396,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "0 1 2 3 4 5 6 7 8 9",
+      "words": 10,
+      "chars": 19,
+      "lines": 10,
+      "size": 24.2,
+      "vw": 6.2,
+      "font": "Poppins",
+      "weight": 900,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.04,
+      "top": 13396,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": ",",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 24.2,
+      "vw": 6.2,
+      "font": "Poppins",
+      "weight": 900,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "left",
+      "widthRatio": 0.02,
+      "top": 13396,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9",
+      "words": 20,
+      "chars": 39,
+      "lines": 20,
+      "size": 24.2,
+      "vw": 6.2,
+      "font": "Poppins",
+      "weight": 900,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.04,
+      "top": 13396,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9",
+      "words": 30,
+      "chars": 59,
+      "lines": 30,
+      "size": 24.2,
+      "vw": 6.2,
+      "font": "Poppins",
+      "weight": 900,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.04,
+      "top": 13396,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9",
+      "words": 40,
+      "chars": 79,
+      "lines": 40,
+      "size": 24.2,
+      "vw": 6.2,
+      "font": "Poppins",
+      "weight": 900,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.04,
+      "top": 13396,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "What Our Donors Says",
+      "words": 4,
+      "chars": 20,
+      "lines": 2,
+      "size": 42,
+      "vw": 10.8,
+      "font": "Poppins",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.84,
+      "top": 13855,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "❝",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 36,
+      "vw": 9.2,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.46,
+      "top": 14118,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "❝",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 36,
+      "vw": 9.2,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.46,
+      "top": 14118,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "❝",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 36,
+      "vw": 9.2,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.46,
+      "top": 14118,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "❝",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 36,
+      "vw": 9.2,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.46,
+      "top": 14118,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "❝",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 36,
+      "vw": 9.2,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.46,
+      "top": 14118,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "❝",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 36,
+      "vw": 9.2,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.46,
+      "top": 14118,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "❝",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 36,
+      "vw": 9.2,
+      "font": "Poppins",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.46,
+      "top": 14118,
+      "tag": "div",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 46,
+     "maxLines": 40,
+     "over2Lines": 2,
+     "statements": 9,
+     "centered": 14,
+     "medianWords": 2,
+     "mixedFontHeadings": 8
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Poppins",
+       "share": 0.83,
+       "mono": false
+      },
+      {
+       "family": "Montserrat",
+       "share": 0.11,
+       "mono": false
+      },
+      {
+       "family": "Open Sans",
+       "share": 0.06,
+       "mono": false
+      },
+      {
+       "family": "JetBrains Mono",
+       "share": 0,
+       "mono": false
+      }
+     ],
+     "familyCount": 4,
+     "sizes": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      24,
+      26,
+      27,
+      28,
+      31,
+      32,
+      36,
+      42
+     ],
+     "sizeCount": 24,
+     "notLoaded": [
+      "JetBrains Mono"
+     ],
+     "body": {
+      "font": "Poppins",
+      "size": 15,
+      "leading": 1.9,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 7.2
+     },
+     "measureChars": 47,
+     "max": {
+      "size": 42,
+      "vw": 10.8,
+      "font": "Poppins",
+      "text": "What Our Donors Says"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 24,
+     "microLabelShare": 0.03,
+     "microSamples": [
+      "OUR IMPACT",
+      "REAL PEOPLE. REAL CHANGE.",
+      "LIVELIHOOD SUPPORT",
+      "BEING SEVAK CHARITABLE TRUST",
+      "WORDS OF APPRECIATION",
+      "Urban Infrastructure Initiative"
+     ],
+     "upperShare": 0.04,
+     "centerShare": 0.19,
+     "smallText": 117
+    },
+    "eyebrows": [
+     {
+      "text": "Donate Now",
+      "above": "Urgent Appeals",
+      "upper": false,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 3871
+     },
+     {
+      "text": "REAL PEOPLE. REAL CHANGE.",
+      "above": "Stories That Matter.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 8,
+      "top": 4702
+     },
+     {
+      "text": "10",
+      "above": "↗",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 10,
+      "top": 4821
+     },
+     {
+      "text": "LIVELIHOOD SUPPORT",
+      "above": "Flour Mill Distribution",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 8,
+      "top": 5160
+     },
+     {
+      "text": "WORDS OF APPRECIATION",
+      "above": "Celebrity Notes",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 7992
+     },
+     {
+      "text": "Urban Infrastructure Initiative",
+      "above": "Transforming Metro Stations with Care & ",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 9,
+      "top": 9933
+     },
+     {
+      "text": "Read More →",
+      "above": "OUR PARTNERS",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 11,
+      "top": 12879
+     },
+     {
+      "text": "Since 2015 · 11 Years of Impact",
+      "above": "11 Years of Impact",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": true,
+      "size": 9,
+      "top": 13244
+     }
+    ],
+    "numbered": [
+     {
+      "text": "05",
+      "size": 22,
+      "top": 4812
+     },
+     {
+      "text": "01",
+      "size": 8,
+      "top": 5472
+     },
+     {
+      "text": "02",
+      "size": 8,
+      "top": 5472
+     },
+     {
+      "text": "03",
+      "size": 8,
+      "top": 5472
+     },
+     {
+      "text": "04",
+      "size": 8,
+      "top": 5472
+     },
+     {
+      "text": "05",
+      "size": 8,
+      "top": 5472
+     },
+     {
+      "text": "06",
+      "size": 8,
+      "top": 5574
+     },
+     {
+      "text": "07",
+      "size": 8,
+      "top": 5574
+     },
+     {
+      "text": "08",
+      "size": 8,
+      "top": 5574
+     },
+     {
+      "text": "09",
+      "size": 8,
+      "top": 5574
+     },
+     {
+      "text": "01",
+      "size": 10,
+      "top": 10189
+     },
+     {
+      "text": "02",
+      "size": 10,
+      "top": 10423
+     }
+    ],
+    "color": {
+     "bodyBg": "#f4f6f8",
+     "bodyBgHsl": {
+      "h": 210,
+      "s": 0.22,
+      "l": 0.96
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#f8fbfc",
+       "top": 376,
+       "hsl": {
+        "h": 195,
+        "s": 0.4,
+        "l": 0.98
+       }
+      },
+      {
+       "color": "#ffffff",
+       "top": 406,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      },
+      {
+       "color": "#f4f6f8",
+       "top": 2481,
+       "hsl": {
+        "h": 210,
+        "s": 0.22,
+        "l": 0.96
+       }
+      },
+      {
+       "color": "#f6f9fb",
+       "top": 4654,
+       "hsl": {
+        "h": 204,
+        "s": 0.38,
+        "l": 0.97
+       }
+      },
+      {
+       "color": "#f6f9fc",
+       "top": 7941,
+       "hsl": {
+        "h": 210,
+        "s": 0.5,
+        "l": 0.98
+       }
+      },
+      {
+       "color": "#f4f9ff",
+       "top": 12026,
+       "hsl": {
+        "h": 213,
+        "s": 1,
+        "l": 0.98
+       }
+      },
+      {
+       "color": "#04183d",
+       "top": 15837,
+       "hsl": {
+        "h": 219,
+        "s": 0.88,
+        "l": 0.13
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#666666",
+       "share": 0.28
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.17
+      },
+      {
+       "color": "#000000",
+       "share": 0.1
+      },
+      {
+       "color": "#657384",
+       "share": 0.1
+      },
+      {
+       "color": "#00a3da",
+       "share": 0.06
+      }
+     ],
+     "button": {
+      "bg": "#00a3da",
+      "hsl": {
+       "h": 195,
+       "s": 1,
+       "l": 0.43
+      },
+      "fg": "#ffffff"
+     },
+     "lowContrast": [
+      {
+       "text": "Support Education",
+       "ratio": 2.7,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#00a3da",
+       "bg": "#f4f6f8"
+      },
+      {
+       "text": "Appeals",
+       "ratio": 2.7,
+       "need": 3,
+       "size": 32,
+       "fg": "#00a3da",
+       "bg": "#f4f6f8"
+      },
+      {
+       "text": "REAL PEOPLE. REAL CHANGE.",
+       "ratio": 2.7,
+       "need": 4.5,
+       "size": 8,
+       "fg": "#00a3da",
+       "bg": "#f6f9fb"
+      },
+      {
+       "text": "Matter.",
+       "ratio": 2.7,
+       "need": 3,
+       "size": 31.2,
+       "fg": "#00a3da",
+       "bg": "#f6f9fb"
+      },
+      {
+       "text": "ABOUT BEING SEVAK CHARITABLE TRUST",
+       "ratio": 2.8,
+       "need": 3,
+       "size": 24,
+       "fg": "#00a3da",
+       "bg": "#f8fbfc"
+      },
+      {
+       "text": "Being Sevak Charitable Trust",
+       "ratio": 2.9,
+       "need": 4.5,
+       "size": 13,
+       "fg": "#ffffff",
+       "bg": "#00a3da"
+      }
+     ]
+    },
+    "buttons": {
+     "count": 34,
+     "inHero": 2,
+     "radius": 8,
+     "height": 40,
+     "withShadow": 2,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "DONATE",
+      "QUICK DONATE"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 107,
+     "shadowOverlay": 4,
+     "shadowSamples": [
+      "div.quick-donate-bar → rgba(0, 0, 0, 0.06) 0px 2px 8px 0px",
+      "section.hero-slider → rgba(0, 0, 0, 0.18) 0px 8px 32px 0px",
+      "img.about-img → rgba(0, 0, 0, 0.18) 0px 25px 45px 0px, rgba(244, 45, 146, 0.18) 0px 10px 20px 0p",
+      "div.about-box → rgba(0, 0, 0, 0.08) 0px 10px 30px 0px"
+     ],
+     "gradients": 7,
+     "scrims": 1,
+     "gradientSamples": [
+      "header.navbar → linear-gradient(to right, rgb(0, 155, 212) 0%, rgb(2, 133, 195) 25%, rgb(4, 111, 177) 50%, rgb(7, 77, 151) 75%",
+      "div.impact-image-shade → linear-gradient(rgba(12, 34, 52, 0.25) 0%, rgba(0, 0, 0, 0) 36%, rgba(12, 34, 52, 0.5) 100%)",
+      "span.ms-card-label → linear-gradient(0deg, rgba(3, 22, 62, 0.92) 0%, rgba(0, 0, 0, 0) 100%)",
+      "span.ms-card-label → linear-gradient(0deg, rgba(3, 22, 62, 0.92) 0%, rgba(0, 0, 0, 0) 100%)"
+     ],
+     "gradientText": 0,
+     "hairlines": 10,
+     "hairlineSamples": [
+      "div.quick-donate-bar 390px",
+      "div.impact-feature-bottom 310px",
+      "ul.ms-stats 367px",
+      "div.b-mission-card 390px",
+      "div.b-mission-card 390px"
+     ],
+     "outlinedBoxes": 13,
+     "dashed": 0,
+     "blurred": 5,
+     "roundedBoxes": 86,
+     "boxRadius": 20,
+     "squareMedia": 1,
+     "roundedMedia": 66,
+     "mediaRadius": 20,
+     "textShadow": 10,
+     "cardRows": [
+      {
+       "count": 8,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 4077
+      },
+      {
+       "count": 4,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 5768
+      },
+      {
+       "count": 35,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 12618
+      },
+      {
+       "count": 4,
+       "iconTopped": true,
+       "rounded": true,
+       "top": 13491
+      },
+      {
+       "count": 10,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 14096
+      }
+     ]
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 0.42
+     },
+     {
+      "type": "bg-image",
+      "ratio": 0.25
+     },
+     {
+      "type": "bg-image",
+      "ratio": 0.24
+     },
+     {
+      "type": "bg-image",
+      "ratio": 0.22
+     }
+    ],
+    "nav": {
+     "links": 4,
+     "fixed": true,
+     "height": 72,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "montserrat",
+     "open sans",
+     "poppins",
+     "font awesome 6 brands",
+     "font awesome 6 free"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 16782,
+    "margins": {
+     "left": 12,
+     "right": 14
+    },
+    "sections": [
+     {
+      "sel": "section.hero-slider",
+      "tag": "section",
+      "top": 172,
+      "height": 200,
+      "words": 0,
+      "media": 0,
+      "middle": 172,
+      "heading": null,
+      "left": 81,
+      "right": 81,
+      "textLeft": null,
+      "textRight": null,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.about-section",
+      "tag": "section",
+      "top": 376,
+      "height": 1216,
+      "words": 78,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "ABOUT BEING SEVAK CHARITABLE TRUST",
+       "size": 24,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 20,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.donation-section",
+      "tag": "section",
+      "top": 1662,
+      "height": 819,
+      "words": 44,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "Help Us Transform",
+       "size": 28,
+       "tag": "h1"
+      },
+      "left": 16,
+      "right": 16,
+      "textLeft": 19,
+      "textRight": 19,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "div.eye-img",
+      "tag": "div",
+      "top": 2521,
+      "height": 514,
+      "words": 0,
+      "media": 1,
+      "middle": 0,
+      "heading": null,
+      "left": 25,
+      "right": 25,
+      "textLeft": null,
+      "textRight": null,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.eye-content",
+      "tag": "div",
+      "top": 3094,
+      "height": 824,
+      "words": 49,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Protecting Vision",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 25,
+      "right": 25,
+      "textLeft": 25,
+      "textRight": 25,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.causes-section",
+      "tag": "section",
+      "top": 3959,
+      "height": 695,
+      "words": 35,
+      "media": 8,
+      "middle": 774,
+      "heading": {
+       "text": "Urgent",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 0,
+      "right": 0,
+      "textLeft": 20,
+      "textRight": 62,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.impact-stories",
+      "tag": "section",
+      "top": 4654,
+      "height": 1016,
+      "words": 80,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "Stories That",
+       "size": 31,
+       "tag": "h2"
+      },
+      "left": 18,
+      "right": 18,
+      "textLeft": 18,
+      "textRight": 18,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.causes-section",
+      "tag": "section",
+      "top": 5670,
+      "height": 2271,
+      "words": 84,
+      "media": 4,
+      "middle": 0,
+      "heading": {
+       "text": "Most",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 40,
+      "textRight": 40,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "div.celebrity-notes-heading",
+      "tag": "div",
+      "top": 7989,
+      "height": 128,
+      "words": 14,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Celebrity",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 22,
+      "right": 22,
+      "textLeft": 22,
+      "textRight": 22,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "article.celebrity-post-card",
+      "tag": "article",
+      "top": 8144,
+      "height": 407,
+      "words": 30,
+      "media": 1,
+      "middle": 0,
+      "heading": null,
+      "left": 19,
+      "right": 19,
+      "textLeft": 35,
+      "textRight": 35,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "article.celebrity-post-card",
+      "tag": "article",
+      "top": 8575,
+      "height": 407,
+      "words": 25,
+      "media": 1,
+      "middle": 0,
+      "heading": null,
+      "left": 19,
+      "right": 19,
+      "textLeft": 35,
+      "textRight": 35,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "article.celebrity-post-card",
+      "tag": "article",
+      "top": 9007,
+      "height": 407,
+      "words": 27,
+      "media": 1,
+      "middle": 0,
+      "heading": null,
+      "left": 19,
+      "right": 19,
+      "textLeft": 35,
+      "textRight": 35,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "article.celebrity-post-card",
+      "tag": "article",
+      "top": 9438,
+      "height": 407,
+      "words": 27,
+      "media": 1,
+      "middle": 0,
+      "heading": null,
+      "left": 19,
+      "right": 19,
+      "textLeft": 35,
+      "textRight": 35,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.ms-section",
+      "tag": "section",
+      "top": 9893,
+      "height": 2105,
+      "words": 182,
+      "media": 2,
+      "middle": 0,
+      "heading": {
+       "text": "Transforming Metro Stations with Care & Community",
+       "size": 26,
+       "tag": "h2"
+      },
+      "left": 12,
+      "right": 13,
+      "textLeft": 12,
+      "textRight": 13,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.promise-xection",
+      "tag": "section",
+      "top": 11998,
+      "height": 524,
+      "words": 68,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "OUR PROMISE",
+       "size": 24,
+       "tag": "h2"
+      },
+      "left": 37,
+      "right": 38,
+      "textLeft": 37,
+      "textRight": 38,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.how-we-work",
+      "tag": "section",
+      "top": 12522,
+      "height": 412,
+      "words": 56,
+      "media": 35,
+      "middle": 5378,
+      "heading": {
+       "text": "Our",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 0,
+      "right": 0,
+      "textLeft": 0,
+      "textRight": 0,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.projects-section",
+      "tag": "section",
+      "top": 12934,
+      "height": 280,
+      "words": 2,
+      "media": 0,
+      "middle": 1584,
+      "heading": {
+       "text": "OUR",
+       "size": 22,
+       "tag": "h1"
+      },
+      "left": 0,
+      "right": 0,
+      "textLeft": 113,
+      "textRight": 113,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.impact-section.imp-impact",
+      "tag": "section",
+      "top": 13214,
+      "height": 537,
+      "words": 514,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "0 1 2 3 4 5 6 7 8 9",
+       "size": 24,
+       "tag": "span"
+      },
+      "left": 12,
+      "right": 41,
+      "textLeft": 12,
+      "textRight": 41,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.donor-testimonial-section",
+      "tag": "section",
+      "top": 13775,
+      "height": 770,
+      "words": 65,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "What Our Donors Says",
+       "size": 42,
+       "tag": "h2"
+      },
+      "left": 0,
+      "right": 31,
+      "textLeft": 0,
+      "textRight": 31,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.how-we-work",
+      "tag": "section",
+      "top": 14545,
+      "height": 223,
+      "words": 20,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Latest",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 31,
+      "right": 31,
+      "textLeft": 53,
+      "textRight": 53,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.fs-section",
+      "tag": "section",
+      "top": 14808,
+      "height": 796,
+      "words": 28,
+      "media": 6,
+      "middle": 781,
+      "heading": {
+       "text": "Featured projects",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 16,
+      "right": 0,
+      "textLeft": 16,
+      "textRight": 16,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.newsletter-section",
+      "tag": "section",
+      "top": 15604,
+      "height": 233,
+      "words": 13,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Stay",
+       "size": 24,
+       "tag": "h2"
+      },
+      "left": 14,
+      "right": 14,
+      "textLeft": 14,
+      "textRight": 14,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.footer",
+      "tag": "footer",
+      "top": 15837,
+      "height": 945,
+      "words": 53,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Get in Touch",
+       "size": 20,
+       "tag": "h4"
+      },
+      "left": 16,
+      "right": 43,
+      "textLeft": 16,
+      "textRight": 43,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Nourishing Lives Through Every Meal & Ration Kit",
+      "size": 24,
+      "top": 2019,
+      "firstScreen": false
+     },
+     {
+      "text": "Help Us Transform A Child's Life",
+      "size": 28,
+      "top": 2106,
+      "firstScreen": false
+     },
+     {
+      "text": "OUR PARTNERS",
+      "size": 22,
+      "top": 12967,
+      "firstScreen": false
+     }
+    ],
+    "edgeText": [
+     {
+      "text": "Transforming Metro Stations with Care & Community",
+      "side": "left",
+      "px": 12
+     },
+     {
+      "text": "In partnership with metro authorities, Being Sevak",
+      "side": "left",
+      "px": 12
+     },
+     {
+      "text": "500+",
+      "side": "left",
+      "px": 12
+     },
+     {
+      "text": "Tons Recycled",
+      "side": "left",
+      "px": 12
+     },
+     {
+      "text": "50K+",
+      "side": "left",
+      "px": 12
+     },
+     {
+      "text": "Women Benefited",
+      "side": "left",
+      "px": 12
+     },
+     {
+      "text": "Bottle crusher machines encourage responsible plas",
+      "side": "right",
+      "px": 13
+     },
+     {
+      "text": "Digital sanitary pad vending machines give women c",
+      "side": "right",
+      "px": 16
+     }
+    ],
+    "edges": [
+     {
+      "x": 12,
+      "n": 8
+     },
+     {
+      "x": 25,
+      "n": 8
+     },
+     {
+      "x": 37,
+      "n": 8
+     },
+     {
+      "x": 128,
+      "n": 2
+     },
+     {
+      "x": 0,
+      "n": 1
+     },
+     {
+      "x": 77,
+      "n": 1
+     },
+     {
+      "x": 138,
+      "n": 1
+     },
+     {
+      "x": 226,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 30,
+    "bodySize": 15,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "FAIL",
+   "id": "headline-lines",
+   "width": 1440,
+   "message": "8 headline(s) wrap past two lines at 1440px: \"Nourishing Lives Through Every Meal & Ration Kit\" → 3 lines (8 words, 36px); \"0 1 2 3 4 5 6 7 8 9\" → 10 lines (10 words, 37.6px, a paragraph set above 36px); \"0 1 2 3 4 5 6 7 8 9\" → 10 lines (10 words, 37.6px, a paragraph set above 36px); \"0 1 2 3 4 5 6 7 8 9\" → 10 lines (10 words, 37.6px, a paragraph set above 36px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 36px or less."
+  },
+  {
+   "level": "WARN",
+   "id": "mixed-font-headline",
+   "width": 1440,
+   "message": "8 headline(s) switch typeface or to italic mid-line (the \"one italic serif word\" move).",
+   "fix": "Set the whole headline in one face. Emphasis comes from the words.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "eyebrow",
+   "width": 1440,
+   "message": "6 eyebrow/kicker label(s) above headings: \"REAL PEOPLE. REAL CHANGE.\" above \"Stories That Matter.\"; \"HEALTH & HYGIENE\" above \"Health To Hygiene\"; \"WORDS OF APPRECIATION\" above \"Celebrity Notes\"; \"Urban Infrastructure Initiative\" above \"Transforming Metro Stations with Care & \"; \"Read More →\" above \"OUR PARTNERS\"",
+   "fix": "Delete them. If the label carried real information, fold it into the headline or the supporting sentence.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "numbering",
+   "width": 1440,
+   "message": "Decorative index numbers: \"07\", \"01\", \"02\", \"03\", \"04\", \"05\"",
+   "fix": "Remove them. If order truly matters, write it into the words (\"First, …\") or use a real <ol>.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "micro-label",
+   "width": 1440,
+   "message": "24 tiny uppercase letter-spaced labels (e.g. \"OUR IMPACT\", \"REAL PEOPLE. REAL CHANGE.\", \"HEALTH & HYGIENE\", \"BEING SEVAK CHARITABLE TRUST\").",
+   "fix": "Use sentence-case text at a readable size, or delete the label.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "emoji",
+   "width": 1440,
+   "message": "Emoji in the page: ❝ 🌾 📚 👩 💪 🐾",
+   "fix": "Remove. Use words or real imagery.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "gradient",
+   "width": 1440,
+   "message": "5 gradient fill(s): header.navbar → linear-gradient(to right, rgb(0, 155, 212) 0%, rgb(2, 133, 195) 25%, rgb(4, 111, 177) 50%, rgb(7, 77, 151) 75% | div.impact-image-shade → linear-gradient(rgba(12, 34, 52, 0.25) 0%, rgba(0, 0, 0, 0) 36%, rgba(12, 34, 52, 0.5) 100%) | div.overlay → linear-gradient(to right, rgb(0, 155, 212) 0%, rgb(2, 133, 195) 25%, rgb(4, 111, 177) 50%, rgb(7, 77, 151) 75%",
+   "fix": "Use a flat colour or a real image. The only gradient allowed by default is a neutral scrim over a photo for legibility.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "shadow",
+   "width": 1440,
+   "message": "132 box-shadow(s) on elements at rest: div.quick-donate-bar → rgba(0, 0, 0, 0.06) 0px 2px 8px 0px | section.hero-slider → rgba(0, 0, 0, 0.18) 0px 8px 32px 0px | img.about-img → rgba(0, 0, 0, 0.18) 0px 25px 45px 0px, rgba(244, 45, 146, 0.18) 0px 10px 20px 0p",
+   "fix": "Remove. Separate surfaces with a tone step or space. Shadows are for things that really float (menus, dialogs, sticky bars).",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "text-shadow",
+   "width": 1440,
+   "message": "10 text-shadow(s).",
+   "fix": "Remove; fix legibility with a scrim or a different crop.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "button-fx",
+   "width": 1440,
+   "message": "Buttons with shadow/glow.",
+   "fix": "Flat fill, one colour.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "hairline",
+   "width": 1440,
+   "message": "9 thin rule(s)/divider line(s): div.quick-donate-bar 1440px | ul.ms-stats 575px | div.b-mission-card 460px | div.b-mission-card 460px",
+   "fix": "Delete. Separate with space, a tone change, or scale. Lines are only for real tables and form fields.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "outlined-box",
+   "width": 1440,
+   "message": "13 boxes drawn with a 1px outline.",
+   "fix": "Define a surface by its fill (one tone step from the page) or leave the content unboxed.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "glass",
+   "width": 1440,
+   "message": "5 backdrop-blur surfaces.",
+   "fix": "One blurred sticky bar at most; glass cards are a tell.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "card-rows",
+   "width": 1440,
+   "message": "7 rows of identical boxed cards.",
+   "fix": "Vary the composition; not every section is a card grid.",
+   "alsoAt": [
+    768
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "contrast",
+   "width": 1440,
+   "message": "Low-contrast text: \"VISA\" 2.7:1 needs 4.5:1; \"Appeals\" 2.7:1 needs 3:1; \"REAL PEOPLE. REAL CHANGE.\" 2.7:1 needs 4.5:1; \"Matter.\" 2.7:1 needs 3:1",
+   "fix": "Darken or lighten the text colour.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "font-count",
+   "width": 1440,
+   "message": "3 typefaces in use (Poppins, Montserrat, Open Sans).",
+   "fix": "Two at most.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "font-fallback",
+   "width": 1440,
+   "message": "Typeface(s) declared but not loaded, so a fallback is rendering: JetBrains Mono",
+   "fix": "Fix the font URL / family name, or the screenshots you are judging are not the design.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "size-count",
+   "width": 1440,
+   "message": "32 different font sizes (8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25, 27, 28, 30, 32, 34, 36, 38, 39, 40, 42, 46, 48, 50, 54, 55).",
+   "fix": "A page needs about five: display, heading, lead, body, small.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "body-size",
+   "width": 1440,
+   "message": "Body text is 15px.",
+   "fix": "Body copy 16–20px.",
+   "alsoAt": [
+    768
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "no-footage",
+   "width": 1440,
+   "message": "No video anywhere on the page.",
+   "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+  },
+  {
+   "level": "WARN",
+   "id": "side-scroll",
+   "width": 1440,
+   "message": "1 row(s) scroll sideways with content past their edge.",
+   "fix": "Jurors and most visitors read a row cut at the edge as clipped, not as scrollable. Wrap it onto more lines, or end it inside the grid.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "small-text",
+   "width": 1440,
+   "message": "112 text blocks under 13px.",
+   "fix": "Nothing meant to be read goes below 13px.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "broken-image",
+   "width": 1440,
+   "message": "Broken image(s): http://localhost:5173/banner.jpg",
+   "fix": "Fix the URL or replace the asset.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "no-hero",
+   "width": 1440,
+   "message": "No headline found in the first viewport.",
+   "fix": "The first screen needs a clear focal statement or image.",
+   "alsoAt": [
+    768
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "dev-server",
+   "width": 1440,
+   "message": "This page is served by a development server (Vite, webpack or Next in dev mode).",
+   "fix": "Run the last gate on the production build too (vite build && vite preview, next build && next start, or the built index.html): minifiers and bundlers change the CSS a visitor receives.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "off-centre",
+   "width": 1440,
+   "message": "The margins differ: 35px on the left, 58px on the right, at 1440px.",
+   "fix": "Put the navigation and the content on one pair of margins; check for padding on one side only, a scrollbar gutter, or a header on another inset than the page."
+  },
+  {
+   "level": "WARN",
+   "id": "empty-middle",
+   "width": 1440,
+   "message": "2 section(s) have content at both edges and 5170px of nothing between: \"Our\"; \"Featured projects\"",
+   "fix": "Bring the two parts together on the grid, or put the picture or figure of the section in the middle. An empty middle third reads as a hole, the same as an empty half.",
+   "alsoAt": [
+    768
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "no-title",
+   "width": 1440,
+   "message": "The h1 (\"Nourishing Lives Through Every Meal & Ration Kit\") is not on the first screen (it starts 2035px down).",
+   "fix": "The title belongs on the first screen, where a visitor decides whether to stay.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "many-h1",
+   "width": 1440,
+   "message": "3 h1 elements.",
+   "fix": "One h1 per page; section titles are h2.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "edge-text",
+   "width": 1440,
+   "message": "3 text block(s) sit within 16px of the screen edge: \"House Repairing Activity\" (0px from the left); \"Sevak team arranged house repa\" (0px from the left); \"Distributing healthy snack kit\" (0px from the right)",
+   "fix": "Keep text inside the page margin (16–32px or more). Only display type deliberately bled past the edge may touch it.",
+   "alsoAt": [
+    768
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "ragged-edges",
+   "width": 1440,
+   "message": "Left-aligned text starts at 12 different lines (745px, 510px, 770px, 80px, 371px, 417px, 1070px); the three most used hold only 34% of it.",
+   "fix": "Pick two or three anchor lines from the grid and start every heading and paragraph on one of them.",
+   "alsoAt": [
+    768
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "covered-text",
+   "width": 1440,
+   "message": "Large text lies under another element at some scroll position: \"0 1 2 3 4 5 6 7 8 9\" (screen 11, 25% hidden); \"0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9\" (screen 11, 25% hidden); \"0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 \" (screen 11, 25% hidden)",
+   "fix": "Nothing may sit on top of a headline or statement. Move the picture, shorten the pinned run, or raise the text above it (z-index) and give it a ground.",
+   "alsoAt": [
+    768
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "statement-length",
+   "width": 768,
+   "message": "7 large-set statement(s) run past 3 lines at 768px: \"0 1 2 3 4 5 6 7 8 9…\" → 10 lines at 30.7px; \"0 1 2 3 4 5 6 7 8 9…\" → 10 lines at 30.7px; \"0 1 2 3 4 5 6 7 8 9…\" → 10 lines at 30.7px",
+   "fix": "A statement set large is about 30 words. Cut it, or set the rest as ordinary body text."
+  },
+  {
+   "level": "WARN",
+   "id": "measure",
+   "width": 768,
+   "message": "Longest paragraph runs about 92 characters per line.",
+   "fix": "Cap paragraphs at 45–75 characters (max-width: 60ch)."
+  },
+  {
+   "level": "FAIL",
+   "id": "untitled-section",
+   "width": 768,
+   "message": "2 sections carry text but no heading: section.about-section at 699px (78 words); section.eye-health-slide at 3139px (49 words)",
+   "fix": "Give each section a short heading that names what it holds (the menu, the rooms, how it works, the price), in the heading face at the section size."
+  },
+  {
+   "level": "FAIL",
+   "id": "headline-lines",
+   "width": 390,
+   "message": "9 headline(s) wrap past two lines at 390px: \"Nourishing Lives Through Every Meal & Ration Kit\" → 3 lines (8 words, 24px); \"Transforming Metro Stations with Care & Communit\" → 3 lines (7 words, 25.7px); \"0 1 2 3 4 5 6 7 8 9\" → 10 lines (10 words, 24.2px, a paragraph set above 24px); \"0 1 2 3 4 5 6 7 8 9\" → 10 lines (10 words, 24.2px, a paragraph set above 24px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 24px or less."
+  },
+  {
+   "level": "FAIL",
+   "id": "icon-cards",
+   "width": 390,
+   "message": "1 row(s) of identical cards each topped with a small icon (4 cards).",
+   "fix": "Replace with one composed section from the direction: a narrative split, a list set in large type, or real imagery per item."
+  },
+  {
+   "level": "WARN",
+   "id": "edge-text",
+   "width": 390,
+   "message": "8 text block(s) sit 12–15px from the phone's edge: \"Transforming Metro Stations wi\" (12px); \"In partnership with metro auth\" (12px); \"500+\" (12px)",
+   "fix": "The page margin is 16–20px on a phone; the header and the corner labels sit on it too."
+  },
+  {
+   "level": "FAIL",
+   "id": "reduced-hidden",
+   "width": 1440,
+   "message": "With reduced motion requested, 20 text block(s) on the first screen stay invisible: \"About BSCT\", \"Management\", \"Trust Documents\", \"Where We Work\"",
+   "fix": "Put every hidden starting state inside @media (prefers-reduced-motion: no-preference); the reduced page is the finished page (references/motion.md §8)."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "C:\\Users\\ADMIN\\Desktop\\Being-Sevak\\.taste-skill\\after\\desktop-fold.jpg",
+   "pages": [
+    "C:\\Users\\ADMIN\\Desktop\\Being-Sevak\\.taste-skill\\after\\desktop-page-01.jpg",
+    "C:\\Users\\ADMIN\\Desktop\\Being-Sevak\\.taste-skill\\after\\desktop-page-02.jpg",
+    "C:\\Users\\ADMIN\\Desktop\\Being-Sevak\\.taste-skill\\after\\desktop-page-03.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "C:\\Users\\ADMIN\\Desktop\\Being-Sevak\\.taste-skill\\after\\tablet-fold.jpg",
+   "pages": [
+    "C:\\Users\\ADMIN\\Desktop\\Being-Sevak\\.taste-skill\\after\\tablet-page-01.jpg",
+    "C:\\Users\\ADMIN\\Desktop\\Being-Sevak\\.taste-skill\\after\\tablet-page-02.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "C:\\Users\\ADMIN\\Desktop\\Being-Sevak\\.taste-skill\\after\\mobile-fold.jpg",
+   "pages": [
+    "C:\\Users\\ADMIN\\Desktop\\Being-Sevak\\.taste-skill\\after\\mobile-page-01.jpg",
+    "C:\\Users\\ADMIN\\Desktop\\Being-Sevak\\.taste-skill\\after\\mobile-page-02.jpg"
+   ],
+   "film": []
+  }
+ ]
+}

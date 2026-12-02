@@ -1,12 +1,18 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import gsap from 'gsap';
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hideHeader, setHideHeader] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
   const [desktopDropdown, setDesktopDropdown] = useState(null);
   const location = useLocation();
+  const hamburgerRef = useRef(null);
+  const mobileMenuRef = useRef(null);
+  const mobileOpenRef = useRef(false);
+  const lastScrollY = useRef(0);
   const isAnnapurna = location.pathname.includes('annapurna');
 
   const closeAll = () => {
@@ -18,12 +24,50 @@ export default function Navbar() {
 
   useEffect(() => {
     closeAll();
+    setHideHeader(false);
   }, [location]);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 10);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Hide the header while scrolling down, reveal it as soon as the user scrolls up.
+  useEffect(() => {
+    mobileOpenRef.current = mobileOpen;
+    if (mobileOpen) setHideHeader(false);
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    let ticking = false;
+
+    const update = () => {
+      const y = Math.max(0, window.scrollY);
+      const delta = y - lastScrollY.current;
+
+      if (mobileOpenRef.current || y <= 80) {
+        setHideHeader(false);
+      } else if (delta > 8) {
+        setHideHeader(true);
+      } else if (delta < -8) {
+        setHideHeader(false);
+      }
+
+      lastScrollY.current = y;
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    };
+
+    lastScrollY.current = Math.max(0, window.scrollY);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   useEffect(() => {
@@ -36,9 +80,39 @@ export default function Navbar() {
     return () => document.removeEventListener('click', handler);
   }, []);
 
+  // GSAP-driven mobile menu animation originating from the hamburger button
+  useEffect(() => {
+    const menu = mobileMenuRef.current;
+    const btn = hamburgerRef.current;
+    if (!menu || !btn) return;
+    if (mobileOpen) {
+      menu.style.display = 'block';
+      const btnRect = btn.getBoundingClientRect();
+      const menuRect = menu.getBoundingClientRect();
+      const cx = btnRect.left + btnRect.width / 2 - menuRect.left;
+      const cy = btnRect.top + btnRect.height / 2 - menuRect.top;
+      const radius = Math.hypot(Math.max(cx, menuRect.width - cx), Math.max(cy, menuRect.height - cy));
+      gsap.fromTo(menu,
+        { clipPath: `circle(0px at ${cx}px ${cy}px)`, opacity: 0 },
+        { clipPath: `circle(${radius}px at ${cx}px ${cy}px)`, opacity: 1, duration: 0.5, ease: 'power3.out' }
+      );
+      document.body.style.overflow = 'hidden';
+    } else {
+      if (menu.style.display === 'none') return;
+      const btnRect = btn.getBoundingClientRect();
+      const menuRect = menu.getBoundingClientRect();
+      const cx = btnRect.left + btnRect.width / 2 - menuRect.left;
+      const cy = btnRect.top + btnRect.height / 2 - menuRect.top;
+      gsap.to(menu, {
+        clipPath: `circle(0px at ${cx}px ${cy}px)`, opacity: 0, duration: 0.4, ease: 'power3.in',
+        onComplete: () => { if (mobileMenuRef.current) mobileMenuRef.current.style.display = 'none'; }
+      });
+      document.body.style.overflow = '';
+    }
+  }, [mobileOpen]);
+
   const toggleMobile = () => {
     setMobileOpen(!mobileOpen);
-    document.body.style.overflow = mobileOpen ? '' : 'hidden';
   };
 
   const closeMobile = () => {
@@ -53,8 +127,11 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="navbar" style={{ background: isAnnapurna ? 'linear-gradient(to right, #009BD4 0%, #0285C3 25%, #046FB1 50%, #074D97 75%, #083D8B 100%)' : undefined, boxShadow: scrolled ? '0 4px 20px rgba(0,0,0,0.3)' : '0 2px 12px rgba(0,0,0,0.3)' }}>
+      <header className={`navbar${hideHeader ? ' navbar-hidden' : ''}`} style={{ background: isAnnapurna ? 'linear-gradient(to right, #009BD4 0%, #0285C3 25%, #046FB1 50%, #074D97 75%, #083D8B 100%)' : undefined, boxShadow: scrolled ? '0 4px 20px rgba(0,0,0,0.3)' : '0 2px 12px rgba(0,0,0,0.3)' }}>
         <div className="navbar-inner">
+          <button ref={hamburgerRef} className="hamburger" onClick={toggleMobile} aria-label="Menu">
+            <i className="fas fa-bars"></i>
+          </button>
           <Link to="/" className="nav-logo">
             <div className="logo-circle">
               <img src="/logo11.png" alt="MATW Logo" style={{width:'100%',height:'100%',objectFit:'contain'}} />
@@ -156,14 +233,11 @@ export default function Navbar() {
           </div>
 
           <Link to="/donate" className="mob-donate-btn">DONATE</Link>
-          <button className="hamburger" onClick={toggleMobile} aria-label="Menu">
-            <i className="fas fa-bars"></i>
-          </button>
         </div>
       </header>
 
       {/* Mobile Menu */}
-      <div className={`mobile-menu ${mobileOpen ? 'open' : ''}`} id="mobileMenu">
+      <div ref={mobileMenuRef} className={`mobile-menu ${mobileOpen ? 'open' : ''}`} id="mobileMenu" style={{ display: 'none' }}>
         <button className="close-menu" onClick={closeMobile}><i className="fas fa-times"></i></button>
         <nav className="mobile-nav">
           <div className={`mnav-item has-sub ${openDropdown === 'about' ? 'open' : ''}`}>

@@ -1,5 +1,21 @@
-import { Link } from 'react-router-dom';
 import { useState } from 'react';
+import InvolvedStrip from '../components/InvolvedStrip';
+import '../styles/getInvolved.css';
+
+const OPEN_ROLES = [
+  { title: 'Program Manager', tag: 'Programs', icon: 'fa-diagram-project', desc: 'Coordinate programmes and teams across our on-ground initiatives.' },
+  { title: 'Social Media Coordinator', tag: 'Communications', icon: 'fa-hashtag', desc: 'Share our stories and grow the community around the mission.' },
+  { title: 'Field Volunteer', tag: 'Field', icon: 'fa-hand-holding-heart', desc: 'Be on the ground with our teams during distribution drives.' },
+  { title: 'Fundraising Associate', tag: 'Fundraising', icon: 'fa-seedling', desc: 'Build partnerships and support the programmes that need it most.' },
+  { title: 'Content Writer', tag: 'Content', icon: 'fa-pen-nib', desc: 'Turn everyday impact into words that move people to act.' },
+];
+
+const BENEFITS = [
+  { icon: 'fa-award', title: 'Certificate', desc: 'Official recognition for your service' },
+  { icon: 'fa-graduation-cap', title: 'Skill Development', desc: 'Learn and grow through real work' },
+  { icon: 'fa-users', title: 'Network', desc: 'Connect with like-minded people' },
+  { icon: 'fa-hand-holding-heart', title: 'Real Impact', desc: 'Directly contribute to social change' },
+];
 
 const Careers = () => {
   const [showSuccess, setShowSuccess] = useState(false);
@@ -61,6 +77,11 @@ const Careers = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (!/^[6-9]\d{9}$/.test(volPhone)) {
+      setVolPhoneErr('Please enter a valid 10-digit mobile number');
+      showError(setVolPhoneErr);
+      return;
+    }
     setShowSuccess(true);
     setVolName('');
     setVolEmail('');
@@ -69,151 +90,112 @@ const Careers = () => {
   };
 
   return (
-    <>
-      <style>{`
-        *{margin:0;padding:0;box-sizing:border-box}
-        body{font-family:'Open Sans',sans-serif;color:#1a1a2e;overflow-x:hidden}
-        .tax-box{width:100%;height:70px;display:flex;justify-content:center;align-items:center;text-align:center;background:linear-gradient(to right,#009BD4 0%,#0285C3 25%,#046FB1 50%,#074D97 75%,#083D8B 100%);color:#fff;border-radius:0px;margin:20px 0;padding:10px}
-        .tax-box h1{font-family:'Montserrat',sans-serif;font-size:28px;font-weight:800;letter-spacing:2px;color:#fff;margin:0}
-        .careers-section{padding:60px 6%;background:#f4f7fb}
-        .careers-inner{max-width:1100px;margin:0 auto}
-        .section-title{text-align:center;margin-bottom:50px}
-        .section-title h2{font-family:'Montserrat',sans-serif;font-size:38px;font-weight:800;color:#03163E;margin-bottom:10px}
-        .section-title h2 span{color:#00A2D9}
-        .section-title p{font-size:16px;color:#4a5568;max-width:600px;margin:0 auto;line-height:1.6}
-        .careers-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:stretch}
-        .info-card{background:#fff;border-radius:20px;padding:35px;box-shadow:0 10px 30px rgba(0,0,0,0.06);margin-bottom:24px;transition:0.4s ease}
-        .info-card:hover{background:#00a3da;transform:translateY(-4px);box-shadow:0 15px 40px rgba(0,163,218,0.2)}
-        .info-card:hover h3,.info-card:hover p,.info-card:hover ul li,.info-card:hover ul li i{color:#fff}
-        .info-card:hover h3 i{background:rgba(255,255,255,0.2)}
-        .info-card h3{font-family:'Montserrat',sans-serif;font-size:20px;font-weight:700;color:#03163E;margin-bottom:12px;display:flex;align-items:center;gap:12px}
-        .info-card h3 i{width:44px;height:44px;background:linear-gradient(135deg,#00A2D9,#0072a0);border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px}
-        .info-card p{font-size:14px;color:#4a5568;line-height:1.7;margin-left:0}
-        .info-card ul{list-style:none;margin-left:0}
-        .info-card ul li{font-size:14px;color:#4a5568;padding:6px 0;display:flex;align-items:center;gap:10px}
-        .info-card ul li i{color:#00A2D9;font-size:12px}
-        .form-card{background:#fff;border-radius:20px;padding:35px;box-shadow:0 10px 30px rgba(0,0,0,0.06);display:flex;flex-direction:column}
-        .form-card h3{font-family:'Montserrat',sans-serif;font-size:22px;font-weight:700;color:#03163E;margin-bottom:8px;text-align:center}
-        .form-card > p{text-align:center;font-size:14px;color:#4a5568;margin-bottom:28px}
-        .form-card form{display:flex;flex-direction:column;flex:1}
-        .form-card form .submit-btn{margin-top:auto}
-        .form-card .form-group.motivation-group{flex:1;display:flex;flex-direction:column}
-        .form-card .form-group.motivation-group textarea{flex:1;min-height:140px}
-        .form-group{margin-bottom:20px}
-        .form-group label{display:block;font-size:13px;font-weight:600;color:#03163E;margin-bottom:6px}
-        .form-group label span{color:#e74c3c}
-        .form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 16px;border:2px solid #e8edf2;border-radius:10px;font-size:14px;font-family:'Open Sans',sans-serif;color:#1a1a2e;transition:0.3s;background:#fafbfc}
-        .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:#00A2D9;outline:none;box-shadow:0 0 0 3px rgba(0,163,218,0.1);background:#fff}
-        .form-group textarea{resize:vertical;min-height:100px}
-        .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-        .submit-btn{width:100%;padding:14px;background:linear-gradient(135deg,#00A2D9,#0072a0);color:#fff;font-family:'Montserrat',sans-serif;font-weight:700;font-size:16px;border:none;border-radius:12px;cursor:pointer;transition:0.4s;letter-spacing:0.5px}
-        .submit-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,163,218,0.3)}
-        .field-error{color:#e74c3c;font-size:12px;margin-top:4px;display:block}
-        .volunteer-benefits{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
-        .benefit-item{background:#f4f7fb;border-radius:12px;padding:16px;text-align:center;transition:0.3s}
-        .benefit-item i{font-size:24px;color:#00A2D9;margin-bottom:8px;display:block}
-        .benefit-item h4{font-family:'Montserrat',sans-serif;font-size:14px;font-weight:700;color:#03163E;margin-bottom:4px}
-        .benefit-item p{font-size:12px;color:#4a5568;margin:0}
-        .benefit-item:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,0.12);background:linear-gradient(135deg,#00a3da,#315270)}
-        .benefit-item:hover h4,.benefit-item:hover p,.benefit-item:hover i{color:#fff}
-        @media(max-width:860px){.careers-grid{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.volunteer-benefits{grid-template-columns:1fr}.section-title h2{font-size:28px}}
-        .popup-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:9999;opacity:0;visibility:hidden;transition:all 0.3s ease}
-        .popup-overlay.show{opacity:1;visibility:visible}
-        .popup-box{background:#fff;border-radius:16px;padding:40px 50px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.2);transform:scale(0.8);transition:transform 0.3s ease;max-width:400px}
-        .popup-overlay.show .popup-box{transform:scale(1)}
-        .popup-box .popup-icon{width:60px;height:60px;border-radius:50%;background:#2eb85c;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:28px;color:#fff}
-        .popup-box h3{font-family:'Montserrat',sans-serif;font-size:1.4rem;color:#03163E;margin-bottom:8px}
-        .popup-box p{font-size:0.95rem;color:#4a5568;margin:0}
-      `}</style>
+    <div className="gi-page gi-careers">
+      <InvolvedStrip title="Careers & Volunteering" />
 
-      <section className="tax-box">
-        <h1>Careers</h1>
-      </section>
-
-      <section className="careers-section">
-        <div className="careers-inner">
-          <div className="section-title">
-            <h2>Join Our <span>Mission</span></h2>
-            <p>Be part of a team dedicated to selfless service and social change. Explore career opportunities or volunteer with us.</p>
+      <section className="gi-section gi-anchor" id="roles">
+        <div className="gi-wrap">
+          <div className="gi-section-top">
+            <div className="gi-head">
+              <span className="gi-kicker">Current Openings</span>
+              <h2>Find your place on <span>the team</span></h2>
+              <p>We are looking for people who are ready to roll up their sleeves and serve. Pick a role that fits your strengths.</p>
+            </div>
+            <a href="#apply" className="gi-link-arrow">
+              Not seeing your role? Volunteer instead <i className="fas fa-arrow-right" aria-hidden="true" />
+            </a>
           </div>
 
-          <div className="careers-grid">
+          <div className="gi-roles">
+            {OPEN_ROLES.map((role) => (
+              <a className="gi-role" href="#apply" key={role.title}>
+                <div className="gi-role__top">
+                  <i className={`fas ${role.icon}`} aria-hidden="true" />
+                  <span className="gi-role__tag">{role.tag}</span>
+                </div>
+                <h3>{role.title}</h3>
+                <p>{role.desc}</p>
+                <span className="gi-role__link">
+                  Apply now <i className="fas fa-arrow-right" aria-hidden="true" />
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="gi-section gi-section--soft gi-anchor" id="apply">
+        <div className="gi-wrap">
+          <div className="gi-split">
             <div>
-              <div className="info-card">
-                <h3><i className="fas fa-bullseye"></i> Why Join Us?</h3>
+              <div className="gi-head">
+                <span className="gi-kicker">Why Join Us</span>
+                <h2>A team that serves <span>with heart</span></h2>
                 <p>Being Sevak Charitable Trust offers a meaningful work environment where you can make a real difference. We value passion, integrity, and a commitment to serving communities.</p>
               </div>
 
-              <div className="info-card">
-                <h3><i className="fas fa-check-circle"></i> Current Openings</h3>
-                <ul>
-                  <li><i className="fas fa-chevron-right"></i> Program Manager</li>
-                  <li><i className="fas fa-chevron-right"></i> Social Media Coordinator</li>
-                  <li><i className="fas fa-chevron-right"></i> Field Volunteer</li>
-                  <li><i className="fas fa-chevron-right"></i> Fundraising Associate</li>
-                  <li><i className="fas fa-chevron-right"></i> Content Writer</li>
-                </ul>
-              </div>
-
-              <div className="info-card">
-                <h3><i className="fas fa-heart"></i> Volunteer Benefits</h3>
-                <div className="volunteer-benefits">
-                  <div className="benefit-item">
-                    <i className="fas fa-award"></i>
-                    <h4>Certificate</h4>
-                    <p>Official recognition for your service</p>
-                  </div>
-                  <div className="benefit-item">
-                    <i className="fas fa-graduation-cap"></i>
-                    <h4>Skill Dev</h4>
-                    <p>Learn &amp; grow through real work</p>
-                  </div>
-                  <div className="benefit-item">
-                    <i className="fas fa-users"></i>
-                    <h4>Network</h4>
-                    <p>Connect with like-minded people</p>
-                  </div>
-                  <div className="benefit-item">
-                    <i className="fas fa-hand-holding-heart"></i>
-                    <h4>Impact</h4>
-                    <p>Directly contribute to social change</p>
+              <div className="gi-value-list" style={{ marginTop: '26px' }}>
+                <div className="gi-value">
+                  <span className="gi-icon"><i className="fas fa-bullseye" aria-hidden="true" /></span>
+                  <div>
+                    <h4>Purpose first</h4>
+                    <p>Every programme is built around dignity — for the people we serve and the people who serve.</p>
                   </div>
                 </div>
+                <div className="gi-value">
+                  <span className="gi-icon gi-icon--green"><i className="fas fa-hands-holding-circle" aria-hidden="true" /></span>
+                  <div>
+                    <h4>Support at every step</h4>
+                    <p>You will not be dropped into the deep end. Our teams plan, train, and work together.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="gi-benefits">
+                {BENEFITS.map((benefit) => (
+                  <div className="gi-benefit" key={benefit.title}>
+                    <i className={`fas ${benefit.icon}`} aria-hidden="true" />
+                    <h4>{benefit.title}</h4>
+                    <p>{benefit.desc}</p>
+                  </div>
+                ))}
               </div>
             </div>
 
-            <div className="form-card">
+            <div className="gi-form-card">
               <h3>Volunteer Application</h3>
               <p>Fill out the form below and our team will get back to you.</p>
 
-              <form id="volunteerForm" onSubmit={handleSubmit}>
-                <div className="form-row">
-                  <div className="form-group">
-                    <label>Full Name <span>*</span></label>
-                    <input type="text" required placeholder="Your full name" value={volName} onChange={handleVolNameChange} />
-                    {volNameErr && <span className="field-error">{volNameErr}</span>}
+              <form id="volunteerForm" className="gi-form" onSubmit={handleSubmit}>
+                <div className="gi-form-grid">
+                  <div className="gi-field">
+                    <label htmlFor="vol-name">Full Name <span>*</span></label>
+                    <input id="vol-name" type="text" required placeholder="Your full name" value={volName} onChange={handleVolNameChange} />
+                    {volNameErr && <span className="gi-field-error">{volNameErr}</span>}
                   </div>
-                  <div className="form-group">
-                    <label>Email <span>*</span></label>
-                    <input type="email" required placeholder="Your email address" value={volEmail} onChange={handleVolEmailChange} />
-                    {volEmailErr && <span className="field-error">{volEmailErr}</span>}
-                  </div>
-                </div>
-                <div className="form-row">
-                  <div className="form-group">
-                    <label>Phone <span>*</span></label>
-                    <input type="tel" required placeholder="Your phone number" value={volPhone} onChange={handleVolPhoneChange} />
-                    {volPhoneErr && <span className="field-error">{volPhoneErr}</span>}
-                  </div>
-                  <div className="form-group">
-                    <label>City</label>
-                    <input type="text" placeholder="Your city" />
+                  <div className="gi-field">
+                    <label htmlFor="vol-email">Email <span>*</span></label>
+                    <input id="vol-email" type="email" required placeholder="Your email address" value={volEmail} onChange={handleVolEmailChange} />
+                    {volEmailErr && <span className="gi-field-error">{volEmailErr}</span>}
                   </div>
                 </div>
-                <div className="form-group">
-                  <label>Area of Interest <span>*</span></label>
-                  <select required>
-                    <option value="">Select an option</option>
+
+                <div className="gi-form-grid">
+                  <div className="gi-field">
+                    <label htmlFor="vol-phone">Phone <span>*</span></label>
+                    <input id="vol-phone" type="tel" required placeholder="Your phone number" value={volPhone} onChange={handleVolPhoneChange} />
+                    {volPhoneErr && <span className="gi-field-error">{volPhoneErr}</span>}
+                  </div>
+                  <div className="gi-field">
+                    <label htmlFor="vol-city">City</label>
+                    <input id="vol-city" type="text" placeholder="Your city" />
+                  </div>
+                </div>
+
+                <div className="gi-field">
+                  <label htmlFor="vol-interest">Area of Interest <span>*</span></label>
+                  <select id="vol-interest" required defaultValue="">
+                    <option value="" disabled>Select an option</option>
                     <option>Program Management</option>
                     <option>Field Volunteering</option>
                     <option>Fundraising</option>
@@ -223,33 +205,39 @@ const Careers = () => {
                     <option>Administrative Support</option>
                   </select>
                 </div>
-                <div className="form-group">
-                  <label>Availability</label>
-                  <select>
+
+                <div className="gi-field">
+                  <label htmlFor="vol-availability">Availability</label>
+                  <select id="vol-availability" defaultValue="Full Time">
                     <option>Full Time</option>
                     <option>Part Time</option>
                     <option>Weekends Only</option>
                     <option>Flexible</option>
                   </select>
                 </div>
-                <div className="form-group motivation-group">
-                  <label>Why do you want to join us? <span>*</span></label>
-                  <textarea required placeholder="Tell us about your motivation and experience..."></textarea>
+
+                <div className="gi-field">
+                  <label htmlFor="vol-motivation">Why do you want to join us? <span>*</span></label>
+                  <textarea id="vol-motivation" required placeholder="Tell us about your motivation and experience..." />
                 </div>
-                <button type="submit" className="submit-btn">SUBMIT APPLICATION</button>
+
+                <button type="submit" className="gi-btn gi-btn--primary">
+                  Submit application <i className="fas fa-paper-plane" aria-hidden="true" />
+                </button>
               </form>
             </div>
           </div>
         </div>
       </section>
-      <div className={`popup-overlay ${showSuccess ? 'show' : ''}`} onClick={() => setShowSuccess(false)}>
-        <div className="popup-box">
-          <div className="popup-icon"><i className="fas fa-check"></i></div>
+
+      <div className={`gi-pop-overlay${showSuccess ? ' show' : ''}`} onClick={() => setShowSuccess(false)}>
+        <div className="gi-pop" role="status" aria-live="polite" onClick={(e) => e.stopPropagation()}>
+          <div className="gi-pop__icon"><i className="fas fa-check" aria-hidden="true" /></div>
           <h3>Form Submitted!</h3>
           <p>Thank you for your interest. Our team will get back to you soon.</p>
         </div>
       </div>
-    </>
+    </div>
   );
 };
 

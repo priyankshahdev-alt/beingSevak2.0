@@ -1,5 +1,243 @@
 import { Link } from 'react-router-dom';
 import { useState, useEffect, useRef, useCallback } from 'react';
+import CurvedCarousel from '../components/CurvedCarousel';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
+import TeamCarousel from '../components/TeamCarousel';
+import Reveal from '../components/Reveal';
+import { CalendlyCarousel } from '../components/ui/connected-carousel';
+
+/* ------------------------------------------------------------------
+   IMPACT STATS — odometer model
+   ------------------------------------------------------------------ */
+
+// Indian digit grouping: 20,000 / 4,500 / 3,00,000 / 10,00,000
+const formatIndian = (n) => {
+  const s = String(Math.abs(n));
+  if (s.length <= 3) return s;
+  const last3 = s.slice(-3);
+  let rest = s.slice(0, -3);
+  const groups = [];
+  while (rest.length > 0) {
+    groups.unshift(rest.slice(-2));
+    rest = rest.slice(0, -2);
+  }
+  return groups.join(',') + ',' + last3;
+};
+
+// Odometer spin profile: the units wheel spins 3 turns, tens 2, hundreds 1,
+// thousands and above land directly — an authentic odometer cascade
+// (fast low wheel, slow high wheel).
+const odoSpins = (placeIndex) => Math.max(0, 3 - placeIndex);
+
+// Vertical digit strip: one digit per line, "0".."9" repeated (spins + 1) times.
+const buildStrip = (spins) => {
+  const cycle = '0\n1\n2\n3\n4\n5\n6\n7\n8\n9';
+  const out = [];
+  for (let i = 0; i <= spins; i++) out.push(cycle);
+  return out.join('\n');
+};
+
+// Turns a number into an ordered list of wheels and comma separators.
+// placeIndex counts from the RIGHT (0 = units).
+const buildOdometer = (value) => {
+  const grouped = formatIndian(value);
+  const chars = grouped.split('');
+
+  // Place index (from the right) for each digit character.
+  const placeOf = new Array(chars.length);
+  let place = 0;
+  for (let i = chars.length - 1; i >= 0; i--) {
+    if (chars[i] === ',') {
+      placeOf[i] = -1;
+    } else {
+      placeOf[i] = place;
+      place += 1;
+    }
+  }
+
+  return chars.map((ch, i) => {
+    if (ch === ',') {
+      return { type: 'sep', key: `s${i}` };
+    }
+    const p = placeOf[i];
+    const spins = odoSpins(p);
+    const count = 10 * (spins + 1);
+    const final = 10 * spins + Number(ch);
+    return {
+      type: 'wheel',
+      key: `w${i}`,
+      final,
+      count,
+      delay: p * 90,
+      strip: buildStrip(spins),
+    };
+  });
+};
+
+// Featured first so the bento grid (and DOM order) stay in sync.
+const IMPACT_STATS = [
+  {
+    value: 1000000,
+    label: 'Beneficiaries Reached',
+    icon: 'fa-people-group',
+    featured: true,
+    note: 'Across 12 states and 4,500+ support programs',
+  },
+  { value: 20000, label: 'Women Supported', icon: 'fa-user-friends', featured: false },
+  { value: 12, label: 'States Connected', icon: 'fa-map-marker-alt', featured: false },
+  { value: 4500, label: 'Support Programs', icon: 'fa-hand-holding-heart', featured: false },
+  { value: 300000, label: 'Supported Children', icon: 'fa-child-reaching', featured: false },
+];
+
+/* ------------------------------------------------------------------
+   METRO STATION INITIATIVE
+   ------------------------------------------------------------------ */
+
+// The three process steps, re-expressed as real HTML (the source artwork
+// baked these as raster text, which was illegible on small screens).
+const METRO_STEPS = [
+  {
+    key: 'drop-off',
+    step: '01',
+    title: 'Drop-off',
+    image: '/images/metro/metro-step-1-drop-off.png',
+    alt: 'Used PET bottles being fed into the metro station bottle collection machine',
+    description: 'Commuters feed used PET bottles into the collection machine at the station.',
+  },
+  {
+    key: 'crushing',
+    step: '02',
+    title: 'Crushing',
+    image: '/images/metro/metro-step-2-crushing.png',
+    alt: 'Plastic bottles being crushed into small fragments inside the machine',
+    description: 'Plastic is shredded into small fragments ready for recycling.',
+  },
+  {
+    key: 'bench',
+    step: '03',
+    title: 'Finished',
+    image: '/images/metro/metro-step-3-bench.png',
+    alt: 'Public bench made from recycled plastic collected by commuters',
+    description: 'Fragments become recycled plastic benches for public spaces.',
+  },
+];
+
+// Real numbers already published on the impact pages.
+const METRO_STATS = [
+  { value: '500+', label: 'Tons Recycled' },
+  { value: '10+', label: 'Machines Installed' },
+  { value: '50K+', label: 'Women Benefited' },
+  { value: '100%', label: 'Eco-Friendly' },
+];
+
+const METRO_INITIATIVES = [
+  {
+    key: 'crusher',
+    title: 'Bottle Crusher Machine',
+    image: '/images/bottle.JPG',
+    alt: 'Inauguration of the PET bottle crusher machine at a Mumbai metro station',
+    blurb: '₹1,80,000 per machine — installed across metro stations.',
+    cta: { label: 'DONATE NOW', to: '/impact/bottle-crusher' },
+  },
+  {
+    key: 'sanitary',
+    title: 'Sanitary Pad Vending Machine',
+    image: '/images/yy.jpeg',
+    alt: 'Inauguration of the digital sanitary pad vending machine at a metro station',
+    blurb: 'Digital hygiene access for women commuters, round the clock.',
+    cta: { label: 'DONATE NOW', to: '/impact/sanitary-pad' },
+  },
+];
+
+const ACTIVITIES = [
+  { image: 'images/Hospitalization&HealthCareIMG.jpg', title: 'Hospitalization & Health Care' },
+  { image: 'images/NewClothingDistribution.jpg', title: 'New Clothing Distribution' },
+  { image: 'images/CelebrationofNationalPrograms.jpg', title: 'Celebration of National Program' },
+  { image: '/images/MG.jpg', title: 'Relief for Dialysis Patients' },
+  { image: 'images/SwachhBharatAwarenessCampaign.jpg', title: 'Swachh Bharat Awareness' },
+  { image: 'images/BLIND.jpg', title: 'Blind Widow Care' },
+  { image: 'images/AwarenessCampaign.jpg', title: 'Public Awareness' },
+  { image: 'images/EducationFacilitiesforBlind&UnderprivilegedChildren.jpg', title: 'Education for Blind & Underprivileged Children' },
+  { image: 'images/SevakGameswithMembers.jpg', title: 'Sevak Games with Members' },
+  { image: 'images/sevakMemCard.jpg', title: 'Sevak Membership Card' },
+  { image: 'images/Matrimonial.jpeg', title: 'Matrimonial Program' },
+  { image: 'images/houserepair.jpg', title: 'House Repairing Activity' },
+  { image: 'images/EyeCamp.jpg', title: 'Eye Camp' },
+  { image: 'images/Pandemic-1.jpg', title: 'Pandemic Relief Support' },
+  { image: '/images/dd.jpeg', title: 'Dry Ration Kit' },
+  { image: '/images/aq.jpeg', title: 'Mid-Day Meal' },
+  { image: 'images/SNACKSKit.jpg', title: 'Snacks Kit Distribution' },
+  { image: '/images/III.png', title: 'Digital Education Centre' },
+  { image: 'images/stationarykit.jpg', title: 'Stationery Kit Distribution' },
+  { image: '/images/tooo.jpeg', title: 'Rozgaar Booth' },
+  { image: 'images/activity1.jpg', title: 'Wheelchair & Tricycle Distribution' },
+  { image: 'images/SewingMachineDistribution.jpg', title: 'Sewing Machine Distribution' },
+  { image: 'images/FlourMillDistribution.jpg', title: 'Flour Mill Distribution' },
+  { image: 'images/SchoolRenovationProject.jpg', title: 'School Renovation' },
+  { image: 'images/FinancialAssistanceProgram.jpg', title: 'Financial Assistance Program' },
+  { image: 'images/HandwashingStationInstallation.jpg', title: 'Handwashing Station' },
+  { image: 'images/TreePlantationDrive.jpg', title: 'Tree Plantation' },
+  { image: 'images/bloodDonation.jpg', title: 'Blood Donation Camp' },
+  { image: 'images/BottleCrusherMachineInitiative.jpg', title: 'Bottle Crusher Machine' },
+  { image: 'images/AnimalFeedingCenter.jpg', title: 'Animal Feeding Center' },
+  { image: 'images/sanitarypadkit.jpg', title: 'Sanitary Pad Distribution' },
+  { image: 'images/HygieneKitDistribution.jpg', title: 'Hygiene Kit Distribution' },
+  { image: 'images/BabyCare.jpg', title: 'Baby Care Center' },
+  { image: 'images/Dialysis Centre.png', title: 'Dialysis Centre' },
+  { image: 'images/BEACHcleaning.png', title: 'Beach Cleaning Drives' },
+];
+
+const CAUSES = [
+  {
+    title: 'Mission Annapurna',
+    blurb: 'Dry Ration Kit, Mid-Day Meal and Snacks Kit. Meals with care.',
+    progress: '78%',
+    funded: '78% Funded',
+    raised: '₹2,34,000 raised',
+    image: 'cause-img-1',
+    to: '/mission-annapurna',
+  },
+  {
+    title: 'Mission Vidhya',
+    blurb: 'Digital Education Center, Writing Pad Distribution and Stationery Kit Distribution.',
+    progress: '55%',
+    funded: '55% Funded',
+    raised: '₹1,12,000 raised',
+    image: 'cause-img-2',
+    to: '/mission-vidhya',
+  },
+  {
+    title: 'Medical Emergency',
+    blurb: 'Financial aid for critical treatments, surgeries and emergency care.',
+    progress: '91%',
+    funded: '91% Funded',
+    raised: '₹3,08,000 raised',
+    image: 'cause-img-3',
+    to: '/mission-wellness',
+  },
+  {
+    title: 'Mission Atmanirbhar',
+    blurb: 'Empowering lives through livelihood support and essential assistive tools.',
+    progress: '63%',
+    funded: '63% Funded',
+    raised: '₹1,74,000 raised',
+    image: 'cause-img-4',
+    to: '/mission-atmanirbhar',
+  },
+];
+
+/* The marquee renders the four appeals in repeated groups so the loop
+   can run forever without a visible reset on any screen width. */
+const CAUSE_GROUPS = Array.from({ length: 8 }, (_, i) => i);
+
+const PARTNER_LOGOS = [
+  '1.jpg', '2.jpg', '3.jpg', '4.jpg', '5.jpg', '6.jpg', '7.jpg', '8.jpg', '9.jpg', '10.jpg',
+  '11.png', '12.png', '13.png', '14.png', '15.png', '16.png', '17.png', '18.png', '19.png', '20.png',
+  '21.png', '22.png', '23.png', '24.png', '25.png',
+];
 
 export default function Home() {
   // Mobile menu
@@ -33,51 +271,20 @@ export default function Home() {
   const [modalOpen, setModalOpen] = useState(false);
   const [currentMonthIdx, setCurrentMonthIdx] = useState(0);
 
-  // Featured Projects
-  const [currentFeatured, setCurrentFeatured] = useState(0);
-  const totalFeaturedSlides = 3;
-  const featuredSliderRef = useRef(null);
+  // Celebrity Notes
+  const [activeNote, setActiveNote] = useState(0);
 
-  useEffect(() => {
-    const box = featuredSliderRef.current;
-    if (!box) return;
-    const isMobile = () => window.innerWidth <= 768;
-    let ticking = false;
-    const onScroll = () => {
-      if (!isMobile() || ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        const scrollLeft = box.scrollLeft;
-        const slideWidth = box.offsetWidth;
-        if (slideWidth > 0) {
-          const idx = Math.round(scrollLeft / slideWidth);
-          setCurrentFeatured(Math.max(0, Math.min(idx, totalFeaturedSlides - 1)));
-        }
-        ticking = false;
-      });
-    };
-    box.addEventListener('scroll', onScroll, { passive: true });
-    return () => box.removeEventListener('scroll', onScroll);
-  }, []);
+  // Featured Projects (tilted grid)
 
-  const scrollToFeaturedSlide = (idx) => {
-    const box = featuredSliderRef.current;
-    if (!box || window.innerWidth > 768) return;
-    const slideWidth = box.offsetWidth;
-    box.scrollTo({ left: idx * slideWidth, behavior: 'smooth' });
-  };
+  
 
-  // Featured Projects Autoplay
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentFeatured((prev) => (prev + 1) % totalFeaturedSlides);
-    }, 5000);
-    return () => clearInterval(timer);
-  }, []);
+
 
   // Impact Stats
   const impactRef = useRef(null);
-  const [impactAnimated, setImpactAnimated] = useState(false);
+
+  // Eye Health Programme counters
+  const eyeSectionRef = useRef(null);
 
   // Month data for modal
   const monthData = [
@@ -92,6 +299,51 @@ export default function Home() {
     { id: 'month-sep', label: 'Sep 2026', img: 'images/SEPT.jpeg' },
     { id: 'month-oct', label: 'Oct 2026', img: 'latesUpdates/OCT.jpeg' }
   ];
+
+  const celebrityNotes = [
+  {
+    id: 1,
+    image: "/images/celebritynote/sharman.jpg",
+    likes: "12K",
+    comments: "265",
+    message:
+      "Priyank ji and his team are doing great work. I can see the courage and efforts of all of you. Keep your spirits up; we will try to reach you as much as possible.",
+  },
+  {
+    id: 2,
+    image: "/images/celebritynote/shankar.jpg",
+    likes: "8.4K",
+    comments: "182",
+    message:
+      "It was inspiring to see the amazing work being done for visually impaired people. No disability will be able to stop you. Thank you very much.",
+  },
+  {
+    id: 3,
+    image: "/images/celebritynote/ghansyam.jpg",
+    likes: "6.2K",
+    comments: "143",
+    message:
+      "Being Sevak Charitable Trust is doing very good work. I am honored to serve you. May this trust grow further and provide service in every corner of the world.",
+  },
+  {
+    id: 4,
+    image: "/images/celebritynote/anuu.jpg",
+    likes: "9.1K",
+    comments: "207",
+    message:
+      "This is a great initiative to encourage people. Congratulations to all the recipients and the Being Sevak Charitable Trust. My best wishes to everyone involved.",
+  },
+  {
+    id: 5,
+    image: "/images/celebritynote/mandar.jpeg",
+    likes: "7.3K",
+    comments: "156",
+    message:
+      "Being Sevak's dedication to community service is truly inspiring. Proud to support this mission.",
+  },
+];
+
+
 
   // Hero Slider Autoplay
   useEffect(() => {
@@ -109,21 +361,94 @@ export default function Home() {
     return () => clearInterval(timer);
   }, []);
 
+  // Celebrity Notes — auto-advance
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveNote((prev) => (prev + 1) % celebrityNotes.length);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, [celebrityNotes.length]);
+
   // Impact Stats Animation with IntersectionObserver
   useEffect(() => {
+    const root = impactRef.current;
+    if (!root) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting && !impactAnimated) {
-            setImpactAnimated(true);
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
           }
         });
       },
       { threshold: 0.3 }
     );
-    if (impactRef.current) observer.observe(impactRef.current);
+
+    observer.observe(root);
     return () => observer.disconnect();
-  }, [impactAnimated]);
+  }, []);
+
+  // Eye Health Programme — GSAP ScrollTrigger reveal + count-up
+  useEffect(() => {
+    const section = eyeSectionRef.current;
+    if (!section) return;
+
+    const els = Array.from(section.querySelectorAll('.eye-count'));
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduceMotion) {
+      els.forEach((el) => {
+        el.textContent = `${parseInt(el.dataset.count, 10) || 0}+`;
+      });
+      return;
+    }
+
+    const ctx = gsap.context(() => {
+      gsap.from('.eye-stat', {
+        scrollTrigger: { trigger: section, start: 'top 90%', once: true },
+        opacity: 0,
+        y: 30,
+        duration: 0.7,
+        stagger: 0.1,
+        // Leave no inline transform behind, so the CSS hover pop still works.
+        clearProps: 'opacity,transform',
+      });
+
+      els.forEach((el) => {
+        const target = parseInt(el.dataset.count, 10) || 0;
+        const counter = { value: 0 };
+
+        el.textContent = '0+';
+
+        gsap.to(counter, {
+          value: target,
+          duration: 1.8,
+          ease: 'none',
+          scrollTrigger: { trigger: el, start: 'top 98%', once: true },
+          onUpdate: () => {
+            el.textContent = `${Math.floor(counter.value)}+`;
+          },
+          onComplete: () => {
+            el.textContent = `${target}+`;
+          },
+        });
+      });
+    }, section);
+
+    // Late-loading images/fonts shift layout; keep trigger points accurate.
+    const refresh = () => ScrollTrigger.refresh();
+    window.addEventListener('load', refresh);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(refresh).catch(() => {});
+    }
+
+    return () => {
+      window.removeEventListener('load', refresh);
+      ctx.revert();
+    };
+  }, []);
 
   const handlePresetClick = (val) => {
     setQuickAmt(val);
@@ -286,12 +611,6 @@ export default function Home() {
     return () => document.removeEventListener('keydown', handleKeyDown);
   });
 
-  // Animated counter helper
-  const animateCounter = (target) => {
-    if (!impactAnimated) return '0';
-    return target;
-  };
-
   return (
     <>
       <style>{`
@@ -346,15 +665,6 @@ export default function Home() {
         .basket-empty-msg.show{display:block}
         .basket-field-err{display:block;color:#e53935;font-size:11px;margin-top:4px;font-family:'Open Sans',sans-serif;padding-left:80px}
         @media(max-width:500px){.basket-panel{width:100vw}}
-        .featured-slider-wrap{position:relative;display:flex;align-items:center;justify-content:center;gap:16px}
-        .featured-slider-box{position:relative;flex:1;min-width:0}
-        .featured-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;background:#fff;border:none;box-shadow:0 4px 20px rgba(0,0,0,0.15);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:10;transition:all 0.3s;color:#315371;font-size:20px;flex-shrink:0}
-        .featured-nav:hover{background:#00A3DA;color:#fff;box-shadow:0 8px 28px rgba(0,163,218,0.4)}
-        .featured-nav-prev{left:-24px}
-        .featured-nav-next{right:-24px}
-        @media(max-width:1100px){.featured-nav{width:44px;height:44px;font-size:18px}.featured-nav-prev{left:-20px}.featured-nav-next{right:-20px}}
-        @media(max-width:991px){.featured-nav{width:40px;height:40px;font-size:16px}.featured-nav-prev{left:-18px}.featured-nav-next{right:-18px}}
-        @media(max-width:768px){.featured-nav{width:36px;height:36px;font-size:14px}.featured-nav-prev{left:-16px}.featured-nav-next{right:-16px}.featured-slider-wrap{gap:8px}}
       `}</style>
 
       {/* BEING SEVAK CHARITABLE TRUST ALERT BANNER */}
@@ -461,7 +771,7 @@ export default function Home() {
           </div>
         </div>
         <div className="about-right">
-          <h2>ABOUT BEING SEVAK CHARITABLE TRUST</h2>
+          <h2 style={{ textAlign: "center" }}>ABOUT BEING SEVAK CHARITABLE TRUST</h2>
           <p>
             Being Sevak Charitable Trust is a national non-profit organization serving society since 2015 through
             healthcare, education, women empowerment, vocational training, and child development, inspired by the vision of
@@ -481,161 +791,103 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CIRCLE MARQUEE SECTION */}
-      <section className="logo-marquee-section">
-        <div className="marquee">
-          <div className="marquee-content">
-            <div className="circle-box">
-              <div className="circle">
-                <img src="images/09.png" alt="" />
+      {/* OUR IMPACT — COMPACT TICKER */}
+<section className="impact-ticker">
+  <div className="impact-ticker-label">
+    <span className="impact-ticker-dot" />
+    <span>OUR IMPACT</span>
+  </div>
+
+  <div className="impact-ticker-viewport">
+    <div className="impact-ticker-track">
+      {[...Array(2)].map((_, loop) => (
+        <div className="impact-ticker-group" key={loop}>
+          {[
+            { number: '180000+', label: 'Mid-Day Meals', img: 'images/09.png' },
+            { number: '2500+', label: 'Medical Relief', img: 'images/03.png' },
+            { number: '40000+', label: 'Eye Care', img: 'images/02.png' },
+            { number: '650000+', label: 'Annapurna Kits', img: 'images/04.png' },
+            { number: '195000+', label: 'Vidhya Kits', img: 'images/05.png' },
+            { number: '125000+', label: 'Mission Aurat', img: 'images/06.png' },
+            { number: '3500+', label: 'Mission Bezubaan', img: 'images/07.png' },
+            { number: '1200+', label: 'Digital Education', img: 'images/08.png' },
+          ].map((item) => (
+            <div className="impact-ticker-item" key={item.label}>
+              <img src={item.img} alt="" loading="lazy" />
+              <div className="impact-ticker-copy">
+                <strong>{item.number}</strong>
+                <span>{item.label}</span>
               </div>
-              <h2>180000+</h2>
-              <p>Mid-Day Meal</p>
+              <span className="impact-ticker-divider" />
             </div>
-            <div className="circle-box">
-              <div className="circle">
-                <img src="images/03.png" alt="" />
-              </div>
-              <h2>2500+</h2>
-              <p>Medical Relief</p>
-            </div>
-            <div className="circle-box">
-              <div className="circle">
-                <img src="images/02.png" alt="" />
-              </div>
-              <h2>40000+</h2>
-              <p>Eye Care</p>
-            </div>
-            <div className="circle-box">
-              <div className="circle">
-                <img src="images/04.png" alt="" />
-              </div>
-              <h2>650000+</h2>
-              <p>Annapurna Kit</p>
-            </div>
-            <div className="circle-box">
-              <div className="circle">
-                <img src="images/05.png" alt="" />
-              </div>
-              <h2>195000+</h2>
-              <p>Vidhya Kit</p>
-            </div>
-            <div className="circle-box">
-              <div className="circle">
-                <img src="images/06.png" alt="" />
-              </div>
-              <h2>125000+</h2>
-              <p>Mission Aurat</p>
-            </div>
-            <div className="circle-box">
-              <div className="circle">
-                <img src="images/07.png" alt="" />
-              </div>
-              <h2>3500+</h2>
-              <p>Mission Bezubaan</p>
-            </div>
-            <div className="circle-box">
-              <div className="circle">
-                <img src="images/08.png" alt="" />
-              </div>
-              <h2>1200+</h2>
-              <p>Digital Education Centre</p>
-            </div>
-            {/* EXACT DUPLICATE FOR SEAMLESS LOOP */}
-            <div className="circle-box">
-              <div className="circle">
-                <img src="images/09.png" alt="" />
-              </div>
-              <h2>180000+</h2>
-              <p>Mid-Day Meal</p>
-            </div>
-            <div className="circle-box">
-              <div className="circle">
-                <img src="images/03.png" alt="" />
-              </div>
-              <h2>2500+</h2>
-              <p>Medical Relief</p>
-            </div>
-            <div className="circle-box">
-              <div className="circle">
-                <img src="images/02.png" alt="" />
-              </div>
-              <h2>40000+</h2>
-              <p>Eye Care</p>
-            </div>
-            <div className="circle-box">
-              <div className="circle">
-                <img src="images/04.png" alt="" />
-              </div>
-              <h2>650000+</h2>
-              <p>Annapurna Kit</p>
-            </div>
-            <div className="circle-box">
-              <div className="circle">
-                <img src="images/05.png" alt="" />
-              </div>
-              <h2>195000+</h2>
-              <p>Vidhya Kit</p>
-            </div>
-            <div className="circle-box">
-              <div className="circle">
-                <img src="images/06.png" alt="" />
-              </div>
-              <h2>125000+</h2>
-              <p>Mission Aurat</p>
-            </div>
-            <div className="circle-box">
-              <div className="circle">
-                <img src="images/07.png" alt="" />
-              </div>
-              <h2>3500+</h2>
-              <p>Mission Bezubaan</p>
-            </div>
-            <div className="circle-box">
-              <div className="circle">
-                <img src="images/08.png" alt="" />
-              </div>
-              <h2>1200+</h2>
-              <p>Digital Education Centre</p>
-            </div>
-          </div>
+          ))}
         </div>
-      </section>
+      ))}
+    </div>
+  </div>
+</section>
 
       
 
       {/* SUPPORT EDUCATION */}
-      <section className="donation-section">
-        <div className="donation-images">
-          <div className="img-box img1">
-            <img src="/images/m1.jpeg" alt="" />
+      <section className="edu-spotlight" aria-labelledby="edu-spotlight-title">
+        <div className="edu-spotlight-inner">
+          <div className="edu-spotlight-media">
+            <div className="edu-spotlight-frame">
+              <img
+                src="/images/m1.jpeg"
+                alt="A child supported through Being Sevak's education and meal programme"
+                loading="lazy"
+              />
+            </div>
+            <div className="edu-spotlight-chip">
+              <span className="edu-chip-amount">&#8377;1,250</span>
+              <span className="edu-chip-label">a month keeps a child in school</span>
+            </div>
           </div>
-        </div>
-        <div className="donation-content">
-          <span className="small-title">
-            <h2>Support Education</h2>
-          </span>
-          <h1 style={{ fontSize: 'clamp(24px, 4.5vw, 36px)', margin: '0 0 4px', lineHeight: '1.15' }}>
-            Nourishing Lives <br />
-            Through Every Meal & Ration Kit
-          </h1>
-          <h1 style={{ margin: '0 0 8px', lineHeight: '1.15', color: '#00a3da' }}>
-            Help Us Transform <br />
-            A Child's Life
-          </h1>
-          <div className="info-card">
-            <h3>For only Rs.1250/- per month,</h3>
-            <p>you can keep a child in school.</p>
+
+          <div className="edu-spotlight-content">
+            <span className="edu-eyebrow">
+              <span className="edu-eyebrow-dot" aria-hidden="true" />
+              Support Education
+            </span>
+
+            <h2 className="edu-title" id="edu-spotlight-title">
+              Help Us Transform <span className="edu-title-accent">a Child&rsquo;s Life</span>
+            </h2>
+
+            <p className="edu-lead">
+              Nourishing lives through every meal and ration kit &mdash; because no child
+              should have to choose between a full plate and a classroom.
+            </p>
+
+            <div className="edu-give-card">
+              <div className="edu-give-figure">
+                <span className="edu-give-currency">&#8377;</span>
+                <strong>1,250</strong>
+                <span className="edu-give-period">/ month</span>
+              </div>
+              <div className="edu-give-copy">
+                <strong>Sponsor a child&rsquo;s schooling</strong>
+                <p>Your support gives education, hope and a brighter future to a child who needs it most.</p>
+              </div>
+            </div>
+
+            <div className="edu-actions">
+              <Link to="/donate" className="edu-btn-primary">
+                Give Now
+                <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+              </Link>
+              <Link to="/mission-vidhya" className="edu-btn-ghost">
+                Explore Mission Vidhya
+              </Link>
+            </div>
           </div>
-          <div className="info-card second-card">
-            <p>Your support can give education, hope and a brighter future to a needy child.</p>
-          </div>
-          <a href="#" className="give-btn-btn">Give Now</a>
         </div>
       </section>
 
       {/* EYE HEALTH PROGRAMME */}
-      <section className="eye-health-slide">
+      <section className="eye-health-slide" ref={eyeSectionRef}>
         <div className="eye-img">
           <img src="images/eye.jpeg" alt="Eye Health" />
         </div>
@@ -651,20 +903,20 @@ export default function Home() {
             we help thousands restore better eyesight.
           </p>
           <div className="stats">
-            <div className="stat-box">
-              <h3>9225+</h3>
+            <div className="stat-box eye-stat">
+              <h3 className="eye-count" data-count="9225">0+</h3>
               <span>Eye Screenings</span>
             </div>
-            <div className="stat-box">
-              <h3>5156+</h3>
+            <div className="stat-box eye-stat">
+              <h3 className="eye-count" data-count="5156">0+</h3>
               <span>People Refracted</span>
             </div>
-            <div className="stat-box">
-              <h3>4389+</h3>
+            <div className="stat-box eye-stat">
+              <h3 className="eye-count" data-count="4389">0+</h3>
               <span>Spectacles Dispensed</span>
             </div>
-            <div className="stat-box">
-              <h3>767+</h3>
+            <div className="stat-box eye-stat">
+              <h3 className="eye-count" data-count="767">0+</h3>
               <span>Cataract Surgeries</span>
             </div>
           </div>
@@ -675,191 +927,246 @@ export default function Home() {
       </section>
 
       {/* URGENT APPEALS */}
-      <section className="causes-section">
+      <section className="causes-section" aria-labelledby="causes-title">
         <div className="section-header">
-          <h2>Urgent <span className="accent">Appeals</span></h2>
+          <h2 id="causes-title">
+            Urgent <span className="accent">Appeals</span>
+          </h2>
         </div>
         <div className="causes-marquee">
           <div className="causes-track">
-            <div className="cause-card">
-              <div className="cause-img cause-img-1"></div>
-              <div className="cause-body">
-                <h3>Mission Annapurna</h3>
-                <p>Food Grain Kit, Mid-Day Meal, Snacks kit. Meals With Care.</p>
-                <div className="progress-bar">
-                  <div className="progress-fill" style={{ width: '78%' }}></div>
-                </div>
-                <div className="cause-meta"><span>78% Funded</span><span>₹2,34,000 raised</span></div>
-                <Link to="/mission-annapurna" className="cause-btn">Donate Now</Link>
+            {CAUSE_GROUPS.map((loop) => (
+              <div
+                className="causes-group"
+                key={loop}
+                aria-hidden={loop > 0 ? 'true' : undefined}
+              >
+                {CAUSES.map((cause) => (
+                  <article className="cause-card" key={`${loop}-${cause.title}`}>
+                    <div className={`cause-img ${cause.image}`} />
+                    <div className="cause-body">
+                      <h3>{cause.title}</h3>
+                      <p>{cause.blurb}</p>
+                      <div className="progress-bar">
+                        <div
+                          className="progress-fill"
+                          style={{ width: cause.progress }}
+                        />
+                      </div>
+                      <div className="cause-meta">
+                        <span>{cause.funded}</span>
+                        <span>{cause.raised}</span>
+                      </div>
+                      <Link
+                        to={cause.to}
+                        className="cause-btn"
+                        tabIndex={loop > 0 ? -1 : undefined}
+                      >
+                        Donate Now
+                      </Link>
+                    </div>
+                  </article>
+                ))}
               </div>
-            </div>
-            <div className="cause-card">
-              <div className="cause-img cause-img-2"></div>
-              <div className="cause-body">
-                <h3>Mission Vidhya</h3>
-                <p>Digital Education Center, Writing Pad Distribution, and Stationery Kit Distribution.</p>
-                <div className="progress-bar">
-                  <div className="progress-fill" style={{ width: '55%' }}></div>
-                </div>
-                <div className="cause-meta"><span>55% Funded</span><span>₹1,12,000 raised</span></div>
-                <Link to="/mission-vidhya" className="cause-btn">Donate Now</Link>
-              </div>
-            </div>
-            <div className="cause-card">
-              <div className="cause-img cause-img-3"></div>
-              <div className="cause-body">
-                <h3>Medical Emergency</h3>
-                <p>Financial aid for critical treatments, surgeries, and emergency care.</p>
-                <div className="progress-bar">
-                  <div className="progress-fill" style={{ width: '91%' }}></div>
-                </div>
-                <div className="cause-meta"><span>91% Funded</span><span>₹3,08,000 raised</span></div>
-                <Link to="/mission-wellness" className="cause-btn">Donate Now</Link>
-              </div>
-            </div>
-            <div className="cause-card">
-              <div className="cause-img cause-img-4"></div>
-              <div className="cause-body">
-                <h3>Mission Atmanirbhar</h3>
-                <p>Empowering lives through livelihood support and essential assistive tools.</p>
-                <div className="progress-bar">
-                  <div className="progress-fill" style={{ width: '63%' }}></div>
-                </div>
-                <div className="cause-meta"><span>63% Funded</span><span>₹1,74,000 raised</span></div>
-                <Link to="/mission-atmanirbhar" className="cause-btn">Donate Now</Link>
-              </div>
-            </div>
-            {/* Duplicate for seamless loop */}
-            <div className="cause-card">
-              <div className="cause-img cause-img-1"></div>
-              <div className="cause-body">
-                <h3>Mission Annapurna</h3>
-                <p>Food Grain Kit, Mid-Day Meal, Snacks kit. Meals With Care.</p>
-                <div className="progress-bar">
-                  <div className="progress-fill" style={{ width: '78%' }}></div>
-                </div>
-                <div className="cause-meta"><span>78% Funded</span><span>₹2,34,000 raised</span></div>
-                <Link to="/mission-annapurna" className="cause-btn">Donate Now</Link>
-              </div>
-            </div>
-            <div className="cause-card">
-              <div className="cause-img cause-img-2"></div>
-              <div className="cause-body">
-                <h3>Mission Vidhya</h3>
-                <p>Digital Education Center, Writing Pad Distribution, and Stationery Kit Distribution.</p>
-                <div className="progress-bar">
-                  <div className="progress-fill" style={{ width: '55%' }}></div>
-                </div>
-                <div className="cause-meta"><span>55% Funded</span><span>₹1,12,000 raised</span></div>
-                <Link to="/mission-vidhya" className="cause-btn">Donate Now</Link>
-              </div>
-            </div>
-            <div className="cause-card">
-              <div className="cause-img cause-img-3"></div>
-              <div className="cause-body">
-                <h3>Medical Emergency</h3>
-                <p>Financial aid for critical treatments, surgeries, and emergency care.</p>
-                <div className="progress-bar">
-                  <div className="progress-fill" style={{ width: '91%' }}></div>
-                </div>
-                <div className="cause-meta"><span>91% Funded</span><span>₹3,08,000 raised</span></div>
-                <Link to="/mission-wellness" className="cause-btn">Donate Now</Link>
-              </div>
-            </div>
-            <div className="cause-card">
-              <div className="cause-img cause-img-4"></div>
-              <div className="cause-body">
-                <h3>Mission Atmanirbhar</h3>
-                <p>Empowering lives through livelihood support and essential assistive tools.</p>
-                <div className="progress-bar">
-                  <div className="progress-fill" style={{ width: '63%' }}></div>
-                </div>
-                <div className="cause-meta"><span>63% Funded</span><span>₹1,74,000 raised</span></div>
-                <Link to="/mission-atmanirbhar" className="cause-btn">Donate Now</Link>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* IMPACT STORIES */}
-      <section className="being-impact-slider">
-        <div className="section-header">
-          <h2>Impact <span className="accent">Stories</span></h2>
+     {/* IMPACT STORIES — EDITORIAL CAROUSEL */}
+<section className="impact-stories">
+  <div className="impact-stories-inner">
+    <div className="impact-stories-heading">
+      <div>
+        <span className="impact-eyebrow">
+          <span className="impact-eyebrow-line" />
+          REAL PEOPLE. REAL CHANGE.
+        </span>
+        <h2>
+          Stories That <span className="accent">Matter.</span>
+        </h2>
+        <p>Every initiative creates a story of hope, dignity and a better tomorrow.</p>
+      </div>
+
+      <div className="impact-heading-count">
+        <span>{String(currentImpact + 1).padStart(2, '0')}</span>
+        <i />
+        <span>{String(10).padStart(2, '0')}</span>
+      </div>
+    </div>
+
+    {[
+      {
+        title: 'Rozgaar Booth',
+        category: 'LIVELIHOOD & EMPOWERMENT',
+        description: 'Creating opportunities for people to build independent, dignified lives.',
+        image: 'images/q1.jpeg',
+        path: '/impact/rozgaar-booth',
+      },
+      {
+        title: 'Baby Feeding Centre',
+        category: 'MOTHER & CHILD CARE',
+        description: 'Making public spaces more supportive for mothers and their little ones.',
+        image: 'images/i6.jpg',
+        path: '/impact/baby-feeding',
+      },
+      {
+        title: 'Tricycle To Lifecycle',
+        category: 'ACCESSIBILITY & INDEPENDENCE',
+        description: 'Helping people move forward with greater freedom and independence.',
+        image: 'images/b1.jpeg',
+        path: '/impact/tricycle',
+      },
+      {
+        title: 'Sewing Machine Distribution',
+        category: 'SKILLS & SELF-EMPLOYMENT',
+        description: 'Supporting livelihoods through practical tools and new opportunities.',
+        image: 'images/i9.png',
+        path: '/impact/sewing-machine',
+      },
+      {
+        title: 'Flour Mill Distribution',
+        category: 'LIVELIHOOD SUPPORT',
+        description: 'Helping families take steps towards sustainable self-employment.',
+        image: 'images/floormill.png',
+        path: '/impact/flour-mill',
+      },
+      {
+        title: 'Medical Support',
+        category: 'HEALTHCARE & WELLNESS',
+        description: 'Extending a helping hand to people facing medical challenges.',
+        image: 'images/i5.jpg',
+        path: '/impact/emergency-medical',
+      },
+      {
+        title: 'Health To Hygiene',
+        category: 'HEALTH & HYGIENE',
+        description: 'Promoting better hygiene and healthier communities through meaningful action.',
+        image: '/images/PO2.jpeg',
+        path: '/impact/health-to-hygiene',
+      },
+      {
+        title: 'Sanitary Pad Vending Machine',
+        category: 'WOMEN’S HEALTH',
+        description: 'Improving access to essential menstrual hygiene products.',
+        image: 'images/i1.jpg',
+        path: '/impact/sanitary-pad',
+      },
+      {
+        title: 'Dialysis Centre',
+        category: 'MEDICAL CARE',
+        description: 'Supporting access to essential treatment for people in need.',
+        image: '/images/imdv4.png',
+        path: '/impact/dialysis-center',
+      },
+      {
+        title: 'Bottle Crusher Machine',
+        category: 'ENVIRONMENT & SUSTAINABILITY',
+        description: 'Encouraging responsible recycling and cleaner public spaces.',
+        image: 'images/i2.jpg',
+        path: '/impact/bottle-crusher',
+      },
+    ].map((story, index, stories) => (
+      <div
+        className={`impact-feature ${currentImpact === index ? 'is-active' : ''}`}
+        key={story.path}
+        hidden={currentImpact !== index}
+      >
+        <Link
+          to={story.path}
+          className="impact-feature-image"
+          aria-label={`Read the story: ${story.title}`}
+        >
+          <img src={story.image} alt={story.title} />
+
+          <div className="impact-image-shade" />
+
+          <span className="impact-image-index">
+            STORY / {String(index + 1).padStart(2, '0')}
+          </span>
+
+          <span className="impact-image-open" aria-hidden="true">
+            ↗
+          </span>
+        </Link>
+
+        <div className="impact-feature-copy">
+          <span className="impact-category">{story.category}</span>
+
+          <h3>{story.title}</h3>
+
+          <p>{story.description}</p>
+
+          <Link to={story.path} className="impact-read-link">
+            Explore this story <span aria-hidden="true">↗</span>
+          </Link>
+
+          <div className="impact-feature-bottom">
+            <span>BEING SEVAK CHARITABLE TRUST</span>
+            <div className="impact-feature-arrows">
+              <button
+                type="button"
+                aria-label="Previous impact story"
+                onClick={() =>
+                  setCurrentImpact(
+                    (currentImpact - 1 + stories.length) % stories.length
+                  )
+                }
+              >
+                ←
+              </button>
+
+              <button
+                type="button"
+                aria-label="Next impact story"
+                onClick={() =>
+                  setCurrentImpact((currentImpact + 1) % stories.length)
+                }
+              >
+                →
+              </button>
+            </div>
+          </div>
         </div>
-        <div className="being-slider-box">
-          <Link to="/impact/rozgaar-booth" className={`being-slide ${currentImpact === 0 ? 'active' : ''}`}>
-            <img src="images/q1.jpeg" alt="Rozgaar Booth" />
-            <div className="being-text">
-              <h3>Rozgaar Booth</h3>
-              <p>Read More</p>
-            </div>
-          </Link>
-          <Link to="/impact/baby-feeding" className={`being-slide ${currentImpact === 1 ? 'active' : ''}`}>
-            <img src="images/i6.jpg" alt="Baby Feeding Centre" />
-            <div className="being-text">
-              <h3>Baby Feeding Centre</h3>
-              <p>Read More</p>
-            </div>
-          </Link>
-          <Link to="/impact/tricycle" className={`being-slide ${currentImpact === 2 ? 'active' : ''}`}>
-            <img src="images/b1.jpeg" alt="Tricycle To Lifecycle" />
-            <div className="being-text">
-              <h3>Tricycle To Lifecycle</h3>
-              <p>Read More</p>
-            </div>
-          </Link>
-          <Link to="/impact/sewing-machine" className={`being-slide ${currentImpact === 3 ? 'active' : ''}`}>
-            <img src="images/i9.png" alt="Sewing Machine" />
-            <div className="being-text">
-              <h3>Sewing Machine</h3>
-              <p>Read More</p>
-            </div>
-          </Link>
-          <Link to="/impact/flour-mill" className={`being-slide ${currentImpact === 4 ? 'active' : ''}`}>
-            <img src="images/floormill.png" alt="Flour Mill distribution" />
-            <div className="being-text">
-              <h3>Flour Mill distribution</h3>
-              <p>Read More</p>
-            </div>
-          </Link>
-          <Link to="/impact/emergency-medical" className={`being-slide ${currentImpact === 5 ? 'active' : ''}`}>
-            <img src="images/i5.jpg" alt="Medical Support" />
-            <div className="being-text">
-              <h3>Medical Support</h3>
-              <p>Read More</p>
-            </div>
-          </Link>
-          <Link to="/impact/health-to-hygiene" className={`being-slide ${currentImpact === 6 ? 'active' : ''}`}>
-            <img src="/images/PO2.jpeg" alt="Health To Hygiene(H2)" />
-            <div className="being-text">
-              <h3>Health To Hygiene(H2)</h3>
-              <p>Read More</p>
-            </div>
-          </Link>
-          <Link to="/impact/sanitary-pad" className={`being-slide ${currentImpact === 7 ? 'active' : ''}`}>
-            <img src="images/i1.jpg" alt="Sanitary Pad Vending Machine" />
-            <div className="being-text">
-              <h3>Sanitary Pad Vending Machine</h3>
-              <p>Read More</p>
-            </div>
-          </Link>
-          <Link to="/impact/dialysis-center" className={`being-slide ${currentImpact === 8 ? 'active' : ''}`}>
-            <img src="/images/imdv4.png" alt="Dialysis Center" />
-            <div className="being-text">
-              <h3>Dialysis Center</h3>
-              <p>Read More</p>
-            </div>
-          </Link>
-          <Link to="/impact/bottle-crusher" className={`being-slide ${currentImpact === 9 ? 'active' : ''}`}>
-            <img src="images/i2.jpg" alt="Bottle crusher Machine" />
-            <div className="being-text">
-              <h3>Bottle crusher Machine</h3>
-              <p>Read More</p>
-            </div>
-          </Link>
-        </div>
-      </section>
+      </div>
+    ))}
+
+    <div className="impact-story-picker" aria-label="Choose an impact story">
+      {[
+        { title: 'Rozgaar Booth', image: 'images/q1.jpeg' },
+        { title: 'Baby Feeding Centre', image: 'images/i6.jpg' },
+        { title: 'Tricycle To Lifecycle', image: 'images/b1.jpeg' },
+        { title: 'Sewing Machine', image: 'images/i9.png' },
+        { title: 'Flour Mill', image: 'images/floormill.png' },
+        { title: 'Medical Support', image: 'images/i5.jpg' },
+        { title: 'Health To Hygiene', image: '/images/PO2.jpeg' },
+        { title: 'Sanitary Pad Vending', image: 'images/i1.jpg' },
+        { title: 'Dialysis Centre', image: '/images/imdv4.png' },
+        { title: 'Bottle Crusher', image: 'images/i2.jpg' },
+      ].map((story, index) => (
+        <button
+          type="button"
+          key={story.title}
+          className={`impact-story-thumb ${
+            currentImpact === index ? 'active' : ''
+          }`}
+          onClick={() => setCurrentImpact(index)}
+          aria-label={`Show ${story.title}`}
+          aria-pressed={currentImpact === index}
+        >
+          <span className="impact-thumb-image">
+            <img src={story.image} alt="" loading="lazy" />
+            <span className="impact-thumb-number">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+          </span>
+          <span className="impact-thumb-title">{story.title}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+</section>
 
       {/* MOST NEEDED CAUSES */}
       <section className="causes-section">
@@ -919,95 +1226,222 @@ export default function Home() {
       </section>
 
       {/* CELEBRITY NOTES */}
-      <section className="celebrity-section">
-        <div className="section-header">
-          <h2>Celebrity <span className="accent">Notes</span></h2>
+      <section
+        className="celebrity-notes-section"
+        aria-labelledby="celebrity-notes-title"
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowLeft') {
+            setActiveNote((prev) => (prev - 1 + celebrityNotes.length) % celebrityNotes.length);
+          }
+          if (e.key === 'ArrowRight') {
+            setActiveNote((prev) => (prev + 1) % celebrityNotes.length);
+          }
+        }}
+      >
+        <div className="celebrity-notes-heading">
+          <span className="celebrity-notes-eyebrow">
+            <span className="celebrity-notes-eyebrow-dot" aria-hidden="true" />
+            Words of Appreciation
+          </span>
+          <h2 id="celebrity-notes-title">
+            Celebrity <span>Notes</span>
+          </h2>
+          <p>Messages of encouragement and support for our mission.</p>
         </div>
-        <div className="celebrity-slider-box">
-          <div className={`celebrity-slide ${currentSlide % 2 === 0 ? 'active' : ''}`}>
-            <div className="celebrity-card">
-              <img src="images/n1.jpeg" alt="Celebrity Note 1" />
+
+        <div className="celebrity-stage">
+          <div className="celebrity-stage-media">
+            <div className="celebrity-stage-frame">
+              {celebrityNotes.map((note, i) => (
+                <img
+                  key={note.id}
+                  src={note.image}
+                  alt=""
+                  loading="lazy"
+                  className={i === activeNote ? 'is-active' : ''}
+                  aria-hidden={i !== activeNote}
+                />
+              ))}
             </div>
-            <div className="celebrity-card">
-              <img src="images/n2.jpeg" alt="Celebrity Note 2" />
+
+            <span className="celebrity-stage-quote" aria-hidden="true">
+              <i className="fa-solid fa-quote-left" />
+            </span>
+
+            <span className="celebrity-stage-count" aria-hidden="true">
+              <strong>{String(activeNote + 1).padStart(2, '0')}</strong>
+              <span>/ {String(celebrityNotes.length).padStart(2, '0')}</span>
+            </span>
+          </div>
+
+          <div className="celebrity-stage-copy">
+            <span className="celebrity-stage-tag">In Their Words</span>
+
+            <blockquote className="celebrity-stage-message" key={celebrityNotes[activeNote].id}>
+              {celebrityNotes[activeNote].message}
+            </blockquote>
+
+            <ul className="celebrity-stage-meta">
+              <li>
+                <i className="fa-regular fa-heart" aria-hidden="true" />
+                {celebrityNotes[activeNote].likes} likes
+              </li>
+              <li>
+                <i className="fa-regular fa-comment" aria-hidden="true" />
+                {celebrityNotes[activeNote].comments} comments
+              </li>
+            </ul>
+
+            <div className="celebrity-stage-controls">
+              <div className="celebrity-rail" role="tablist" aria-label="Choose a celebrity note">
+                {celebrityNotes.map((note, i) => (
+                  <button
+                    key={note.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={i === activeNote}
+                    aria-label={`Show note ${i + 1} of ${celebrityNotes.length}`}
+                    className={`celebrity-rail-item${i === activeNote ? ' is-active' : ''}`}
+                    onClick={() => setActiveNote(i)}
+                  >
+                    <img src={note.image} alt="" loading="lazy" />
+                  </button>
+                ))}
+              </div>
+
+              <div className="celebrity-stage-arrows">
+                <button
+                  type="button"
+                  aria-label="Previous note"
+                  onClick={() =>
+                    setActiveNote((prev) => (prev - 1 + celebrityNotes.length) % celebrityNotes.length)
+                  }
+                >
+                  <i className="fa-solid fa-arrow-left" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next note"
+                  onClick={() => setActiveNote((prev) => (prev + 1) % celebrityNotes.length)}
+                >
+                  <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+                </button>
+              </div>
             </div>
           </div>
-          <div className={`celebrity-slide ${currentSlide % 2 === 1 ? 'active' : ''}`}>
-            <div className="celebrity-card">
-              <img src="images/n3.jpeg" alt="Celebrity Note 3" />
-            </div>
-            <div className="celebrity-card">
-              <img src="images/n4.jpeg" alt="Celebrity Note 4" />
-            </div>
-          </div>
-        </div>
-        <div className="celebrity-dots">
-          <span className={`celebrity-dot ${currentSlide % 2 === 0 ? 'active' : ''}`}></span>
-          <span className={`celebrity-dot ${currentSlide % 2 === 1 ? 'active' : ''}`}></span>
         </div>
       </section>
 
       {/* METRO STATION INITIATIVE */}
-      <section className="metro-section">
-        <div className="metro-box">
-          <div className="metro-images">
-            <div className="metro-hero-img">
-              <img src="images/q.jpeg" alt="Metro Station Initiative" />
-              <div className="metro-hero-overlay"></div>
+      <section className="ms-section" aria-labelledby="ms-title">
+        <div className="ms-inner">
+          <header className="ms-head">
+            <div className="ms-head-main">
+              <span className="ms-eyebrow">
+                <span className="ms-eyebrow-line" aria-hidden="true" />
+                Urban Infrastructure Initiative
+              </span>
+              <h2 id="ms-title" className="ms-title">
+                Transforming Metro Stations with Care &amp; Community
+              </h2>
             </div>
-            <div className="metro-image-grid">
-              <div className="metro-img-box">
-                <div className="metro-img-wrapper">
-                  <img src="images/bottle.JPG" alt="Bottle Crusher Machine" />
-                  <span className="metro-img-label">Bottle Crusher Machine</span>
-                </div>
-                <div className="metro-img-footer">
-                  <Link to="/donate" className="metro-donate-btn">DONATE NOW</Link>
-                </div>
-              </div>
-              <div className="metro-img-box">
-                <div className="metro-img-wrapper">
-                  <img src="/images/yy.jpeg" alt="Sanitary Pad Vending Machine" />
-                  <span className="metro-img-label">Sanitary Pad Vending Machine</span>
-                </div>
-                <div className="metro-img-footer">
-                  <Link to="/donate" className="metro-donate-btn">DONATE NOW</Link>
-                </div>
-              </div>
+            <p className="ms-lead">
+              In partnership with metro authorities, Being Sevak Charitable Trust is dedicated to
+              transforming metro stations into cleaner, safer, and more compassionate public spaces
+              for every commuter.
+            </p>
+          </header>
+
+          {/* PROCESS — the three steps as real HTML */}
+          <ol className="ms-steps">
+            {METRO_STEPS.map((s) => (
+              <li className="ms-step" key={s.key}>
+                <span className="ms-step-index" aria-hidden="true">{s.step}</span>
+                <span className="ms-step-figure">
+                  <img src={s.image} alt={s.alt} loading="lazy" decoding="async" />
+                </span>
+                <span className="ms-step-text">
+                  <h3 className="ms-step-title">{s.title}</h3>
+                  <p className="ms-step-desc">{s.description}</p>
+                </span>
+              </li>
+            ))}
+          </ol>
+
+          <div className="ms-body">
+            {/* INITIATIVES */}
+            <div className="ms-cards">
+              {METRO_INITIATIVES.map((item) => (
+                <article className="ms-card" key={item.key}>
+                  <span className="ms-card-figure">
+                    <img src={item.image} alt={item.alt} loading="lazy" decoding="async" />
+                    <span className="ms-card-label">{item.title}</span>
+                  </span>
+                  <span className="ms-card-body">
+                    <span className="ms-card-blurb">{item.blurb}</span>
+                    <Link to={item.cta.to} className="ms-cta">
+                      {item.cta.label}
+                    </Link>
+                  </span>
+                </article>
+              ))}
             </div>
-          </div>
-          <div className="metro-content">
-            <h2>Transforming Metro Stations with Care & Community</h2>
-            <div className="metro-line"></div>
-            <p>
-              In partnership with metro authorities, Being Sevak Charitable Trust is dedicated Is to transformed metro
-              stations into cleaner, safer, and more compassionate public spaces for every commuter. With a vision rooted in
-              social responsibility and community well-being, we strive to make everyday travel more dignified, sustainable,
-              and accessible for all.
-            </p>
-            <p>
-              Through impactful urban welfare initiatives, we have installed
-              <strong>Bottle Crusher Machines</strong>
-              at metro stations to encourage responsible plastic disposal and promote environmental awareness among
-              thousands of daily passengers. By turning waste management into a community movement, we aim to inspire
-              cleaner habits and contribute towards a greener future.
-            </p>
-            <p>
-              Understanding the importance of
-              <strong>women's health, dignity, and hygiene</strong>,
-              we have also introduced
-              <strong>Digital Sanitary Pad Vending Machines</strong>
-              to provide easy and reliable access to essential hygiene products within metro premises. This initiative
-              supports women commuters with convenience, care, and confidence during their daily journeys.
-            </p>
-            <p>
-              Every initiative we undertake is a step towards creating
-              <strong>people-centric infrastructure</strong>
-              that not only serves commuters but also nurtures
-              <strong>social awareness, environmental responsibility, and inclusive urban development</strong>.
-              Through compassion-driven action, we continue working towards a future where public spaces reflect care,
-              humanity, and sustainability for every citizen.
-            </p>
+
+            {/* NARRATIVE + STATS */}
+            <div className="ms-content">
+              <ul className="ms-stats">
+                {METRO_STATS.map((stat) => (
+                  <li className="ms-stat" key={stat.label}>
+                    <span className="ms-stat-value">{stat.value}</span>
+                    <span className="ms-stat-label">{stat.label}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <ul className="ms-pillars">
+                <li className="ms-pillar">
+                  <span className="ms-pillar-icon" aria-hidden="true">
+                    <i className="fas fa-broom" />
+                  </span>
+                  <span className="ms-pillar-body">
+                    <strong className="ms-pillar-title">Cleaner Stations</strong>
+                    <span className="ms-pillar-text">
+                      Bottle crusher machines encourage responsible plastic disposal and turn waste
+                      management into a community movement.
+                    </span>
+                  </span>
+                </li>
+                <li className="ms-pillar">
+                  <span className="ms-pillar-icon" aria-hidden="true">
+                    <i className="fas fa-hand-holding-heart" />
+                  </span>
+                  <span className="ms-pillar-body">
+                    <strong className="ms-pillar-title">Women First</strong>
+                    <span className="ms-pillar-text">
+                      Digital sanitary pad vending machines give women commuters reliable access to
+                      hygiene products, with dignity and confidence.
+                    </span>
+                  </span>
+                </li>
+                <li className="ms-pillar">
+                  <span className="ms-pillar-icon" aria-hidden="true">
+                    <i className="fas fa-city" />
+                  </span>
+                  <span className="ms-pillar-body">
+                    <strong className="ms-pillar-title">People-Centric</strong>
+                    <span className="ms-pillar-text">
+                      Every initiative builds inclusive, people-first infrastructure that nurtures
+                      social awareness and environmental responsibility.
+                    </span>
+                  </span>
+                </li>
+              </ul>
+
+              <Link to="/mission-eco" className="ms-primary-cta">
+                Support this initiative
+                <i className="fas fa-arrow-right" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -1016,11 +1450,10 @@ export default function Home() {
       <section className="promise-xection">
         <div className="promise-box">
           <div className="promise-logo">
-            <img src="logo11.png" alt="NGO Logo" />
+            <img src="logo11.png" alt="Being Sevak Charitable Trust logo" />
           </div>
           <div className="promise-content">
-            <h2>OUR PROMISE TO YOU :</h2>
-            <div className="promise-line"></div>
+            <h2>OUR PROMISE <span>TO YOU</span> :</h2>
             <p>
               Every donation you make helps us serve people with dignity,
               compassion, and transparency. Our mission is to bring hope,
@@ -1037,279 +1470,146 @@ export default function Home() {
       </section>
 
       {/* OUR ACTIVITIES */}
-      <section className="how-we-work">
-        <div className="section-header">
-          <h2>Our <span className="accent">Activities</span></h2>
-        </div>
-        <div className="slider-wrapper">
-          <div className="slider-track">
-            <div className="circle-card">
-              <img src="images/Hospitalization&HealthCareIMG.jpg" alt="" />
-              <h3>Hospitalization & Health Care</h3>
-              <p className="circle-desc">Due to the low financial condition, no proper health care</p>
-              <a href="#" className="circle-read-more">Read More →</a>
-            </div>
-            <div className="circle-card">
-              <img src="images/NewClothingDistribution.jpg" alt="" />
-              <h3>New Clothing Distribution</h3>
-              <p className="circle-desc">For someone who cannot even afford daily meals, even a</p>
-              <a href="#" className="circle-read-more">Read More →</a>
-            </div>
-            <div className="circle-card">
-              <img src="images/CelebrationofNationalPrograms.jpg" alt="" />
-              <h3>Celebration of National Program</h3>
-              <p className="circle-desc">To keep the fire of patriotism burning in the hearts</p>
-              <a href="#" className="circle-read-more">Read More →</a>
-            </div>
-            <div className="circle-card">
-              <img src="/images/MG.jpg" alt="" />
-              <h3>Relief for Dialysis Patients</h3>
-              <p className="circle-desc">To add happiness to the lives of dialysis patients, we</p>
-              <a href="#" className="circle-read-more">Read More →</a>
-            </div>
-            <div className="circle-card">
-              <img src="images/SwachhBharatAwarenessCampaign.jpg" alt="" />
-              <h3>Awareness for Swatch Bharat</h3>
-              <p className="circle-desc">In this program we try to motivate people by organizing</p>
-              <a href="#" className="circle-read-more">Read More →</a>
-            </div>
-            <div className="circle-card">
-              <img src="images/BLIND.jpg" alt="" />
-              <h3>Blind Widow Care</h3>
-              <p className="circle-desc">Our organization takes special care for the widow as they</p>
-              <a href="#" className="circle-read-more">Read More →</a>
-            </div>
-            <div className="circle-card">
-              <img src="images/AwarenessCampaign.jpg" alt="" />
-              <h3>Public Awareness</h3>
-              <p className="circle-desc">Road Safety Awareness Campaign - Our main motto of this</p>
-              <a href="#" className="circle-read-more">Read More →</a>
-            </div>
-            <div className="circle-card">
-              <img src="images/EducationFacilitiesforBlind&UnderprivilegedChildren.jpg" alt="" />
-              <h3>Education Facilities for Blind & Underprivileged Children</h3>
-              <p className="circle-desc">Education at grass-root level is the need of the hour!</p>
-              <a href="#" className="circle-read-more">Read More →</a>
-            </div>
-            <div className="circle-card">
-              <img src="images/SevakGameswithMembers.jpg" alt="" />
-              <h3>Sevak Games with Members</h3>
-              <p className="circle-desc">Our organization celebrates "SEVAK GAMES" every year for specially abled</p>
-              <a href="#" className="circle-read-more">Read More →</a>
-            </div>
-            <div className="circle-card">
-              <img src="images/sevakMemCard.jpg" alt="" />
-              <h3>Sevak Membership Card</h3>
-              <p className="circle-desc">At present our organization has many registered members. To provide</p>
-              <a href="#" className="circle-read-more">Read More →</a>
-            </div>
-            <div className="circle-card">
-              <img src="images/Matrimonial.jpeg" alt="" />
-              <h3>Matrimonial Program</h3>
-              <p className="circle-desc">As we all know couples are made in heaven and</p>
-              <a href="#" className="circle-read-more">Read More →</a>
-            </div>
-            <div className="circle-card">
-              <img src="images/houserepair.jpg" alt="" />
-              <h3>House Repairing Activity</h3>
-              <p className="circle-desc">Sevak team arranged house repairing activities for our Blind and</p>
-              <a href="#" className="circle-read-more">Read More →</a>
-            </div>
-            <div className="circle-card">
-              <img src="images/EyeCamp.jpg" alt="" />
-              <h3>Eye Camp</h3>
-              <p className="circle-desc">The reality is that most of the blind people in</p>
-              <a href="#" className="circle-read-more">Read More →</a>
-            </div>
-            <div className="circle-card">
-              <img src="images/Pandemic-1.jpg" alt="" />
-              <h3>Pandemic relief support for Covid-19</h3>
-              <p className="circle-desc">Starting April 2020, Being Sevak Charitable Trust has organized programs</p>
-              <a href="#" className="circle-read-more">Read More →</a>
-            </div>
-            <div className="circle-card">
-              <img src="/images/dd.jpeg" alt="" />
-              <h3>Dry Ration Kit</h3>
-              <p className="circle-desc">Providing essential food supplies to needy families.</p>
-              <a href="#" className="circle-read-more">Read More →</a>
-            </div>
-            <div className="circle-card">
-              <img src="/images/aq.jpeg" alt="" />
-              <h3>Mid-Day Meal</h3>
-              <p className="circle-desc">Nutritious meals for underprivileged and visually impaired individuals.</p>
-              <a href="#" className="circle-read-more">Read More →</a>
-            </div>
-            <div className="circle-card">
-              <img src="images/SNACKSKit.jpg" alt="" />
-              <h3>Snacks Kit</h3>
-              <p className="circle-desc">Distributing healthy snack kits to underserved communities.</p>
-              <a href="#" className="circle-read-more">Read More →</a>
-            </div>
-            <div className="circle-card">
-              <img src="/images/III.png" alt="" />
-              <h3>Digital Education Centre</h3>
-              <p className="circle-desc">Empowering children through free digital learning access.</p>
-              <a href="#" className="circle-read-more">Read More →</a>
-            </div>
-            <div className="circle-card">
-              <img src="images/stationarykit.jpg" alt="" />
-              <h3>Stationery Kit Distribution</h3>
-              <p className="circle-desc">Providing school stationery kits to needy students.</p>
-              <a href="#" className="circle-read-more">Read More →</a>
-            </div>
-            <div className="circle-card">
-              <img src="/images/tooo.jpeg" alt="" />
-              <h3>Rozgaar Booth</h3>
-              <p className="circle-desc">Creating employment opportunities for financially struggling families.</p>
-              <a href="#" className="circle-read-more">Read More →</a>
-            </div>
-            <div className="circle-card">
-              <img src="images/activity1.jpg" alt="" />
-              <h3>Wheelchair & Tricycle Distribution</h3>
-              <p className="circle-desc">Restoring mobility and independence for specially-abled individuals.</p>
-              <a href="#" className="circle-read-more">Read More →</a>
-            </div>
-            <div className="circle-card">
-              <img src="images/SewingMachineDistribution.jpg" alt="" />
-              <h3>Sewing Machine Distribution</h3>
-              <p className="circle-desc">Empowering women through self-employment and skill support.</p>
-              <a href="#" className="circle-read-more">Read More →</a>
-            </div>
-            <div className="circle-card">
-              <img src="images/FlourMillDistribution.jpg" alt="" />
-              <h3>Floor Mill Distribution</h3>
-              <p className="circle-desc">Supporting sustainable income generation for needy families.</p>
-              <a href="#" className="circle-read-more">Read More →</a>
-            </div>
-            <div className="circle-card">
-              <img src="images/SchoolRenovationProject.jpg" alt="" />
-              <h3>School Renovation</h3>
-              <p className="circle-desc">Improving school infrastructure for better student learning.</p>
-              <a href="#" className="circle-read-more">Read More →</a>
-            </div>
-            <div className="circle-card">
-              <img src="images/FinancialAssistanceProgram.jpg" alt="" />
-              <h3>Financial assistance Program</h3>
-              <p className="circle-desc">Supporting sustainable income generation for needy families.</p>
-              <a href="#" className="circle-read-more">Read More →</a>
-            </div>
-            <div className="circle-card">
-              <img src="images/HandwashingStationInstallation.jpg" alt="" />
-              <h3>Handwashing Station</h3>
-              <p className="circle-desc">Promoting hygiene and cleanliness among school children.</p>
-              <a href="#" className="circle-read-more">Read More →</a>
-            </div>
-            <div className="circle-card">
-              <img src="images/TreePlantationDrive.jpg" alt="" />
-              <h3>Tree Plantation</h3>
-              <p className="circle-desc">Creating a greener and healthier environment for future generations.</p>
-              <a href="#" className="circle-read-more">Read More →</a>
-            </div>
-            <div className="circle-card">
-              <img src="images/bloodDonation.jpg" alt="" />
-              <h3>Blood Donation camp</h3>
-              <p className="circle-desc">Saving lives through voluntary blood donation and promoting community health awareness.</p>
-              <a href="#" className="circle-read-more">Read More →</a>
-            </div>
-            <div className="circle-card">
-              <img src="images/BottleCrusherMachineInitiative.jpg" alt="" />
-              <h3>Bottle Crusher Machine</h3>
-              <p className="circle-desc">Encouraging plastic recycling and environmental sustainability.</p>
-              <a href="#" className="circle-read-more">Read More →</a>
-            </div>
-            <div className="circle-card">
-              <img src="images/AnimalFeedingCenter.jpg" alt="" />
-              <h3>Animal Feeding Center</h3>
-              <p className="circle-desc">Providing food and care for stray and abandoned animals.</p>
-              <a href="#" className="circle-read-more">Read More →</a>
-            </div>
-            <div className="circle-card">
-              <img src="images/sanitarypadkit.jpg" alt="" />
-              <h3>Sanitary Pad Distribution</h3>
-              <p className="circle-desc">Promoting menstrual hygiene awareness among women and girls.</p>
-              <a href="#" className="circle-read-more">Read More →</a>
-            </div>
-            <div className="circle-card">
-              <img src="images/HygieneKitDistribution.jpg" alt="" />
-              <h3>Hygiene Kit Distribution</h3>
-              <p className="circle-desc">Providing essential hygiene kits to underprivileged communities.</p>
-              <a href="#" className="circle-read-more">Read More →</a>
-            </div>
-            <div className="circle-card">
-              <img src="images/BabyCare.jpg" alt="" />
-              <h3>Baby Care Center</h3>
-              <p className="circle-desc">Supporting mothers and newborns with safe care facilities.</p>
-              <a href="#" className="circle-read-more">Read More →</a>
-            </div>
-            <div className="circle-card">
-              <img src="images/Dialysis Centre.png" alt="" />
-              <h3>Dialysis Centre</h3>
-              <p className="circle-desc">Providing affordable dialysis treatment for needy patients.</p>
-              <a href="#" className="circle-read-more">Read More →</a>
-            </div>
-            <div className="circle-card">
-              <img src="images/BEACHcleaning.png" alt="" />
-              <h3>Beach Cleaning Drives</h3>
-              <p className="circle-desc">Organizing cleanliness drives to protect marine environments.</p>
-              <a href="#" className="circle-read-more">Read More →</a>
-            </div>
+      <section className="activities-section" aria-labelledby="activities-title">
+        <header className="activities-head">
+          <span className="activities-eyebrow">
+            <span className="activities-eyebrow-dot" aria-hidden="true" />
+            Our Impact in Action
+          </span>
+          <h2 id="activities-title">
+            Our <span>Activities</span>
+          </h2>
+          <p>
+            From daily meals and eye camps to skill support and clean-up drives &mdash;
+            a glimpse of the work your kindness makes possible.
+          </p>
+        </header>
+
+        <div className="activities-marquee">
+          <div className="activities-track">
+            {[0, 1].map((loop) => (
+              <div
+                className="activities-group"
+                key={loop}
+                aria-hidden={loop === 1 ? 'true' : undefined}
+              >
+                {ACTIVITIES.map((activity) => (
+                  <article className="activity-card" key={`${loop}-${activity.title}`}>
+                    <img
+                      src={activity.image}
+                      alt={activity.title}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div className="activity-card-body">
+                      <h3>{activity.title}</h3>
+                      <span className="activity-card-line" aria-hidden="true" />
+                    </div>
+                  </article>
+                ))}
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* OUR PARTNERS */}
-      <section className="projects-section">
-        <div className="projects-hero">
-          <img src="banner.jpg" alt="Our Partners" />
-          <div className="overlay">
-            <h1>OUR <span>PARTNERS</span></h1>
-          </div>
-        </div>
+      <section className="partners-section" aria-labelledby="partners-title">
+        <header className="partners-head">
+          <span className="partners-eyebrow">
+            <span className="partners-eyebrow-dot" aria-hidden="true" />
+            Our Partners
+          </span>
+          <h2 id="partners-title">
+            Our <span>Partners</span>
+          </h2>
+          <p>
+            Organisations and institutions who stand with us in service &mdash;
+            together, kindness reaches further.
+          </p>
+        </header>
+
         <div className="partners-marquee">
           <div className="partners-track">
-            <div className="projects-grid">
-              {['1.jpg','2.jpg','3.jpg','4.jpg','5.jpg','6.jpg','7.jpg','8.jpg','9.jpg','10.jpg','11.png','12.png','13.png','14.png','15.png','16.png','17.png','18.png','19.png','20.png','21.png','22.png','23.png','24.png','25.png'].map((src,i)=>(
-                <div className="project-card" key={i}><img src={'images/'+src} alt="" /></div>
-              ))}
-            </div>
-            <div className="projects-grid duplicate">
-              {['1.jpg','2.jpg','3.jpg','4.jpg','5.jpg','6.jpg','7.jpg','8.jpg','9.jpg','10.jpg','11.png','12.png','13.png','14.png','15.png','16.png','17.png','18.png','19.png','20.png','21.png','22.png','23.png','24.png','25.png'].map((src,i)=>(
-                <div className="project-card" key={'d'+i}><img src={'images/'+src} alt="" /></div>
-              ))}
-            </div>
+            {[0, 1].map((loop) => (
+              <div
+                className="partners-group"
+                key={loop}
+                aria-hidden={loop === 1 ? 'true' : undefined}
+              >
+                {PARTNER_LOGOS.map((src) => (
+                  <div className="partner-chip" key={`${loop}-${src}`}>
+                    <img src={`images/${src}`} alt="" loading="lazy" decoding="async" />
+                  </div>
+                ))}
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* IMPACT STATS */}
-      <section className="impact-section" ref={impactRef}>
-        <div className="impact-inner">
-          <div className="impact-title">
-            <h2>11 Years of <span className="accent-light">Impact</span></h2>
-            <p>Since 2015, Being Sevak has been serving communities across India</p>
+      <section className="impact-section imp-impact" ref={impactRef} aria-labelledby="imp-title">
+        <div className="imp-decor" aria-hidden="true">
+          <span className="imp-orb imp-orb-a" />
+          <span className="imp-orb imp-orb-b" />
+          <span className="imp-dots" />
+        </div>
+
+        <div className="imp-inner">
+          <div className="imp-head">
+            <div className="imp-head-left">
+              <span className="imp-badge">
+                <i className="fas fa-seedling" aria-hidden="true" />
+                Since 2015 &middot; 11 Years of Impact
+              </span>
+              <h2 id="imp-title">11 Years of <span className="imp-title-accent">Impact</span></h2>
+            </div>
+            <p className="imp-sub">
+              Since 2015, Being Sevak has been serving communities across India
+            </p>
           </div>
-          <div className="stats-grid">
-            <div className="stat-item">
-              <span className="stat-num" data-target="20000">{impactAnimated ? '20000' : '0'}</span>
-              <span className="stat-label">Women Supported</span>
-            </div>
-            <div className="stat-item">
-              <span className="stat-num" data-target="12">{impactAnimated ? '12' : '0'}</span>
-              <span className="stat-label">States Connected</span>
-            </div>
-            <div className="stat-item">
-              <span className="stat-num" data-target="4500">{impactAnimated ? '4500' : '0'}</span>
-              <span className="stat-label">Support Programs</span>
-            </div>
-            <div className="stat-item">
-              <span className="stat-num" data-target="300000">{impactAnimated ? '300000' : '0'}</span>
-              <span className="stat-label">Supported Children</span>
-            </div>
-            <div className="stat-item">
-              <span className="stat-num" data-target="1000000">{impactAnimated ? '1000000' : '0'}</span>
-              <span className="stat-label">Beneficiaries Reached</span>
-            </div>
-          </div>
+
+          <ul className="imp-bento" role="list">
+            {IMPACT_STATS.map((stat) => (
+              <li
+                key={stat.value}
+                className={`imp-cell${stat.featured ? ' imp-cell--hero' : ''}`}
+              >
+                <span className="imp-icon" aria-hidden="true">
+                  <i className={`fas ${stat.icon}`} />
+                </span>
+
+                <span
+                  className="imp-odo"
+                  aria-hidden="true"
+                >
+                  {buildOdometer(stat.value).map((part) =>
+                    part.type === 'sep' ? (
+                      <span className="imp-odo-sep" key={part.key}>,</span>
+                    ) : (
+                      <span
+                        className="imp-odo-wheel"
+                        key={part.key}
+                        style={{
+                          '--odo-final': part.final,
+                          '--odo-count': part.count,
+                          '--odo-delay': `${part.delay}ms`,
+                        }}
+                      >
+                        <span className="imp-odo-strip">{part.strip}</span>
+                      </span>
+                    )
+                  )}
+                </span>
+
+                <span className="imp-sr-only">{formatIndian(stat.value)}+</span>
+
+                <span className="imp-label">{stat.label}</span>
+                {stat.note && <span className="imp-note">{stat.note}</span>}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -1440,103 +1740,46 @@ export default function Home() {
       </div>
 
       {/* FEATURED PROJECTS */}
-      <section className="featured-section">
-        <div className="section-header">
-          <h2>Featured <span className="accent">Projects</span></h2>
-        </div>
-        <div className="featured-slider-wrap">
-          <button className="featured-nav featured-nav-prev" onClick={() => setCurrentFeatured((prev) => (prev === 0 ? totalFeaturedSlides - 1 : prev - 1))} aria-label="Previous project">
-            <i className="fas fa-chevron-left"></i>
-          </button>
-          <div className="featured-slider-box" ref={featuredSliderRef}>
-            <div className={`featured-slide ${currentFeatured === 0 ? 'active' : ''}`}>
-            <div className="featured-card">
-              <div className="feat-img" style={{ backgroundImage: "url('images/Matrimonial.jpeg')" }}></div>
-              <div className="feat-overlay">
-                <span className="feat-tag">EMPOWERMENT</span>
-                <h3>Blind Vivah</h3>
-                <p>Empowering visually impaired individuals through skill development and independent living.</p>
-                <Link to="/donate" className="feat-btn">Give Now</Link>
-              </div>
-            </div>
-            <div className="featured-card">
-              <div className="feat-img" style={{ backgroundImage: "url('images/r1.jpeg')" }}></div>
-              <div className="feat-overlay">
-                <span className="feat-tag">FOOD</span>
-                <h3>Rasoi Ghar</h3>
-                <p>Providing nutritious meals to underprivileged communities with dignity and care.</p>
-                <Link to="/donate" className="feat-btn">Give Now</Link>
-              </div>
-            </div>
+      <section className="tg-section">
+        <Reveal>
+          <div className="tg-header">
+            <h2 className="tg-heading">Featured <span style={{ color: '#00a3da' }}>Projects</span></h2>
+            <p className="tg-subtitle">Six initiatives you can fund today, from classrooms to clinics.</p>
           </div>
-          <div className={`featured-slide ${currentFeatured === 1 ? 'active' : ''}`}>
-            <div className="featured-card">
-              <div className="feat-img" style={{ backgroundImage: "url('images/p12.jpg')" }}></div>
-              <div className="feat-overlay">
-                <span className="feat-tag">EDUCATION</span>
-                <h3>Digital Education Centre</h3>
-                <p>Bridging the digital divide with free computer literacy and online learning access.</p>
-                <Link to="/donate" className="feat-btn">Give Now</Link>
-              </div>
-            </div>
-            <div className="featured-card">
-              <div className="feat-img" style={{ backgroundImage: "url('images/y1.jpeg')" }}></div>
-              <div className="feat-overlay">
-                <span className="feat-tag">HEALTH</span>
-                <h3>Physiotherapy Centre</h3>
-                <p>Providing free physiotherapy and rehabilitation services for those in need.</p>
-                <Link to="/donate" className="feat-btn">Give Now</Link>
-              </div>
-            </div>
-          </div>
-          <div className={`featured-slide ${currentFeatured === 2 ? 'active' : ''}`}>
-            <div className="featured-card">
-              <div className="feat-img" style={{ backgroundImage: "url('images/l2.jpeg')" }}></div>
-              <div className="feat-overlay">
-                <span className="feat-tag">EDUCATION</span>
-                <h3>Library Centre</h3>
-                <p>Establishing community libraries to promote reading and self-learning among underprivileged students.</p>
-                <Link to="/donate" className="feat-btn">Give Now</Link>
-              </div>
-            </div>
-            <div className="featured-card">
-              <div className="feat-img" style={{ backgroundImage: "url('images/t2.jpg')" }}></div>
-              <div className="feat-overlay">
-                <span className="feat-tag">EMPOWERMENT</span>
-                <h3>Women Empowerment & Self Employment Unit</h3>
-                <p>Providing skill training and livelihood opportunities for women to achieve financial independence.</p>
-                <Link to="/donate" className="feat-btn">Give Now</Link>
-              </div>
-            </div>
-          </div>
-          </div>
-          <button className="featured-nav featured-nav-next" onClick={() => setCurrentFeatured((prev) => (prev === totalFeaturedSlides - 1 ? 0 : prev + 1))} aria-label="Next project">
-            <i className="fas fa-chevron-right"></i>
-          </button>
-        </div>
-        <div className="featured-dots">
-          {[...Array(totalFeaturedSlides)].map((_, i) => (
-            <span
-              key={i}
-              className={`featured-dot ${currentFeatured === i ? 'active' : ''}`}
-              onClick={() => { setCurrentFeatured(i); scrollToFeaturedSlide(i); }}
-            ></span>
-          ))}
+        </Reveal>
+        <div style={{ height: 460, width: '100%' }}>
+          <TeamCarousel
+            members={[
+              { name: 'Digital Education Centre', bio: 'Bridging the digital divide with free computer literacy and online learning access.', tag: 'Education', mediaType: 'image', image: '/images/p12.jpg', bgColor: '#1A1A1A' },
+              { name: 'Physiotherapy Centre', bio: 'Providing free physiotherapy and rehabilitation services for those in need.', tag: 'Health', mediaType: 'image', image: '/images/y1.jpeg', bgColor: '#0A192F' },
+              { name: 'Blind Vivah', bio: 'Empowering visually impaired individuals through skill development and independent living.', tag: 'Empowerment', mediaType: 'image', image: '/images/Matrimonial.jpeg', bgColor: '#2C1D11' },
+              { name: 'Rasoi Ghar', bio: 'Providing nutritious meals to underprivileged communities with dignity and care.', tag: 'Food', mediaType: 'image', image: '/images/r1.jpeg', bgColor: '#1A2E1A' },
+              { name: 'Library Centre', bio: 'Establishing community libraries to promote reading and self-learning among underprivileged students.', tag: 'Education', mediaType: 'image', image: '/images/l2.jpeg', bgColor: '#1A1A2E' },
+              { name: 'Women Empowerment & Self Employment Unit', bio: 'Providing skill training and livelihood opportunities for women to achieve financial independence.', tag: 'Empowerment', mediaType: 'image', image: '/images/t2.jpg', bgColor: '#2E1A1A' },
+            ]}
+            cardWidth={270}
+            cardHeight={400}
+            gap={32}
+            cardRadius={16}
+            accentColor="#00a3da"
+          />
         </div>
       </section>
 
       {/* NEWSLETTER */}
       <section className="newsletter-section">
-        <div className="newsletter-inner">
-          <div className="nl-text">
-            <h2>Stay <span className="accent">Connected</span></h2>
-            <p>Get updates on our projects, campaigns and impact stories</p>
+        <Reveal>
+          <div className="newsletter-inner">
+            <div className="nl-text">
+              <h2>Stay <span className="accent">Connected</span></h2>
+              <p>Get updates on our projects, campaigns and impact stories</p>
+            </div>
+            <div className="nl-form">
+              <input type="email" placeholder="Enter your email address" className="nl-input" />
+              <button className="nl-btn">SUBSCRIBE</button>
+            </div>
           </div>
-          <div className="nl-form">
-            <input type="email" placeholder="Enter your email address" className="nl-input" />
-            <button className="nl-btn">SUBSCRIBE</button>
-          </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Donation Basket Overlay */}
