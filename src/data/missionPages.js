@@ -28,7 +28,7 @@ export const MISSION_PAGES = {
     key: 'annapurna',
     name: 'Mission Annapurna',
     hero: {
-      image: '/images/hj.png',
+      image: '/images/opt/hj.webp',
       alt: 'Volunteers distributing food kits to families',
       paragraph:
         'A humanitarian initiative working to end hunger and malnutrition among underprivileged children, visually impaired individuals and low-income families across India.',
@@ -45,7 +45,7 @@ export const MISSION_PAGES = {
     about: {
       eyebrow: 'About the mission',
       title: 'Feeding Families. Empowering Communities.',
-      text: 'From dry ration kits to freshly cooked meals, Mission Annapurna reaches the people who need it most — with dignity, consistency and care. Every kit and every plate is a promise that no one has to face hunger alone.',
+      text: 'From dry ration kits to freshly cooked meals, Mission Annapurna reaches the people who need it most - with dignity, consistency and care. Every kit and every plate is a promise that no one has to face hunger alone.',
       image: '/images/rasoi.jpeg',
       imageAlt: 'Community kitchen preparing meals',
       badge: { value: '102K+', label: 'kits delivered' },
@@ -78,11 +78,11 @@ export const MISSION_PAGES = {
       text: 'A glimpse of the kitchens, kits and volunteers behind Mission Annapurna.',
       photos: [
         { src: '/images/rasoi.jpeg', alt: 'Community kitchen' },
-        { src: '/images/a3.jpg', alt: 'Food distribution drive' },
-        { src: '/images/snackKit.jpeg', alt: 'Snack kits for children' },
+        { src: '/images/opt/a3.webp', alt: 'Food distribution drive' },
+        { src: '/images/opt/snackKit.webp', alt: 'Snack kits for children' },
         { src: '/images/rotidrive.jpeg', alt: 'Roti drive' },
-        { src: '/images/annapurna_1.jpeg', alt: 'Annapurna kit distribution' },
-        { src: '/images/hj.png', alt: 'Volunteers with food supplies' },
+        { src: '/images/opt/annapurna_1.webp', alt: 'Annapurna kit distribution' },
+        { src: '/images/opt/hj.webp', alt: 'Volunteers with food supplies' },
       ],
     },
     cta: {
@@ -99,7 +99,7 @@ export const MISSION_PAGES = {
       image: '/images/v1.jpg',
       alt: 'Children learning together',
       paragraph:
-        'Education and skill development for underprivileged children and visually impaired individuals — from school kits and AI classes to BPO training and mentorship.',
+        'Education and skill development for underprivileged children and visually impaired individuals - from school kits and AI classes to BPO training and mentorship.',
       stats: [
         { value: '12K+', label: 'Students helped' },
         { value: '150+', label: 'Education drives' },
@@ -145,11 +145,11 @@ export const MISSION_PAGES = {
       title: 'Moments of hope & education',
       text: 'Classrooms, kits and celebrations from the communities we serve.',
       photos: [
-        { src: '/images/V3.jpg', alt: 'Students in class' },
-        { src: '/images/v4.png', alt: 'Education programme' },
+        { src: '/images/opt/V3.webp', alt: 'Students in class' },
+        { src: '/images/opt/v4.webp', alt: 'Education programme' },
         { src: '/images/V5.jpg', alt: 'Children with learning material' },
         { src: '/images/v6.jpg', alt: 'School kit distribution' },
-        { src: '/images/v7.jpeg', alt: 'Community education drive' },
+        { src: '/images/opt/v7.webp', alt: 'Community education drive' },
         { src: '/images/v1.jpg', alt: 'Children learning together' },
       ],
     },
@@ -167,7 +167,7 @@ export const MISSION_PAGES = {
       image: '/images/aurat7.jpg',
       alt: 'Women at a community empowerment session',
       paragraph:
-        'Uplifting women through menstrual hygiene, education, skill development, healthcare awareness and self-reliance — building stronger families and empowered communities.',
+        'Uplifting women through menstrual hygiene, education, skill development, healthcare awareness and self-reliance - building stronger families and empowered communities.',
       stats: [
         { value: '15K+', label: 'Women supported' },
         { value: '120+', label: 'Awareness drives' },
@@ -211,8 +211,8 @@ export const MISSION_PAGES = {
     story: {
       eyebrow: 'Special initiative',
       title: 'Safe Feeding Spaces For Mothers & Babies',
-      text: 'Our Baby Feeding Project creates safe, comfortable and private feeding spaces where mothers can care for their babies in public places — with hygiene and proper support.',
-      images: ['/images/g1.jpeg', '/images/aurat4.jpg', '/images/aurat3.jpg'],
+      text: 'Our Baby Feeding Project creates safe, comfortable and private feeding spaces where mothers can care for their babies in public places - with hygiene and proper support.',
+      images: ['/images/opt/g1.webp', '/images/opt/aurat4.webp', '/images/opt/aurat3.webp'],
       points: [
         'Clean and safe baby feeding rooms',
         'Support for mothers in public places',
@@ -224,11 +224,11 @@ export const MISSION_PAGES = {
       title: 'Moments of empowerment',
       text: 'Together we create opportunities, confidence and hope for women through community initiatives.',
       photos: [
-        { src: '/images/aurat1.jpg', alt: 'Awareness drive' },
-        { src: '/images/aurat2.jpg', alt: 'Women support programme' },
-        { src: '/images/aurat3.jpg', alt: 'Skill training session' },
-        { src: '/images/aurat4.jpg', alt: 'Community care' },
-        { src: '/images/auratImpact.jpeg', alt: 'Mission Aurat impact' },
+        { src: '/images/opt/aurat1.webp', alt: 'Awareness drive' },
+        { src: '/images/opt/aurat2.webp', alt: 'Women support programme' },
+        { src: '/images/opt/aurat3.webp', alt: 'Skill training session' },
+        { src: '/images/opt/aurat4.webp', alt: 'Community care' },
+        { src: '/images/opt/auratImpact.webp', alt: 'Mission Aurat impact' },
         { src: '/images/aurat7.jpg', alt: 'Women empowerment' },
       ],
     },
@@ -243,10 +243,10 @@ export const MISSION_PAGES = {
     key: 'bezubaan',
     name: 'Mission Bezubaan',
     hero: {
-      image: '/images/b1.png',
+      image: '/images/opt/b1.webp',
       alt: 'Street dog being cared for',
       paragraph:
-        'Feeding, rescuing, sheltering and providing medical care to street animals — giving voiceless companions a safer, healthier and happier life.',
+        'Feeding, rescuing, sheltering and providing medical care to street animals, giving voiceless companions a safer, healthier and happier life.',
       stats: [
         { value: '5,000+', label: 'Animals fed' },
         { value: '24/7', label: 'Care support' },
@@ -260,7 +260,7 @@ export const MISSION_PAGES = {
     about: {
       eyebrow: 'About Bezubaan',
       title: 'Compassion For Every Silent Soul',
-      text: 'Mission Bezubaan works to provide nutrition, safety and medical support for stray animals living on the streets. Our goal is a kinder, more caring world for voiceless companions — one meal, one rescue, one second chance at a time.',
+      text: 'Mission Bezubaan works to provide nutrition, safety and medical support for stray animals living on the streets. Our goal is a kinder, more caring world for voiceless companions - one meal, one rescue, one second chance at a time.',
       image: '/images/b2.jpg',
       imageAlt: 'Stray dog being fed',
       badge: { value: '1,000+', label: 'animals helped' },
@@ -291,7 +291,7 @@ export const MISSION_PAGES = {
       eyebrow: 'Paw Care Center, Goregaon',
       title: 'A Dedicated Home For Stray Dogs',
       text: 'We have opened a dedicated Paw Care Center in Goregaon to support and protect stray dogs in need. Our centre provides safe shelter, food and proper care for abandoned and homeless dogs, giving every paw love, protection and a second chance at life.',
-      images: ['/images/dog1.jpeg', '/images/b4.jpg', '/images/b5.jpg'],
+      images: ['/images/opt/dog1.webp', '/images/opt/b4.webp', '/images/opt/b5.webp'],
       points: [
         'Safe shelter for rescued dogs',
         'Treatment for injured animals',
@@ -304,11 +304,11 @@ export const MISSION_PAGES = {
       text: 'Feeding drives, rescues and quiet acts of kindness from our team and volunteers.',
       photos: [
         { src: '/images/b2.jpg', alt: 'Feeding a street dog' },
-        { src: '/images/b3.jpg', alt: 'Rescue drive' },
-        { src: '/images/b4.jpg', alt: 'Paw care centre' },
-        { src: '/images/b5.jpg', alt: 'Animal care' },
-        { src: '/images/b6.jpg', alt: 'Street animal support' },
-        { src: '/images/b7.jpeg', alt: 'Compassion in action' },
+        { src: '/images/opt/b3.webp', alt: 'Rescue drive' },
+        { src: '/images/opt/b4.webp', alt: 'Paw care centre' },
+        { src: '/images/opt/b5.webp', alt: 'Animal care' },
+        { src: '/images/opt/b6.webp', alt: 'Street animal support' },
+        { src: '/images/opt/b7.webp', alt: 'Compassion in action' },
       ],
     },
     cta: {
@@ -322,10 +322,10 @@ export const MISSION_PAGES = {
     key: 'atmanirbhar',
     name: 'Mission Atmanirbhar',
     hero: {
-      image: '/images/wqe.jpeg',
+      image: '/images/opt/wqe.webp',
       alt: 'Skill training session',
       paragraph:
-        'Empowering individuals with skill training, self-employment support and livelihood programmes — so every person can build a self-reliant future.',
+        'Empowering individuals with skill training, self-employment support and livelihood programmes, so every person can build a self-reliant future.',
       stats: [
         { value: '5K+', label: 'Lives improved' },
         { value: '200+', label: 'Training programmes' },
@@ -372,9 +372,9 @@ export const MISSION_PAGES = {
       text: 'Empowering individuals with opportunity, confidence and hope.',
       photos: [
         { src: '/images/at1.jpg', alt: 'Awareness drive' },
-        { src: '/images/at3.jpeg', alt: 'Skill training' },
+        { src: '/images/opt/at3.webp', alt: 'Skill training' },
         { src: '/images/at5.jpg', alt: 'Empowering together' },
-        { src: '/images/wh1.jpg', alt: 'Wheelchair support' },
+        { src: '/images/opt/wh1.webp', alt: 'Wheelchair support' },
         { src: '/images/2a1.jpeg', alt: 'Community care' },
         { src: '/images/at6.jpg', alt: 'Training workshop' },
       ],
@@ -390,10 +390,10 @@ export const MISSION_PAGES = {
     key: 'arogya',
     name: 'Mission Arogya',
     hero: {
-      image: '/images/pe.jpeg',
+      image: '/images/opt/pe.webp',
       alt: 'Healthcare support for a patient',
       paragraph:
-        'Healthcare support, medical assistance, emergency aid and wellness initiatives for underprivileged communities — because every life matters and every life deserves care.',
+        'Healthcare support, medical assistance, emergency aid and wellness initiatives for underprivileged communities, because every life matters and every life deserves care.',
       stats: [
         { value: 'Camps', label: 'Free health check-ups' },
         { value: 'Dialysis', label: 'Patient support' },
@@ -407,7 +407,7 @@ export const MISSION_PAGES = {
     about: {
       eyebrow: 'About the mission',
       title: 'Helping Patients With Care & Emergency Support',
-      text: 'Our mission supports heart patients, children and elderly people during medical emergencies, hospital treatment and critical healthcare situations — with compassion, dignity and practical help for families who cannot afford care.',
+      text: 'Our mission supports heart patients, children and elderly people during medical emergencies, hospital treatment and critical healthcare situations - with compassion, dignity and practical help for families who cannot afford care.',
       image: '/images/vision4.jpg',
       imageAlt: 'Healthcare support programme',
       badge: { value: '80G', label: 'tax-exempt giving' },
@@ -464,9 +464,9 @@ export const MISSION_PAGES = {
         { src: '/images/vision4.jpg', alt: 'Healthcare camp' },
         { src: '/images/vision5.jpeg', alt: 'Medical support' },
         { src: '/images/vision6.jpeg', alt: 'Patient care' },
-        { src: '/images/vision7.jpeg', alt: 'Community health drive' },
-        { src: '/images/i.jpeg', alt: 'Mission Arogya in action' },
-        { src: '/images/pe.jpeg', alt: 'Healthcare support' },
+        { src: '/images/opt/vision7.webp', alt: 'Community health drive' },
+        { src: '/images/opt/i.webp', alt: 'Mission Arogya in action' },
+        { src: '/images/opt/pe.webp', alt: 'Healthcare support' },
       ],
     },
     cta: {
@@ -480,7 +480,7 @@ export const MISSION_PAGES = {
     key: 'ecoWarriors',
     name: 'Mission Eco-Warriors',
     hero: {
-      image: '/images/eco main..jpg',
+      image: '/images/opt/eco main..webp',
       alt: 'Tree plantation drive',
       paragraph:
         'Protecting our environment through tree plantation, bottle crusher initiatives, cleanliness drives, water conservation and plastic-free campaigns.',
@@ -498,7 +498,7 @@ export const MISSION_PAGES = {
       eyebrow: 'About the mission',
       title: 'Every Tree Counts. Every Action Matters.',
       text: 'Mission Eco-Warriors is committed to reducing pollution, preserving natural resources and building a cleaner, greener planet. We plant trees in schools, public spaces and urban neighbourhoods, and we take recycling and waste awareness directly to communities.',
-      image: '/images/eco5.jpeg',
+      image: '/images/opt/eco5.webp',
       imageAlt: 'Tree plantation activity',
       badge: { value: '500+', label: 'trees planted' },
       features: [
@@ -528,7 +528,7 @@ export const MISSION_PAGES = {
       eyebrow: 'Tree plantation',
       title: 'Growing A Greener Tomorrow',
       text: 'Every tree planted is a step toward reducing pollution, conserving biodiversity and spreading environmental awareness. Together, we inspire communities to care for the planet and build a cleaner tomorrow.',
-      images: ['/images/tree1.jpg', '/images/tree2.jpg', '/images/tree3.jpg'],
+      images: ['/images/opt/tree1.webp', '/images/tree2.jpg', '/images/tree3.jpg'],
       points: ['500+ trees planted', '20+ volunteer teams', '15+ communities reached'],
     },
     gallery: {
@@ -536,12 +536,12 @@ export const MISSION_PAGES = {
       title: 'Our activities',
       text: 'Plantation drives, recycling initiatives and clean-up days across the city.',
       photos: [
-        { src: '/images/eco5.jpeg', alt: 'Plantation drive' },
-        { src: '/images/eco3.jpeg', alt: 'Cleanliness drive' },
-        { src: '/images/eco2.jpeg', alt: 'Community activity' },
-        { src: '/images/eco7.jpeg', alt: 'Green initiative' },
-        { src: '/images/eco66.jpeg', alt: 'Volunteers at work' },
-        { src: '/images/eco44.jpeg', alt: 'Eco Warriors team' },
+        { src: '/images/opt/eco5.webp', alt: 'Plantation drive' },
+        { src: '/images/opt/eco3.webp', alt: 'Cleanliness drive' },
+        { src: '/images/opt/eco2.webp', alt: 'Community activity' },
+        { src: '/images/opt/eco7.webp', alt: 'Green initiative' },
+        { src: '/images/opt/eco66.webp', alt: 'Volunteers at work' },
+        { src: '/images/opt/eco44.webp', alt: 'Eco Warriors team' },
       ],
     },
     cta: {
@@ -560,10 +560,10 @@ export const MISSION_PAGES = {
         [{ t: 'Clean Beaches, Safe Oceans,' }],
         [{ t: 'Safer Future', b: true }],
       ],
-      image: '/images/beach1.png',
+      image: '/images/opt/beach1.webp',
       alt: 'Volunteers cleaning a beach',
       paragraph:
-        'Beach Sevak focuses on cleaning coastal areas, protecting marine life and spreading awareness about ocean waste — one shoreline at a time.',
+        'Beach Sevak focuses on cleaning coastal areas, protecting marine life and spreading awareness about ocean waste, one shoreline at a time.',
       stats: [
         { value: '120+', label: 'Clean drives' },
         { value: '5T+', label: 'Waste removed' },
@@ -612,7 +612,7 @@ export const MISSION_PAGES = {
         { src: '/images/beach2.jpeg', alt: 'Beach clean-up' },
         { src: '/images/beach3.jpeg', alt: 'Coastal clean-up drive' },
         { src: '/images/beach4.jpeg', alt: 'Volunteers on the beach' },
-        { src: '/images/beach1.png', alt: 'Clean beach' },
+        { src: '/images/opt/beach1.webp', alt: 'Clean beach' },
       ],
     },
     cta: {

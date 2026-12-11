@@ -7,11 +7,11 @@ export default function ImpactBabyFeeding() {
   const css = `
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root { --navy: #03163E; --mid: #315371; --cyan: #00A2D9; --cyan-light: #33bce8; --green: #2eb85c; --gold: #D4AF37; --white: #ffffff; --light-bg: #f4f7fb; --text-dark: #1a1a2e; --text-mid: #4a5568; }
-    body { font-family: 'Open Sans', sans-serif; color: var(--text-dark); overflow-x: hidden; }
+    body { font-family: 'Figtree', 'Open Sans', sans-serif; color: var(--text-dark); overflow-x: clip; }
 
     .baby-feeding-section { background: #fff; padding: 100px 8%; overflow: hidden; }
     .baby-container { margin: auto; }
-    .baby-heading { text-align: center; margin: 0 auto 70px; }
+    .baby-heading { text-align: left; margin: 0 auto 70px; }
     .baby-tag { display: inline-block; padding: 10px 24px; background: rgba(0,163,218,.12); color: #00a3da; border-radius: 50px; font-size: 13px; font-weight: 700; letter-spacing: 1px; margin-bottom: 20px; }
     .baby-heading h2 { font-size: 52px; color: #111; margin-bottom: 20px; }
     .baby-heading p { color: #666; line-height: 1.9; font-size: 17px; }
@@ -44,7 +44,7 @@ export default function ImpactBabyFeeding() {
     }
 
     .shital-gallery-section { padding: 90px 8%; background: #fff; }
-    .shital-gallery-heading { text-align: center; margin: 0 auto 50px; }
+    .shital-gallery-heading { text-align: left; margin: 0 auto 50px; }
     .shital-gallery-heading span { display: inline-block; padding: 10px 24px; background: rgba(0,163,218,.12); color: #00a3da; border-radius: 50px; font-size: 13px; font-weight: 700; letter-spacing: 1px; margin-bottom: 18px; }
     .shital-gallery-heading h2 { font-size: 48px; color: #111; margin-bottom: 15px; }
     .shital-gallery-heading p { color: #666; font-size: 17px; line-height: 1.8; }
@@ -64,7 +64,6 @@ export default function ImpactBabyFeeding() {
       <section className="baby-feeding-section">
         <div className="baby-container">
           <div className="baby-heading">
-            <span className="baby-tag">NUTRITION & CARE PROGRAM</span>
             <h2>Baby Feeding Kit Support</h2>
             <p>
               Proper nutrition is essential for every child's growth and
@@ -79,7 +78,7 @@ export default function ImpactBabyFeeding() {
 
           <div className="baby-grid">
             <div className="baby-image">
-              <img src="/images/g1.jpeg" alt="Baby Feeding Kit Support" />
+              <img src="/images/opt/g1.webp" alt="Baby Feeding Kit Support" />
             </div>
             <div className="baby-content">
               <div className="baby-card">
@@ -134,12 +133,11 @@ export default function ImpactBabyFeeding() {
 
       <section className="shital-gallery-section">
         <div className="shital-gallery-heading">
-          <span>PROJECT GALLERY</span>
           <h2>Moments of Impact</h2>
           <p>Explore glimpses of our initiatives, community outreach programs, and the positive impact created through collective efforts.</p>
         </div>
         <div className="shital-gallery">
-          <div className="shital-gallery-item"><img src="/images/g2.webp" alt="" /></div>
+          <div className="shital-gallery-item"><img src="/images/opt/g2.webp" alt="" /></div>
           <div className="shital-gallery-item"><img src="/images/g3.webp" alt="" /></div>
           <div className="shital-gallery-item"><img src="/images/g4.webp" alt="" /></div>
         </div>

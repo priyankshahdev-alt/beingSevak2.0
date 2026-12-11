@@ -96,7 +96,7 @@ export default function QuickDonateForm() {
     <>
       <style>{`
         .qdf-page {
-          font-family: 'Open Sans', sans-serif;
+          font-family: 'Figtree', 'Open Sans', sans-serif;
           background: #f4f7fb;
           color: #1a1a2e;
           padding: 40px 4% 60px;
@@ -152,7 +152,7 @@ export default function QuickDonateForm() {
         .qdf-row label .req { color: #e53935; }
         .qdf-row input, .qdf-row select, .qdf-row textarea {
           width: 100%; padding: 11px 14px; font-size: 14px;
-          font-family: 'Open Sans', sans-serif; color: #1a1a2e;
+          font-family: 'Figtree', 'Open Sans', sans-serif; color: #1a1a2e;
           border: 2px solid #d0eaf5; border-radius: 10px; background: #f9fdff;
           outline: none; transition: border-color 0.25s, box-shadow 0.25s;
         }
@@ -261,7 +261,7 @@ export default function QuickDonateForm() {
 
             <div className="qdf-80g">
               Avail <b>80G benefits</b> on donations made to Being Sevak Charitable Trust as per the Income Tax Act 1961.
-              Tax Exemption order ref no. <b>AAATI0017P27MB02</b> &ndash; Valid Upto <b>31-March-2031</b>.
+              Tax Exemption order ref no. <b>AAATI0017P27MB02</b> - Valid Upto <b>31-March-2031</b>.
             </div>
 
             <div className="qdf-body">
@@ -313,7 +313,7 @@ export default function QuickDonateForm() {
 
               <div className="qdf-grid2">
                 <div className="qdf-row">
-                  <label>PAN (Optional) &mdash; for 80G</label>
+                  <label>PAN (Optional) - for 80G</label>
                   <input type="text" placeholder="ABCDE1234F" value={pan} onChange={(e) => setPan(e.target.value)} />
                 </div>
                 <div className="qdf-row">

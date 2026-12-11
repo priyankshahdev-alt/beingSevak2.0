@@ -9,8 +9,15 @@ import TeamCarousel from '../components/TeamCarousel';
 import Reveal from '../components/Reveal';
 import { CalendlyCarousel } from '../components/ui/connected-carousel';
 
+const opt = (src) => {
+  if (!src || /^(https?:|data:)/.test(src) || src.includes('/images/opt/')) return src;
+  const clean = src.replace(/^\/?images\//, '');
+  const base = clean.replace(/\.(png|jpe?g|webp|gif)$/i, '');
+  return `/images/opt/${base}.webp`;
+};
+
 /* ------------------------------------------------------------------
-   IMPACT STATS — odometer model
+   IMPACT STATS, odometer model
    ------------------------------------------------------------------ */
 
 // Indian digit grouping: 20,000 / 4,500 / 3,00,000 / 10,00,000
@@ -28,7 +35,7 @@ const formatIndian = (n) => {
 };
 
 // Odometer spin profile: the units wheel spins 3 turns, tens 2, hundreds 1,
-// thousands and above land directly — an authentic odometer cascade
+// thousands and above land directly, an authentic odometer cascade
 // (fast low wheel, slow high wheel).
 const odoSpins = (placeIndex) => Math.max(0, 3 - placeIndex);
 
@@ -103,7 +110,7 @@ const METRO_STEPS = [
     key: 'drop-off',
     step: '01',
     title: 'Drop-off',
-    image: '/images/metro/metro-step-1-drop-off.png',
+    image: '/images/opt/metro/metro-step-1-drop-off-flat.webp',
     alt: 'Used PET bottles being fed into the metro station bottle collection machine',
     description: 'Commuters feed used PET bottles into the collection machine at the station.',
   },
@@ -111,7 +118,7 @@ const METRO_STEPS = [
     key: 'crushing',
     step: '02',
     title: 'Crushing',
-    image: '/images/metro/metro-step-2-crushing.png',
+    image: '/images/opt/metro/metro-step-2-crushing-flat.webp',
     alt: 'Plastic bottles being crushed into small fragments inside the machine',
     description: 'Plastic is shredded into small fragments ready for recycling.',
   },
@@ -119,7 +126,7 @@ const METRO_STEPS = [
     key: 'bench',
     step: '03',
     title: 'Finished',
-    image: '/images/metro/metro-step-3-bench.png',
+    image: '/images/opt/metro/metro-step-3-bench-flat.webp',
     alt: 'Public bench made from recycled plastic collected by commuters',
     description: 'Fragments become recycled plastic benches for public spaces.',
   },
@@ -137,15 +144,15 @@ const METRO_INITIATIVES = [
   {
     key: 'crusher',
     title: 'Bottle Crusher Machine',
-    image: '/images/bottle.JPG',
+    image: '/images/opt/bottle.webp',
     alt: 'Inauguration of the PET bottle crusher machine at a Mumbai metro station',
-    blurb: '₹1,80,000 per machine — installed across metro stations.',
+    blurb: '₹1,80,000 per machine, installed across metro stations.',
     cta: { label: 'DONATE NOW', to: '/impact/bottle-crusher' },
   },
   {
     key: 'sanitary',
     title: 'Sanitary Pad Vending Machine',
-    image: '/images/yy.jpeg',
+    image: '/images/opt/yy.webp',
     alt: 'Inauguration of the digital sanitary pad vending machine at a metro station',
     blurb: 'Digital hygiene access for women commuters, round the clock.',
     cta: { label: 'DONATE NOW', to: '/impact/sanitary-pad' },
@@ -153,41 +160,41 @@ const METRO_INITIATIVES = [
 ];
 
 const ACTIVITIES = [
-  { image: 'images/Hospitalization&HealthCareIMG.jpg', title: 'Hospitalization & Health Care' },
-  { image: 'images/NewClothingDistribution.jpg', title: 'New Clothing Distribution' },
-  { image: 'images/CelebrationofNationalPrograms.jpg', title: 'Celebration of National Program' },
-  { image: '/images/MG.jpg', title: 'Relief for Dialysis Patients' },
-  { image: 'images/SwachhBharatAwarenessCampaign.jpg', title: 'Swachh Bharat Awareness' },
-  { image: 'images/BLIND.jpg', title: 'Blind Widow Care' },
-  { image: 'images/AwarenessCampaign.jpg', title: 'Public Awareness' },
-  { image: 'images/EducationFacilitiesforBlind&UnderprivilegedChildren.jpg', title: 'Education for Blind & Underprivileged Children' },
-  { image: 'images/SevakGameswithMembers.jpg', title: 'Sevak Games with Members' },
-  { image: 'images/sevakMemCard.jpg', title: 'Sevak Membership Card' },
-  { image: 'images/Matrimonial.jpeg', title: 'Matrimonial Program' },
-  { image: 'images/houserepair.jpg', title: 'House Repairing Activity' },
-  { image: 'images/EyeCamp.jpg', title: 'Eye Camp' },
-  { image: 'images/Pandemic-1.jpg', title: 'Pandemic Relief Support' },
-  { image: '/images/dd.jpeg', title: 'Dry Ration Kit' },
-  { image: '/images/aq.jpeg', title: 'Mid-Day Meal' },
-  { image: 'images/SNACKSKit.jpg', title: 'Snacks Kit Distribution' },
-  { image: '/images/III.png', title: 'Digital Education Centre' },
-  { image: 'images/stationarykit.jpg', title: 'Stationery Kit Distribution' },
-  { image: '/images/tooo.jpeg', title: 'Rozgaar Booth' },
-  { image: 'images/activity1.jpg', title: 'Wheelchair & Tricycle Distribution' },
-  { image: 'images/SewingMachineDistribution.jpg', title: 'Sewing Machine Distribution' },
-  { image: 'images/FlourMillDistribution.jpg', title: 'Flour Mill Distribution' },
-  { image: 'images/SchoolRenovationProject.jpg', title: 'School Renovation' },
-  { image: 'images/FinancialAssistanceProgram.jpg', title: 'Financial Assistance Program' },
-  { image: 'images/HandwashingStationInstallation.jpg', title: 'Handwashing Station' },
-  { image: 'images/TreePlantationDrive.jpg', title: 'Tree Plantation' },
-  { image: 'images/bloodDonation.jpg', title: 'Blood Donation Camp' },
-  { image: 'images/BottleCrusherMachineInitiative.jpg', title: 'Bottle Crusher Machine' },
-  { image: 'images/AnimalFeedingCenter.jpg', title: 'Animal Feeding Center' },
-  { image: 'images/sanitarypadkit.jpg', title: 'Sanitary Pad Distribution' },
-  { image: 'images/HygieneKitDistribution.jpg', title: 'Hygiene Kit Distribution' },
-  { image: 'images/BabyCare.jpg', title: 'Baby Care Center' },
-  { image: 'images/Dialysis Centre.png', title: 'Dialysis Centre' },
-  { image: 'images/BEACHcleaning.png', title: 'Beach Cleaning Drives' },
+  { image: '/images/opt/Hospitalization&HealthCareIMG.webp', title: 'Hospitalization & Health Care' },
+  { image: '/images/opt/NewClothingDistribution.webp', title: 'New Clothing Distribution' },
+  { image: '/images/opt/CelebrationofNationalPrograms.webp', title: 'Celebration of National Program' },
+  { image: '/images/opt/MG.webp', title: 'Relief for Dialysis Patients' },
+  { image: '/images/opt/SwachhBharatAwarenessCampaign.webp', title: 'Swachh Bharat Awareness' },
+  { image: '/images/opt/BLIND.webp', title: 'Blind Widow Care' },
+  { image: '/images/opt/AwarenessCampaign.webp', title: 'Public Awareness' },
+  { image: '/images/opt/EducationFacilitiesforBlind&UnderprivilegedChildren.webp', title: 'Education for Blind & Underprivileged Children' },
+  { image: '/images/opt/SevakGameswithMembers.webp', title: 'Sevak Games with Members' },
+  { image: '/images/opt/sevakMemCard.webp', title: 'Sevak Membership Card' },
+  { image: '/images/opt/Matrimonial.webp', title: 'Matrimonial Program' },
+  { image: '/images/opt/houserepair.webp', title: 'House Repairing Activity' },
+  { image: '/images/opt/EyeCamp.webp', title: 'Eye Camp' },
+  { image: '/images/opt/Pandemic-1.webp', title: 'Pandemic Relief Support' },
+  { image: '/images/opt/dd.webp', title: 'Dry Ration Kit' },
+  { image: '/images/opt/aq.webp', title: 'Mid-Day Meal' },
+  { image: '/images/opt/SNACKSKit.webp', title: 'Snacks Kit Distribution' },
+  { image: '/images/opt/III.webp', title: 'Digital Education Centre' },
+  { image: '/images/opt/stationarykit.webp', title: 'Stationery Kit Distribution' },
+  { image: '/images/opt/tooo.webp', title: 'Rozgaar Booth' },
+  { image: '/images/opt/activity1.webp', title: 'Wheelchair & Tricycle Distribution' },
+  { image: '/images/opt/SewingMachineDistribution.webp', title: 'Sewing Machine Distribution' },
+  { image: '/images/opt/FlourMillDistribution.webp', title: 'Flour Mill Distribution' },
+  { image: '/images/opt/SchoolRenovationProject.webp', title: 'School Renovation' },
+  { image: '/images/opt/FinancialAssistanceProgram.webp', title: 'Financial Assistance Program' },
+  { image: '/images/opt/HandwashingStationInstallation.webp', title: 'Handwashing Station' },
+  { image: '/images/opt/TreePlantationDrive.webp', title: 'Tree Plantation' },
+  { image: '/images/opt/bloodDonation.webp', title: 'Blood Donation Camp' },
+  { image: '/images/opt/BottleCrusherMachineInitiative.webp', title: 'Bottle Crusher Machine' },
+  { image: '/images/opt/AnimalFeedingCenter.webp', title: 'Animal Feeding Center' },
+  { image: '/images/opt/sanitarypadkit.webp', title: 'Sanitary Pad Distribution' },
+  { image: '/images/opt/HygieneKitDistribution.webp', title: 'Hygiene Kit Distribution' },
+  { image: '/images/opt/BabyCare.webp', title: 'Baby Care Center' },
+  { image: '/images/opt/Dialysis Centre.webp', title: 'Dialysis Centre' },
+  { image: '/images/opt/BEACHcleaning.webp', title: 'Beach Cleaning Drives' },
 ];
 
 const CAUSES = [
@@ -292,18 +299,18 @@ export default function Home() {
     { id: 'month-feb', label: 'Feb 2026', img: 'latesUpdates/FEB 2026.jpg' },
     { id: 'month-mar', label: 'Mar 2026', img: 'latesUpdates/MARCH 2026.jpg' },
     { id: 'month-apr', label: 'Apr 2026', img: 'latesUpdates/APRIL 2026.jpg' },
-    { id: 'month-may', label: 'May 2026', img: 'images/MAY.jpeg' },
-    { id: 'month-jun', label: 'Jun 2026', img: 'images/JUNE.jpeg' },
-    { id: 'month-jul', label: 'Jul 2026', img: 'images/JULY.jpeg' },
-    { id: 'month-aug', label: 'Aug 2026', img: 'images/agust report.jpeg' },
-    { id: 'month-sep', label: 'Sep 2026', img: 'images/SEPT.jpeg' },
+    { id: 'month-may', label: 'May 2026', img: '/images/opt/MAY.webp' },
+    { id: 'month-jun', label: 'Jun 2026', img: '/images/opt/JUNE.webp' },
+    { id: 'month-jul', label: 'Jul 2026', img: '/images/opt/JULY.webp' },
+    { id: 'month-aug', label: 'Aug 2026', img: '/images/opt/agust report.webp' },
+    { id: 'month-sep', label: 'Sep 2026', img: '/images/opt/SEPT.webp' },
     { id: 'month-oct', label: 'Oct 2026', img: 'latesUpdates/OCT.jpeg' }
   ];
 
   const celebrityNotes = [
   {
     id: 1,
-    image: "/images/celebritynote/sharman.jpg",
+    image: "/images/opt/celebritynote/sharman-black.webp",
     likes: "12K",
     comments: "265",
     message:
@@ -311,7 +318,7 @@ export default function Home() {
   },
   {
     id: 2,
-    image: "/images/celebritynote/shankar.jpg",
+    image: "/images/opt/celebritynote/shankar-black.webp",
     likes: "8.4K",
     comments: "182",
     message:
@@ -319,7 +326,7 @@ export default function Home() {
   },
   {
     id: 3,
-    image: "/images/celebritynote/ghansyam.jpg",
+    image: "/images/opt/celebritynote/ghansyam-black.webp",
     likes: "6.2K",
     comments: "143",
     message:
@@ -327,7 +334,7 @@ export default function Home() {
   },
   {
     id: 4,
-    image: "/images/celebritynote/anuu.jpg",
+    image: "/images/opt/celebritynote/anuu-black.webp",
     likes: "9.1K",
     comments: "207",
     message:
@@ -335,7 +342,7 @@ export default function Home() {
   },
   {
     id: 5,
-    image: "/images/celebritynote/mandar.jpeg",
+    image: "/images/opt/celebritynote/mandar-black.webp",
     likes: "7.3K",
     comments: "156",
     message:
@@ -361,7 +368,7 @@ export default function Home() {
     return () => clearInterval(timer);
   }, []);
 
-  // Celebrity Notes — auto-advance
+  // Celebrity Notes, auto-advance
   useEffect(() => {
     const timer = setInterval(() => {
       setActiveNote((prev) => (prev + 1) % celebrityNotes.length);
@@ -390,7 +397,7 @@ export default function Home() {
     return () => observer.disconnect();
   }, []);
 
-  // Eye Health Programme — GSAP ScrollTrigger reveal + count-up
+  // Eye Health Programme, GSAP ScrollTrigger reveal + count-up
   useEffect(() => {
     const section = eyeSectionRef.current;
     if (!section) return;
@@ -462,11 +469,11 @@ export default function Home() {
   // Donation Basket logic
   const UNIT_PRICE = { annapurna: 1500, vidhya: 5000, aurat: 1000, atma: 19000, bezubaan: 5000 };
   const basketMissions = [
-    { key: 'annapurna', icon: '\u{1F33E}', name: 'Mission Annapurna', desc: 'Dry Ration Kits & Mid-Day Meals for Visually Impaired & Underprivileged Individuals' },
-    { key: 'vidhya', icon: '\u{1F4DA}', name: 'Mission Vidhya', desc: 'D.E.C \u2013 Digital Education Centre, Free digital education, Writing Pad & Stationery Kit Distribution' },
-    { key: 'aurat', icon: '\u{1F469}', name: 'Mission Aurat', desc: 'Sanitary Pad Distribution & Hygiene Kit Distribution for underprivileged women' },
-    { key: 'atma', icon: '\u{1F4AA}', name: 'Mission Atma Nirbhar', desc: 'Rozgaar Booth, Wheelchair & Tricycle Distribution, Sewing Machine & Flour Mill Distribution' },
-    { key: 'bezubaan', icon: '\u{1F43E}', name: 'Mission Bezubaan', desc: 'Animal Feeding Center, Biscuit, Milk & Pedigree Distribution for stray animals' },
+    { key: 'annapurna', icon: 'fa-wheat-awn', name: 'Mission Annapurna', desc: 'Dry Ration Kits & Mid-Day Meals for Visually Impaired & Underprivileged Individuals' },
+    { key: 'vidhya', icon: 'fa-book-open', name: 'Mission Vidhya', desc: 'D.E.C - Digital Education Centre, Free digital education, Writing Pad & Stationery Kit Distribution' },
+    { key: 'aurat', icon: 'fa-hand-holding-heart', name: 'Mission Aurat', desc: 'Sanitary Pad Distribution & Hygiene Kit Distribution for underprivileged women' },
+    { key: 'atma', icon: 'fa-briefcase', name: 'Mission Atma Nirbhar', desc: 'Rozgaar Booth, Wheelchair & Tricycle Distribution, Sewing Machine & Flour Mill Distribution' },
+    { key: 'bezubaan', icon: 'fa-paw', name: 'Mission Bezubaan', desc: 'Animal Feeding Center, Biscuit, Milk & Pedigree Distribution for stray animals' },
   ];
   const addMission = (key) => setCartQty(prev => ({ ...prev, [key]: 1 }));
   const removeMission = (key) => setCartQty(prev => ({ ...prev, [key]: 0 }));
@@ -615,7 +622,7 @@ export default function Home() {
     <>
       <style>{`
         .basket-overlay{position:fixed;inset:0;background:rgba(30,51,71,0.45);z-index:10001}
-        .basket-panel{position:fixed;top:0;right:-480px;width:460px;max-width:100vw;height:100vh;background:#fff;z-index:10002;display:flex;flex-direction:column;box-shadow:-4px 0 30px rgba(0,0,0,0.18);transition:right 0.35s cubic-bezier(.4,0,.2,1);font-family:'Open Sans',sans-serif;overflow:hidden}
+        .basket-panel{position:fixed;top:0;right:-480px;width:460px;max-width:100vw;height:100vh;background:#fff;z-index:10002;display:flex;flex-direction:column;box-shadow:-4px 0 30px rgba(0,0,0,0.18);transition:right 0.35s cubic-bezier(.4,0,.2,1);font-family:'Figtree', 'Open Sans',sans-serif;overflow:hidden}
         .basket-panel.open{right:0}
         .basket-header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px 14px;border-bottom:2px solid #e6f7fd;flex-shrink:0;background:#fff}
         .basket-title{font-family:'Montserrat',sans-serif;font-size:16px;font-weight:800;color:#315371;letter-spacing:1px;margin:0}
@@ -645,7 +652,7 @@ export default function Home() {
         .basket-divider{height:1px;background:#e6f7fd;margin:0 20px;flex-shrink:0}
         .basket-personal{padding:14px 20px 8px;flex-shrink:0}
         .basket-section-title{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;color:#315371;margin-bottom:10px}
-        .basket-input{width:100%;border:1.5px solid #c8dce6;border-radius:6px;padding:9px 12px;font-size:13px;font-family:'Open Sans',sans-serif;color:#333;margin-bottom:8px;outline:none;transition:border-color 0.2s;box-sizing:border-box}
+        .basket-input{width:100%;border:1.5px solid #c8dce6;border-radius:6px;padding:9px 12px;font-size:13px;font-family:'Figtree', 'Open Sans',sans-serif;color:#333;margin-bottom:8px;outline:none;transition:border-color 0.2s;box-sizing:border-box}
         .basket-input:focus{border-color:#00A3DA}
         .basket-phone-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
         .phone-flag{background:#f0f8fc;border:1.5px solid #c8dce6;border-radius:6px;padding:9px 10px;font-size:13px;white-space:nowrap;flex-shrink:0}
@@ -663,11 +670,11 @@ export default function Home() {
         .basket-donate-btn:hover{background:#00A3DA}
         .basket-empty-msg{display:none;text-align:center;color:#e53935;font-size:12px;margin-top:8px;font-family:'Montserrat',sans-serif}
         .basket-empty-msg.show{display:block}
-        .basket-field-err{display:block;color:#e53935;font-size:11px;margin-top:4px;font-family:'Open Sans',sans-serif;padding-left:80px}
+        .basket-field-err{display:block;color:#e53935;font-size:11px;margin-top:4px;font-family:'Figtree', 'Open Sans',sans-serif;padding-left:80px}
         @media(max-width:500px){.basket-panel{width:100vw}}
       `}</style>
 
-      {/* BEING SEVAK CHARITABLE TRUST ALERT BANNER */}
+      {/* Being Sevak Charitable Trust ALERT BANNER */}
       <div className="alert-banner">
         <span className="alert-text">Being Sevak Charitable Trust</span>
         <Link to="/about" className="alert-link">Learn More</Link>
@@ -707,7 +714,7 @@ export default function Home() {
           <div className="quick-donate-pulse-wrap">
             <div className="quick-donate-pulse-ring"></div>
             <div className="quick-donate-pulse-ring ring2"></div>
-            <button className="quick-donate-btn" onClick={handleQuickDonate}>QUICK DONATE</button>
+            <button className="quick-donate-btn" onClick={handleQuickDonate}>Quick donate</button>
           </div>
         </div>
       </div>
@@ -744,34 +751,17 @@ export default function Home() {
         <div className={`slide ${currentSlide === 9 ? 'active' : ''}`} id="slide10">
           <div className="slide-bg slide-bg-10"></div>
         </div>
-        <div className="slider-controls">
-          <button className="slider-arrow prev" onClick={() => setCurrentSlide((prev) => (prev - 1 + totalSlides) % totalSlides)}>
-            <i className="fas fa-chevron-left"></i>
-          </button>
-          <div className="slider-dots">
-            {[...Array(totalSlides)].map((_, i) => (
-              <span
-                key={i}
-                className={`dot ${currentSlide === i ? 'active' : ''}`}
-                onClick={() => setCurrentSlide(i)}
-              ></span>
-            ))}
-          </div>
-          <button className="slider-arrow next" onClick={() => setCurrentSlide((prev) => (prev + 1) % totalSlides)}>
-            <i className="fas fa-chevron-right"></i>
-          </button>
-        </div>
       </section>
 
       {/* ABOUT SECTION */}
       <section className="about-section">
         <div className="about-left">
           <div className="single-image-box">
-            <img src="images/about1.png" alt="Being Sevak" className="about-img" />
+            <img src={opt('/images/opt/about1.webp')} alt="Being Sevak" className="about-img" />
           </div>
         </div>
         <div className="about-right">
-          <h2 style={{ textAlign: "center" }}>ABOUT BEING SEVAK CHARITABLE TRUST</h2>
+          <h2 className="about-title">About Being Sevak Charitable Trust</h2>
           <p>
             Being Sevak Charitable Trust is a national non-profit organization serving society since 2015 through
             healthcare, education, women empowerment, vocational training, and child development, inspired by the vision of
@@ -791,13 +781,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* OUR IMPACT — COMPACT TICKER */}
-<section className="impact-ticker">
-  <div className="impact-ticker-label">
-    <span className="impact-ticker-dot" />
-    <span>OUR IMPACT</span>
-  </div>
-
+      {/* OUR IMPACT, COMPACT TICKER */}
+<section className="impact-ticker" aria-label="Our impact">
   <div className="impact-ticker-viewport">
     <div className="impact-ticker-track">
       {[...Array(2)].map((_, loop) => (
@@ -847,17 +832,12 @@ export default function Home() {
           </div>
 
           <div className="edu-spotlight-content">
-            <span className="edu-eyebrow">
-              <span className="edu-eyebrow-dot" aria-hidden="true" />
-              Support Education
-            </span>
-
             <h2 className="edu-title" id="edu-spotlight-title">
               Help Us Transform <span className="edu-title-accent">a Child&rsquo;s Life</span>
             </h2>
 
             <p className="edu-lead">
-              Nourishing lives through every meal and ration kit &mdash; because no child
+              Nourishing lives through every meal and ration kit, because no child
               should have to choose between a full plate and a classroom.
             </p>
 
@@ -889,10 +869,9 @@ export default function Home() {
       {/* EYE HEALTH PROGRAMME */}
       <section className="eye-health-slide" ref={eyeSectionRef}>
         <div className="eye-img">
-          <img src="images/eye.jpeg" alt="Eye Health" />
+          <img src={opt('/images/opt/eye.webp')} alt="Eye Health" />
         </div>
         <div className="eye-content">
-          <span className="tag">Sevak Eye Health Programme</span>
           <h2>
             Protecting Vision <br />
             With Compassion
@@ -974,15 +953,11 @@ export default function Home() {
       </section>
 
       {/* IMPACT STORIES */}
-     {/* IMPACT STORIES — EDITORIAL CAROUSEL */}
+     {/* IMPACT STORIES, EDITORIAL CAROUSEL */}
 <section className="impact-stories">
   <div className="impact-stories-inner">
     <div className="impact-stories-heading">
       <div>
-        <span className="impact-eyebrow">
-          <span className="impact-eyebrow-line" />
-          REAL PEOPLE. REAL CHANGE.
-        </span>
         <h2>
           Stories That <span className="accent">Matter.</span>
         </h2>
@@ -999,72 +974,72 @@ export default function Home() {
     {[
       {
         title: 'Rozgaar Booth',
-        category: 'LIVELIHOOD & EMPOWERMENT',
+        category: 'Livelihood & Empowerment',
         description: 'Creating opportunities for people to build independent, dignified lives.',
-        image: 'images/q1.jpeg',
+        image: '/images/opt/q1.webp',
         path: '/impact/rozgaar-booth',
       },
       {
         title: 'Baby Feeding Centre',
-        category: 'MOTHER & CHILD CARE',
+        category: 'Mother & Child Care',
         description: 'Making public spaces more supportive for mothers and their little ones.',
-        image: 'images/i6.jpg',
+        image: '/images/opt/i6.webp',
         path: '/impact/baby-feeding',
       },
       {
         title: 'Tricycle To Lifecycle',
-        category: 'ACCESSIBILITY & INDEPENDENCE',
+        category: 'Accessibility & Independence',
         description: 'Helping people move forward with greater freedom and independence.',
-        image: 'images/b1.jpeg',
+        image: '/images/opt/b1.webp',
         path: '/impact/tricycle',
       },
       {
         title: 'Sewing Machine Distribution',
-        category: 'SKILLS & SELF-EMPLOYMENT',
+        category: 'Skills & Self-Employment',
         description: 'Supporting livelihoods through practical tools and new opportunities.',
-        image: 'images/i9.png',
+        image: '/images/opt/i9.webp',
         path: '/impact/sewing-machine',
       },
       {
         title: 'Flour Mill Distribution',
-        category: 'LIVELIHOOD SUPPORT',
+        category: 'Livelihood Support',
         description: 'Helping families take steps towards sustainable self-employment.',
-        image: 'images/floormill.png',
+        image: '/images/opt/floormill.webp',
         path: '/impact/flour-mill',
       },
       {
         title: 'Medical Support',
-        category: 'HEALTHCARE & WELLNESS',
+        category: 'Healthcare & Wellness',
         description: 'Extending a helping hand to people facing medical challenges.',
-        image: 'images/i5.jpg',
+        image: '/images/opt/i5.webp',
         path: '/impact/emergency-medical',
       },
       {
         title: 'Health To Hygiene',
-        category: 'HEALTH & HYGIENE',
+        category: 'Health & Hygiene',
         description: 'Promoting better hygiene and healthier communities through meaningful action.',
-        image: '/images/PO2.jpeg',
+        image: '/images/opt/PO2.webp',
         path: '/impact/health-to-hygiene',
       },
       {
         title: 'Sanitary Pad Vending Machine',
-        category: 'WOMEN’S HEALTH',
+        category: 'Women’s Health',
         description: 'Improving access to essential menstrual hygiene products.',
-        image: 'images/i1.jpg',
+        image: '/images/opt/i1.webp',
         path: '/impact/sanitary-pad',
       },
       {
         title: 'Dialysis Centre',
-        category: 'MEDICAL CARE',
+        category: 'Medical Care',
         description: 'Supporting access to essential treatment for people in need.',
-        image: '/images/imdv4.png',
+        image: '/images/opt/imdv4.webp',
         path: '/impact/dialysis-center',
       },
       {
         title: 'Bottle Crusher Machine',
-        category: 'ENVIRONMENT & SUSTAINABILITY',
+        category: 'Environment & Sustainability',
         description: 'Encouraging responsible recycling and cleaner public spaces.',
-        image: 'images/i2.jpg',
+        image: '/images/opt/i2.webp',
         path: '/impact/bottle-crusher',
       },
     ].map((story, index, stories) => (
@@ -1078,7 +1053,7 @@ export default function Home() {
           className="impact-feature-image"
           aria-label={`Read the story: ${story.title}`}
         >
-          <img src={story.image} alt={story.title} />
+          <img src={opt(story.image)} alt={story.title} />
 
           <div className="impact-image-shade" />
 
@@ -1087,7 +1062,7 @@ export default function Home() {
           </span>
 
           <span className="impact-image-open" aria-hidden="true">
-            ↗
+            <i className="fas fa-arrow-up-right-from-square" />
           </span>
         </Link>
 
@@ -1099,11 +1074,11 @@ export default function Home() {
           <p>{story.description}</p>
 
           <Link to={story.path} className="impact-read-link">
-            Explore this story <span aria-hidden="true">↗</span>
+            Explore this story <span aria-hidden="true"><i className="fas fa-arrow-up-right-from-square" /></span>
           </Link>
 
           <div className="impact-feature-bottom">
-            <span>BEING SEVAK CHARITABLE TRUST</span>
+            <span>Being Sevak Charitable Trust</span>
             <div className="impact-feature-arrows">
               <button
                 type="button"
@@ -1114,7 +1089,7 @@ export default function Home() {
                   )
                 }
               >
-                ←
+                <i className="fas fa-arrow-left" aria-hidden="true" />
               </button>
 
               <button
@@ -1124,7 +1099,7 @@ export default function Home() {
                   setCurrentImpact((currentImpact + 1) % stories.length)
                 }
               >
-                →
+                <i className="fas fa-arrow-right" aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -1134,16 +1109,16 @@ export default function Home() {
 
     <div className="impact-story-picker" aria-label="Choose an impact story">
       {[
-        { title: 'Rozgaar Booth', image: 'images/q1.jpeg' },
-        { title: 'Baby Feeding Centre', image: 'images/i6.jpg' },
-        { title: 'Tricycle To Lifecycle', image: 'images/b1.jpeg' },
-        { title: 'Sewing Machine', image: 'images/i9.png' },
-        { title: 'Flour Mill', image: 'images/floormill.png' },
-        { title: 'Medical Support', image: 'images/i5.jpg' },
-        { title: 'Health To Hygiene', image: '/images/PO2.jpeg' },
-        { title: 'Sanitary Pad Vending', image: 'images/i1.jpg' },
-        { title: 'Dialysis Centre', image: '/images/imdv4.png' },
-        { title: 'Bottle Crusher', image: 'images/i2.jpg' },
+        { title: 'Rozgaar Booth', image: '/images/opt/q1.webp' },
+        { title: 'Baby Feeding Centre', image: '/images/opt/i6.webp' },
+        { title: 'Tricycle To Lifecycle', image: '/images/opt/b1.webp' },
+        { title: 'Sewing Machine', image: '/images/opt/i9.webp' },
+        { title: 'Flour Mill', image: '/images/opt/floormill.webp' },
+        { title: 'Medical Support', image: '/images/opt/i5.webp' },
+        { title: 'Health To Hygiene', image: '/images/opt/PO2.webp' },
+        { title: 'Sanitary Pad Vending', image: '/images/opt/i1.webp' },
+        { title: 'Dialysis Centre', image: '/images/opt/imdv4.webp' },
+        { title: 'Bottle Crusher', image: '/images/opt/i2.webp' },
       ].map((story, index) => (
         <button
           type="button"
@@ -1156,7 +1131,7 @@ export default function Home() {
           aria-pressed={currentImpact === index}
         >
           <span className="impact-thumb-image">
-            <img src={story.image} alt="" loading="lazy" />
+            <img src={opt(story.image)} alt="" loading="lazy" />
             <span className="impact-thumb-number">
               {String(index + 1).padStart(2, '0')}
             </span>
@@ -1239,10 +1214,6 @@ export default function Home() {
         }}
       >
         <div className="celebrity-notes-heading">
-          <span className="celebrity-notes-eyebrow">
-            <span className="celebrity-notes-eyebrow-dot" aria-hidden="true" />
-            Words of Appreciation
-          </span>
           <h2 id="celebrity-notes-title">
             Celebrity <span>Notes</span>
           </h2>
@@ -1255,9 +1226,10 @@ export default function Home() {
               {celebrityNotes.map((note, i) => (
                 <img
                   key={note.id}
-                  src={note.image}
+                  src={opt(note.image)}
                   alt=""
                   loading="lazy"
+                  decoding="async"
                   className={i === activeNote ? 'is-active' : ''}
                   aria-hidden={i !== activeNote}
                 />
@@ -1275,8 +1247,6 @@ export default function Home() {
           </div>
 
           <div className="celebrity-stage-copy">
-            <span className="celebrity-stage-tag">In Their Words</span>
-
             <blockquote className="celebrity-stage-message" key={celebrityNotes[activeNote].id}>
               {celebrityNotes[activeNote].message}
             </blockquote>
@@ -1304,7 +1274,7 @@ export default function Home() {
                     className={`celebrity-rail-item${i === activeNote ? ' is-active' : ''}`}
                     onClick={() => setActiveNote(i)}
                   >
-                    <img src={note.image} alt="" loading="lazy" />
+                    <img src={opt(note.image)} alt="" loading="lazy" decoding="async" />
                   </button>
                 ))}
               </div>
@@ -1337,13 +1307,12 @@ export default function Home() {
         <div className="ms-inner">
           <header className="ms-head">
             <div className="ms-head-main">
-              <span className="ms-eyebrow">
-                <span className="ms-eyebrow-line" aria-hidden="true" />
-                Urban Infrastructure Initiative
-              </span>
               <h2 id="ms-title" className="ms-title">
-                Transforming Metro Stations with Care &amp; Community
+                Installation of Bottle Crusher Machine
               </h2>
+              <p className="ms-subtitle">
+                Transforming Mumbai Metro Stations with Care &amp; Community
+              </p>
             </div>
             <p className="ms-lead">
               In partnership with metro authorities, Being Sevak Charitable Trust is dedicated to
@@ -1352,13 +1321,13 @@ export default function Home() {
             </p>
           </header>
 
-          {/* PROCESS — the three steps as real HTML */}
+          {/* PROCESS, the three steps as real HTML */}
           <ol className="ms-steps">
             {METRO_STEPS.map((s) => (
               <li className="ms-step" key={s.key}>
                 <span className="ms-step-index" aria-hidden="true">{s.step}</span>
                 <span className="ms-step-figure">
-                  <img src={s.image} alt={s.alt} loading="lazy" decoding="async" />
+                  <img src={opt(s.image)} alt={s.alt} decoding="async" />
                 </span>
                 <span className="ms-step-text">
                   <h3 className="ms-step-title">{s.title}</h3>
@@ -1373,16 +1342,16 @@ export default function Home() {
             <div className="ms-cards">
               {METRO_INITIATIVES.map((item) => (
                 <article className="ms-card" key={item.key}>
-                  <span className="ms-card-figure">
-                    <img src={item.image} alt={item.alt} loading="lazy" decoding="async" />
-                    <span className="ms-card-label">{item.title}</span>
-                  </span>
-                  <span className="ms-card-body">
-                    <span className="ms-card-blurb">{item.blurb}</span>
+                  <div className="ms-card-figure">
+                    <img src={opt(item.image)} alt={item.alt} decoding="async" />
+                  </div>
+                  <div className="ms-card-body">
+                    <h3 className="ms-card-title">{item.title}</h3>
+                    <p className="ms-card-blurb">{item.blurb}</p>
                     <Link to={item.cta.to} className="ms-cta">
                       {item.cta.label}
                     </Link>
-                  </span>
+                  </div>
                 </article>
               ))}
             </div>
@@ -1453,7 +1422,7 @@ export default function Home() {
             <img src="logo11.png" alt="Being Sevak Charitable Trust logo" />
           </div>
           <div className="promise-content">
-            <h2>OUR PROMISE <span>TO YOU</span> :</h2>
+            <h2>Our promise <span>to you</span></h2>
             <p>
               Every donation you make helps us serve people with dignity,
               compassion, and transparency. Our mission is to bring hope,
@@ -1472,16 +1441,11 @@ export default function Home() {
       {/* OUR ACTIVITIES */}
       <section className="activities-section" aria-labelledby="activities-title">
         <header className="activities-head">
-          <span className="activities-eyebrow">
-            <span className="activities-eyebrow-dot" aria-hidden="true" />
-            Our Impact in Action
-          </span>
           <h2 id="activities-title">
             Our <span>Activities</span>
           </h2>
           <p>
-            From daily meals and eye camps to skill support and clean-up drives &mdash;
-            a glimpse of the work your kindness makes possible.
+            From daily meals and eye camps to skill support and clean-up drives, a glimpse of the work your kindness makes possible.
           </p>
         </header>
 
@@ -1496,7 +1460,7 @@ export default function Home() {
                 {ACTIVITIES.map((activity) => (
                   <article className="activity-card" key={`${loop}-${activity.title}`}>
                     <img
-                      src={activity.image}
+                      src={opt(activity.image)}
                       alt={activity.title}
                       loading="lazy"
                       decoding="async"
@@ -1516,16 +1480,11 @@ export default function Home() {
       {/* OUR PARTNERS */}
       <section className="partners-section" aria-labelledby="partners-title">
         <header className="partners-head">
-          <span className="partners-eyebrow">
-            <span className="partners-eyebrow-dot" aria-hidden="true" />
-            Our Partners
-          </span>
           <h2 id="partners-title">
             Our <span>Partners</span>
           </h2>
           <p>
-            Organisations and institutions who stand with us in service &mdash;
-            together, kindness reaches further.
+            Organisations and institutions who stand with us in service. Together, kindness reaches further.
           </p>
         </header>
 
@@ -1559,10 +1518,6 @@ export default function Home() {
         <div className="imp-inner">
           <div className="imp-head">
             <div className="imp-head-left">
-              <span className="imp-badge">
-                <i className="fas fa-seedling" aria-hidden="true" />
-                Since 2015 &middot; 11 Years of Impact
-              </span>
               <h2 id="imp-title">11 Years of <span className="imp-title-accent">Impact</span></h2>
             </div>
             <p className="imp-sub">
@@ -1618,7 +1573,7 @@ export default function Home() {
       {/* DONOR TESTIMONIALS */}
       <section className="donor-testimonial-section">
         <div className="section-title">
-          <h2>What Our Donors Says</h2>
+          <h2>What our donors say</h2>
           <p>Voices of kindness that inspire our mission</p>
         </div>
         <div className="testimonial-track">
@@ -1750,12 +1705,12 @@ export default function Home() {
         <div style={{ height: 460, width: '100%' }}>
           <TeamCarousel
             members={[
-              { name: 'Digital Education Centre', bio: 'Bridging the digital divide with free computer literacy and online learning access.', tag: 'Education', mediaType: 'image', image: '/images/p12.jpg', bgColor: '#1A1A1A' },
-              { name: 'Physiotherapy Centre', bio: 'Providing free physiotherapy and rehabilitation services for those in need.', tag: 'Health', mediaType: 'image', image: '/images/y1.jpeg', bgColor: '#0A192F' },
-              { name: 'Blind Vivah', bio: 'Empowering visually impaired individuals through skill development and independent living.', tag: 'Empowerment', mediaType: 'image', image: '/images/Matrimonial.jpeg', bgColor: '#2C1D11' },
-              { name: 'Rasoi Ghar', bio: 'Providing nutritious meals to underprivileged communities with dignity and care.', tag: 'Food', mediaType: 'image', image: '/images/r1.jpeg', bgColor: '#1A2E1A' },
-              { name: 'Library Centre', bio: 'Establishing community libraries to promote reading and self-learning among underprivileged students.', tag: 'Education', mediaType: 'image', image: '/images/l2.jpeg', bgColor: '#1A1A2E' },
-              { name: 'Women Empowerment & Self Employment Unit', bio: 'Providing skill training and livelihood opportunities for women to achieve financial independence.', tag: 'Empowerment', mediaType: 'image', image: '/images/t2.jpg', bgColor: '#2E1A1A' },
+              { name: 'Digital Education Centre', bio: 'Bridging the digital divide with free computer literacy and online learning access.', tag: 'Education', mediaType: 'image', image: opt('/images/opt/p12.webp'), bgColor: '#1A1A1A' },
+              { name: 'Physiotherapy Centre', bio: 'Providing free physiotherapy and rehabilitation services for those in need.', tag: 'Health', mediaType: 'image', image: opt('/images/opt/y1.webp'), bgColor: '#0A192F' },
+              { name: 'Blind Vivah', bio: 'Empowering visually impaired individuals through skill development and independent living.', tag: 'Empowerment', mediaType: 'image', image: opt('/images/opt/Matrimonial.webp'), bgColor: '#2C1D11' },
+              { name: 'Rasoi Ghar', bio: 'Providing nutritious meals to underprivileged communities with dignity and care.', tag: 'Food', mediaType: 'image', image: opt('/images/opt/r1.webp'), bgColor: '#1A2E1A' },
+              { name: 'Library Centre', bio: 'Establishing community libraries to promote reading and self-learning among underprivileged students.', tag: 'Education', mediaType: 'image', image: opt('/images/opt/l2.webp'), bgColor: '#1A1A2E' },
+              { name: 'Women Empowerment & Self Employment Unit', bio: 'Providing skill training and livelihood opportunities for women to achieve financial independence.', tag: 'Empowerment', mediaType: 'image', image: opt('/images/opt/t2.webp'), bgColor: '#2E1A1A' },
             ]}
             cardWidth={270}
             cardHeight={400}
@@ -1776,7 +1731,7 @@ export default function Home() {
             </div>
             <div className="nl-form">
               <input type="email" placeholder="Enter your email address" className="nl-input" />
-              <button className="nl-btn">SUBSCRIBE</button>
+              <button className="nl-btn">Subscribe</button>
             </div>
           </div>
         </Reveal>
@@ -1794,7 +1749,9 @@ export default function Home() {
         <div className="basket-scroll">
           {basketMissions.map(m => (
             <div key={m.key} className={`b-mission-card${cartQty[m.key] > 0 ? ' in-cart' : ''}`}>
-              <div className="b-mission-icon">{m.icon}</div>
+              <div className="b-mission-icon" aria-hidden="true">
+                <i className={`fas ${m.icon}`} />
+              </div>
               <div className="b-mission-info">
                 <div className="b-mission-name">{m.name}</div>
                 <div className="b-mission-desc">{m.desc}</div>

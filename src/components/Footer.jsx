@@ -43,15 +43,15 @@ export default function Footer() {
       <div className="footer-inner">
         {/* Brand */}
         <div className="footer-brand">
-          <Link to="/" className="footer-logo" aria-label="Being Sevak Charitable Trust — home">
+          <Link to="/" className="footer-logo" aria-label="Being Sevak Charitable Trust - home">
             <img src="/images/logo11.png" alt="" className="footer-logo-img" />
             <span className="footer-wordmark">
-              <img src="/images/bs.png" alt="Being Sevak Charitable Trust" />
+              <img src="/images/opt/bs.webp" alt="Being Sevak Charitable Trust" />
             </span>
           </Link>
 
           <p className="footer-desc">
-            Serving humanity with compassion, dignity, and hope — empowering lives through food,
+            Serving humanity with compassion, dignity, and hope. Empowering lives through food,
             education, healthcare, and community support.
           </p>
 
@@ -100,6 +100,12 @@ export default function Footer() {
               </a>
             </li>
             <li>
+              <a href="https://wa.me/918879035035" target="_blank" rel="noopener noreferrer">
+                <i className="fab fa-whatsapp" aria-hidden="true"></i>
+                <span>WhatsApp</span>
+              </a>
+            </li>
+            <li>
               <span className="footer-contact-static">
                 <i className="fas fa-map-marker-alt" aria-hidden="true"></i>
                 <span>Mumbai, India</span>
@@ -122,7 +128,7 @@ export default function Footer() {
             <i className="fas fa-arrow-right footer-brochure-arrow" aria-hidden="true"></i>
           </a>
           <div className="footer-qr">
-            <img src="/images/Qrcode.jpeg" alt="QR code to donate to Being Sevak Charitable Trust" />
+            <img src="/images/opt/Qrcode.webp" alt="QR code to donate to Being Sevak Charitable Trust" />
             <span>Scan to Donate</span>
           </div>
         </div>

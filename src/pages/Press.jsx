@@ -40,7 +40,7 @@ const Press = () => {
       <style>{`
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         :root { --navy:#03163E;--mid:#315371;--cyan:#00A2D9;--cyan-light:#33bce8;--green:#2eb85c;--white:#ffffff;--light-bg:#f4f7fb;--text-dark:#1a1a2e;--text-mid:#4a5568;--gold:#D4AF37; }
-        body{font-family:'Open Sans',sans-serif;color:var(--text-dark);background:#fff;}
+        body{font-family:'Figtree', 'Open Sans',sans-serif;color:var(--text-dark);background:#fff;}
         .tax-box{width:100%;height:70px;display:flex;justify-content:center;align-items:center;text-align:center;background:linear-gradient(to right, #009BD4 0%, #0285C3 25%, #046FB1 50%, #074D97 75%, #083D8B 100%);color:#fff;border-radius:0px;margin:20px 0;padding:10px;}
         .tax-box h1{font-family:'Montserrat',sans-serif;font-size:28px;font-weight:800;letter-spacing:2px;color:#fff;margin:0;}
         .hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0px;position:relative;overflow:hidden;padding:10px 8%;}
@@ -70,9 +70,9 @@ const Press = () => {
         .press-controls{display:flex;gap:15px;align-items:center;flex-wrap:wrap;}
         .press-search{position:relative;display:flex;align-items:center;}
         .press-search i{position:absolute;left:14px;color:#999;font-size:15px;}
-        .press-search input{padding:12px 16px 12px 42px;border:2px solid #e0e6ed;border-radius:10px;font-size:15px;width:280px;outline:none;transition:border-color 0.3s;font-family:'Open Sans',sans-serif;}
+        .press-search input{padding:12px 16px 12px 42px;border:2px solid #e0e6ed;border-radius:10px;font-size:15px;width:280px;outline:none;transition:border-color 0.3s;font-family:'Figtree', 'Open Sans',sans-serif;}
         .press-search input:focus{border-color:var(--cyan);}
-        .press-filter select{padding:12px 40px 12px 16px;border:2px solid #e0e6ed;border-radius:10px;font-size:15px;outline:none;background:#fff;cursor:pointer;font-family:'Open Sans',sans-serif;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%234a5568' d='M6 8L0 0h12z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;transition:border-color 0.3s;}
+        .press-filter select{padding:12px 40px 12px 16px;border:2px solid #e0e6ed;border-radius:10px;font-size:15px;outline:none;background:#fff;cursor:pointer;font-family:'Figtree', 'Open Sans',sans-serif;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%234a5568' d='M6 8L0 0h12z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;transition:border-color 0.3s;}
         .press-filter select:focus{border-color:var(--cyan);}
         .press-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(350px, 1fr));gap:28px;}
         .press-card{background:#fff;border-radius:14px;overflow:hidden;border:1px solid #e8edf4;box-shadow:0 6px 20px rgba(0,0,0,0.06);transition:transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;display:flex;flex-direction:column;opacity:0;animation:fadeInUp 0.45s ease forwards;}
@@ -111,7 +111,6 @@ const Press = () => {
 
       <section className="hero" id="home">
         <div className="hero-content">
-          <span className="tag">BEING SEVAK CHARITABLE TRUST</span>
           <h1>In The <span>Press</span></h1>
           <p>Discover the stories, milestones, and impact of Being Sevak Charitable Trust as featured in leading national and international media outlets.</p>
           <div className="hero-buttons">

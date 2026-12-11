@@ -28,7 +28,7 @@ const STYLES = `
   --mp-gold: #D4AF37;
   background: #ffffff;
   color: var(--mp-ink);
-  font-family: 'Open Sans', sans-serif;
+  font-family: 'Figtree', 'Open Sans', sans-serif;
   overflow-x: clip;
 }
 .mp-page p {
@@ -775,21 +775,21 @@ const STYLES = `
   .mp-tax-strip h1 { font-size: 23px; }
   .mp-hero-grid { padding-top: 32px; padding-bottom: 74px; gap: 28px; }
   .mp-hero-title { letter-spacing: -0.5px; margin-top: 14px; }
-  .mp-hero-text { font-size: 14.5px; line-height: 1.75; margin-bottom: 22px; }
-  .mp-action { padding: 13px 22px; font-size: 12.5px; }
+  .mp-hero-text { font-size: 15.5px; line-height: 1.7; margin-bottom: 22px; }
+  .mp-action { padding: 13px 22px; min-height: 48px; font-size: 13px; }
   .mp-trust { gap: 12px 16px; margin-top: 20px; }
-  .mp-trust li { font-size: 11.5px; }
+  .mp-trust li { font-size: 12px; }
   .mp-float { display: none; }
   .mp-stats { margin-top: -40px; }
   .mp-stats-card { border-radius: 16px; }
   .mp-stat { padding: 18px 8px; }
   .mp-stat strong { font-size: 20px; letter-spacing: -0.2px; }
-  .mp-stat span { font-size: 10.5px; line-height: 1.35; }
+  .mp-stat span { font-size: 11.5px; line-height: 1.35; }
   .mp-section { padding: 56px 0; }
   .mp-donate { padding-top: 50px; }
   .mp-section-head { margin-bottom: 28px; }
   .mp-h2 { letter-spacing: -0.4px; }
-  .mp-lead { font-size: 14px; line-height: 1.75; }
+  .mp-lead { font-size: 15px; line-height: 1.7; }
   .mp-about-media::before { inset: 14px -10px -12px 14px; }
   .mp-about-media img { border-radius: 18px; }
   .mp-about-badge { left: -6px; bottom: -12px; padding: 11px 15px; border-radius: 13px; }
@@ -812,7 +812,7 @@ const STYLES = `
 }
 @media (max-width: 380px) {
   .mp-stat strong { font-size: 18px; }
-  .mp-stat span { font-size: 9.5px; }
+  .mp-stat span { font-size: 11px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .mp-tax-strip::before { animation: none; }
@@ -1012,7 +1012,6 @@ export default function MissionPage({ data }) {
   const donateCfg = missions[data.key];
   const heroCfg = donateCfg && donateCfg.hero;
   const lines = data.hero.titleLines || (heroCfg && heroCfg.lines) || [];
-  const kicker = data.hero.kicker || (heroCfg && heroCfg.kicker) || '';
   const donateTo = data.cta.primaryTo || `/quick-donate?mission=${KEY_TO_SLUG[data.key] || data.key}`;
 
   return (
@@ -1026,7 +1025,6 @@ export default function MissionPage({ data }) {
       <section className="mp-hero">
         <div className="mp-shell mp-hero-grid">
           <div className="mp-hero-copy">
-            {kicker && <span className="mp-kicker">{kicker}</span>}
             <h2 className="mp-hero-title">
               <TitleLines lines={lines} />
             </h2>
@@ -1086,7 +1084,6 @@ export default function MissionPage({ data }) {
       <section className="mp-donate" id="donate">
         <div className="mp-shell">
           <div className="mp-donate-head">
-            <span className="mp-eyebrow">Support the mission</span>
             <h2 className="mp-h2">Make a difference today</h2>
             <p className="mp-lead">
               Every contribution is used on the ground and is eligible for 80G tax exemption.
@@ -1121,7 +1118,6 @@ export default function MissionPage({ data }) {
               )}
             </div>
             <div className="mp-about-copy">
-              <span className="mp-eyebrow">{data.about.eyebrow}</span>
               <h2 className="mp-h2">{data.about.title}</h2>
               <p className="mp-lead">{data.about.text}</p>
               <div className="mp-features">
@@ -1145,11 +1141,10 @@ export default function MissionPage({ data }) {
           <div className="mp-shell mp-story-grid">
             <div className="mp-story-gallery">
               {data.story.images.map((src, i) => (
-                <img key={i} src={src} alt={`${data.story.title} — photo ${i + 1}`} loading="lazy" />
+                <img key={i} src={src} alt={`${data.story.title}, photo ${i + 1}`} loading="lazy" />
               ))}
             </div>
             <div className="mp-story-copy">
-              <span className="mp-eyebrow">{data.story.eyebrow}</span>
               <h2 className="mp-h2">{data.story.title}</h2>
               <p className="mp-lead">{data.story.text}</p>
               {data.story.points && data.story.points.length > 0 && (
@@ -1170,7 +1165,6 @@ export default function MissionPage({ data }) {
         <section className="mp-section mp-section--soft" id="initiatives">
           <div className="mp-shell">
             <div className="mp-section-head mp-section-head--center">
-              <span className="mp-eyebrow">{data.initiatives.eyebrow}</span>
               <h2 className="mp-h2">{data.initiatives.title}</h2>
               <p className="mp-lead">{data.initiatives.text}</p>
             </div>
@@ -1193,7 +1187,6 @@ export default function MissionPage({ data }) {
         <section className="mp-section mp-gallery" id="gallery">
           <div className="mp-shell">
             <div className="mp-section-head mp-section-head--center">
-              <span className="mp-eyebrow">{data.gallery.eyebrow}</span>
               <h2 className="mp-h2">{data.gallery.title}</h2>
               <p className="mp-lead">{data.gallery.text}</p>
             </div>
@@ -1217,7 +1210,6 @@ export default function MissionPage({ data }) {
         <div className="mp-shell">
           <div className="mp-cta">
             <div className="mp-cta-copy">
-              <span className="mp-cta-tag">{data.cta.tag}</span>
               <h2>{data.cta.title}</h2>
               <p>{data.cta.text}</p>
             </div>
@@ -1234,7 +1226,6 @@ export default function MissionPage({ data }) {
       <section className="mp-testimonials">
         <div className="mp-shell">
           <div className="mp-section-head mp-section-head--center">
-            <span className="mp-eyebrow">Our supporters</span>
             <h2 className="mp-h2">What our donors say</h2>
           </div>
           <div className="mp-quotes">

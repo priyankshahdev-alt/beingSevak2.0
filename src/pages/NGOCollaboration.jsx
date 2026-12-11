@@ -17,7 +17,6 @@ export default function NGOCollaboration() {
       <section className="gi-section">
         <div className="gi-wrap">
           <div className="gi-head gi-head--center">
-            <span className="gi-kicker">Why Collaborate</span>
             <h2>Creating sustainable impact, <span>together</span></h2>
             <p>In today's rapidly evolving world, no single organisation can solve complex social challenges alone. Partnerships let us go further.</p>
           </div>
@@ -49,7 +48,7 @@ export default function NGOCollaboration() {
               <span className="gi-icon gi-icon--violet"><i className="fas fa-bullseye" aria-hidden="true" /></span>
               <h3>Shared Mission</h3>
               <p>
-                Collaboration is more than just working together — it is a shared commitment towards common goals, social responsibility, and community empowerment.
+                Collaboration is more than just working together - it is a shared commitment towards common goals, social responsibility, and community empowerment.
               </p>
               <p>
                 When values align, every partner brings something the other cannot do alone.
@@ -73,7 +72,6 @@ export default function NGOCollaboration() {
       <section className="gi-section gi-section--soft gi-anchor" id="partners">
         <div className="gi-wrap">
           <div className="gi-head gi-head--center">
-            <span className="gi-kicker">Who We Partner With</span>
             <h2>A wider circle of <span>changemakers</span></h2>
             <p>If you work with communities and believe in collective responsibility, there is a place for you here.</p>
           </div>
@@ -99,7 +97,6 @@ export default function NGOCollaboration() {
           <div className="gi-cta">
             <div className="gi-cta__row">
               <div>
-                <span className="gi-eyebrow">Join Hands</span>
                 <h2 style={{ marginTop: '14px' }}>Let's build something that <span>lasts</span></h2>
                 <p>Tell us about your organisation and the communities you work with. We will find the right way to collaborate.</p>
                 <div className="gi-cta__actions">

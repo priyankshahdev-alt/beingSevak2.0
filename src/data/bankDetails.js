@@ -1,7 +1,7 @@
 export const BANK_DETAILS = {
   title: "Bank Details",
   subtitle: "You can make your donation directly to our bank accounts below.",
-  qrImage: "/images/Qrcode.jpeg",
+  qrImage: "/images/opt/Qrcode.webp",
   qrCaption: "Scan to Donate via UPI",
   upiId: "beingsevak@upi",
   cards: [
@@ -10,7 +10,7 @@ export const BANK_DETAILS = {
       title: "Donation QR Code",
       icon: "fa-qrcode",
       iconColor: "#00a3da",
-      qrImage: "/images/Qrcode.jpeg",
+      qrImage: "/images/opt/Qrcode.webp",
       caption: "Scan to Donate via UPI",
     },
     {

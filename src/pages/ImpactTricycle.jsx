@@ -22,7 +22,7 @@ export default function ImpactTricycle() {
           --text-dark: #1a1a2e;
           --text-mid: #4a5568;
         }
-        body { font-family: 'Open Sans', sans-serif; color: var(--text-dark); overflow-x: hidden; }
+        body { font-family: 'Figtree', 'Open Sans', sans-serif; color: var(--text-dark); overflow-x: clip; }
 
         .tricycle-lifecycle-section {
           background: #fff;
@@ -34,7 +34,7 @@ export default function ImpactTricycle() {
           margin: auto;
         }
         .tricycle-heading {
-          text-align: center;
+          text-align: left;
           max-width: 850px;
           margin: 0 auto 70px;
         }
@@ -157,7 +157,7 @@ export default function ImpactTricycle() {
           background: #fff;
         }
         .shital-gallery-heading {
-          text-align: center;
+          text-align: left;
           max-width: 800px;
           margin: 0 auto 50px;
         }
@@ -222,7 +222,6 @@ export default function ImpactTricycle() {
       <section className="tricycle-lifecycle-section">
         <div className="tricycle-container">
           <div className="tricycle-heading">
-            <span className="tricycle-tag">MOBILITY SUPPORT PROGRAM</span>
             <h2>Tricycle to Lifecycle</h2>
             <p>
               Empowering visually impaired and differently-abled individuals
@@ -289,7 +288,6 @@ export default function ImpactTricycle() {
 
       <section className="shital-gallery-section">
         <div className="shital-gallery-heading">
-          <span>PROJECT GALLERY</span>
           <h2>Moments of Impact</h2>
           <p>
             Explore glimpses of our initiatives, community outreach programs,

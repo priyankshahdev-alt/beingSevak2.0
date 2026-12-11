@@ -1,16 +1,16 @@
 import { useEffect, useState, useRef } from 'react';
 
 const bookletData = [
-  { year: '2016', img: '/BSCT Trust Document/booklet/2016.png', pdf: '/BSCT Trust Document/activity report/BSCT Activity Report 2016.pdf' },
-  { year: '2017', img: '/BSCT Trust Document/booklet/2017.png', pdf: '/BSCT Trust Document/activity report/Activity-Report-2017 UPDATED.pdf' },
-  { year: '2018', img: '/BSCT Trust Document/booklet/2018.png', pdf: '/BSCT Trust Document/activity report/Activity-Report-2018 UPDATED.pdf' },
-  { year: '2019', img: '/BSCT Trust Document/booklet/2019.png', pdf: '/BSCT Trust Document/activity report/April 2019 to March 2020.pdf' },
-  { year: '2020', img: '/BSCT Trust Document/booklet/2020.png', pdf: '/BSCT Trust Document/activity report/Being Sevak Activity Report  26-Apr-2020 to 28-Feb-21 (1).pdf' },
-  { year: '2021', img: '/BSCT Trust Document/booklet/2021.png', pdf: '/BSCT Trust Document/activity report/Activity Report 2021.pdf' },
-  { year: '2022', img: '/BSCT Trust Document/booklet/2022.png', pdf: '/BSCT Trust Document/activity report/Activity Report 2022.pdf' },
-  { year: '2023', img: '/BSCT Trust Document/booklet/2023.png', pdf: '/BSCT Trust Document/activity report/Activity Report 2023.pdf' },
-  { year: '2024', img: '/BSCT Trust Document/booklet/2024.png', pdf: '/BSCT Trust Document/activity report/Activity Report Jan 2024 To Dec 2024).pdf' },
-  { year: '2025', img: '/BSCT Trust Document/booklet/2025.png', pdf: '/BSCT Trust Document/activity report/2025.pdf' },
+  { year: '2016', img: '/BSCT Trust Document/booklet/opt/2016.webp', pdf: '/BSCT Trust Document/activity report/BSCT Activity Report 2016.pdf' },
+  { year: '2017', img: '/BSCT Trust Document/booklet/opt/2017.webp', pdf: '/BSCT Trust Document/activity report/Activity-Report-2017 UPDATED.pdf' },
+  { year: '2018', img: '/BSCT Trust Document/booklet/opt/2018.webp', pdf: '/BSCT Trust Document/activity report/Activity-Report-2018 UPDATED.pdf' },
+  { year: '2019', img: '/BSCT Trust Document/booklet/opt/2019.webp', pdf: '/BSCT Trust Document/activity report/April 2019 to March 2020.pdf' },
+  { year: '2020', img: '/BSCT Trust Document/booklet/opt/2020.webp', pdf: '/BSCT Trust Document/activity report/Being Sevak Activity Report  26-Apr-2020 to 28-Feb-21 (1).pdf' },
+  { year: '2021', img: '/BSCT Trust Document/booklet/opt/2021.webp', pdf: '/BSCT Trust Document/activity report/Activity Report 2021.pdf' },
+  { year: '2022', img: '/BSCT Trust Document/booklet/opt/2022.webp', pdf: '/BSCT Trust Document/activity report/Activity Report 2022.pdf' },
+  { year: '2023', img: '/BSCT Trust Document/booklet/opt/2023.webp', pdf: '/BSCT Trust Document/activity report/Activity Report 2023.pdf' },
+  { year: '2024', img: '/BSCT Trust Document/booklet/opt/2024.webp', pdf: '/BSCT Trust Document/activity report/Activity Report Jan 2024 To Dec 2024).pdf' },
+  { year: '2025', img: '/BSCT Trust Document/booklet/opt/2025.webp', pdf: '/BSCT Trust Document/activity report/2025.pdf' },
 ];
 
 const legalDocs = [
@@ -112,7 +112,7 @@ const TrustDocuments = () => {
       <style>{`
         *{margin:0;padding:0;box-sizing:border-box}
         :root{--navy:#03163E;--mid:#315371;--cyan:#00A2D9;--cyan-light:#33bce8;--green:#2eb85c;--gold:#D4AF37;--white:#ffffff;--light:#f4f7fb;--text:#333;--text-mid:#4a5568;--light-bg:#f4f7fb}
-        body{font-family:'Open Sans',sans-serif;background:#f6fbff;color:var(--text)}
+        body{font-family:'Figtree', 'Open Sans',sans-serif;background:#f6fbff;color:var(--text)}
         .tax-box{width:100%;height:70px;display:flex;justify-content:center;align-items:center;text-align:center;background:linear-gradient(to right,#009BD4 0%,#0285C3 25%,#046FB1 50%,#074D97 75%,#083D8B 100%);color:#fff;border-radius:0;margin:20px 0;padding:10px}
         .tax-box h1{font-family:'Montserrat',sans-serif;font-size:28px;font-weight:800;letter-spacing:2px;color:#fff;margin:0}
         .hero{min-height:auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;position:relative;overflow:hidden;padding:20px 6%}
@@ -217,7 +217,6 @@ const TrustDocuments = () => {
 
       <section className="hero" id="home">
         <div className="hero-content">
-          <span className="tag">BEING SEVAK CHARITABLE TRUST</span>
           <h1>Trust <span>Documents</span></h1>
           <p>View important legal certificates, registrations, compliance documents, and annual activity reports of Being Sevak Charitable Trust.</p>
           <div className="hero-buttons"><a href="#documents" className="donate-btn">View Documents</a></div>
@@ -226,7 +225,7 @@ const TrustDocuments = () => {
         <div className="hero-image">
           <div className="floating-card card1"><h3>18+</h3><p>Registered Documents</p></div>
           <div className="floating-card card2"><h3>80G</h3><p>Tax Exemption</p></div>
-          <img src="/images/trustdocumentspng.png" alt="Trust Documents" />
+          <img src="/images/opt/trustdocumentspng.webp" alt="Trust Documents" />
         </div>
       </section>
 
@@ -256,7 +255,7 @@ const TrustDocuments = () => {
             </div>
           </div>
 
-          <div className="doc-portal-title"><h2>Trust Documents &amp; Reports</h2><p>Transparency, Accountability &amp; Impact — Building Trust Through Every Action.</p></div>
+          <div className="doc-portal-title"><h2>Trust Documents &amp; Reports</h2><p>Transparency, Accountability &amp; Impact - Building Trust Through Every Action.</p></div>
           <div className="doc-tabs">
             <button className="doc-tab active" data-tab="legal-docs"><i className="fas fa-file-shield"></i> Trust Documents</button>
             <button className="doc-tab" data-tab="audit-reports"><i className="fas fa-clipboard-check"></i> BSCT Audit Reports</button>
@@ -316,17 +315,6 @@ const TrustDocuments = () => {
             <div className="value-card reveal"><div className="val-icon"><i className="fas fa-certificate"></i></div><h3>80G Certified</h3><p>Donors get 50% tax exemption under Section 80G of Income Tax Act.</p></div>
             <div className="value-card reveal"><div className="val-icon"><i className="fas fa-scale-balanced"></i></div><h3>Full Compliance</h3><p>All statutory compliances including 12A, PAN, and CSR certifications.</p></div>
             <div className="value-card reveal"><div className="val-icon"><i className="fas fa-calendar-check"></i></div><h3>Annual Reports</h3><p>Transparent activity reports published yearly since inception.</p></div>
-          </div>
-        </div>
-      </section>
-
-      <section className="testimonials-section">
-        <div className="testimonials-inner">
-          <div className="section-title"><span className="section-label">TESTIMONIALS</span><h2>Verified by Experts</h2><p>What professionals and auditors say about BSCT's compliance and documentation standards.</p></div>
-          <div className="testimonial-grid">
-            <div className="testimonial-card reveal"><div className="quote-icon"><i className="fas fa-quote-left"></i></div><p>Their documentation and compliance standards are impeccable. A model NGO in terms of transparency.</p><div><h4>CA Sunil Mehta</h4><span>Tax Consultant</span></div></div>
-            <div className="testimonial-card reveal"><div className="quote-icon"><i className="fas fa-quote-left"></i></div><p>Having audited their books for 5 years, I can vouch for their financial discipline and proper record-keeping.</p><div><h4>Ravi Agarwal</h4><span>Chartered Accountant</span></div></div>
-            <div className="testimonial-card reveal"><div className="quote-icon"><i className="fas fa-quote-left"></i></div><p>BSCT's compliance with all regulatory requirements makes them a trusted partner for donors and corporations alike.</p><div><h4>Neha Singh</h4><span>CSR Auditor</span></div></div>
           </div>
         </div>
       </section>

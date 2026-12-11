@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom';
 
 const AWARDS = [
   { name: 'IIIA Award', src: '/images/IIIA AWARD.jpg' },
-  { name: 'Rashtra Seva Samman', src: '/images/RO1.png' },
-  { name: 'Being Sevak Charitable Trust', src: '/images/RO2.png' },
+  { name: 'Rashtra Seva Samman', src: '/images/opt/RO1.webp' },
+  { name: 'Being Sevak Charitable Trust', src: '/images/opt/RO2.webp' },
   { name: 'Covid Warrior', src: '/images/COVID WARRIOR.jpg' },
   { name: 'Business Award 2023', src: '/images/BUSINESS AWARD 2023.jpg' },
   { name: 'Achievement Award', src: '/images/ACHIEVEMENT AWARD.jpg' },
@@ -21,9 +21,9 @@ const AWARDS = [
   { name: 'Borivali Blood Centre Award', src: '/images/BORIVALI BLOOD CENTRE  AWARD.jpg' },
   { name: 'Maratha Life Foundation Award', src: '/images/MARATHA LIFE FOUNDATION AWARD.jpg' },
   { name: 'Guru Bharat Bharti Award', src: '/images/GURU BHARAT BHARTI   AWARD.jpg' },
-  { name: 'Pride Awards', src: '/images/PRIDE AWARDS.png' },
-  { name: 'Social Worker and Trustee', src: '/images/SOCIAL WORKER AND TRUSTEE.png' },
-  { name: 'Tasveer Welfare Foundation', src: '/images/TASVEER WELFARE FOUNDATION.png' },
+  { name: 'Pride Awards', src: '/images/opt/PRIDE AWARDS.webp' },
+  { name: 'Social Worker and Trustee', src: '/images/opt/SOCIAL WORKER AND TRUSTEE.webp' },
+  { name: 'Tasveer Welfare Foundation', src: '/images/opt/TASVEER WELFARE FOUNDATION.webp' },
   { name: 'Bharat Business Award', src: '/images/BHARAT BUSINESS AWARD.jpeg' },
 ];
 
@@ -37,9 +37,9 @@ const LETTERS = [
   '/images/appre7.jpeg',
   '/images/appre8.jpeg',
   '/images/appre9.jpeg',
-  '/images/MO2.jpeg',
-  '/images/O1.jpeg',
-  '/images/appre11.jpg',
+  '/images/opt/MO2.webp',
+  '/images/opt/O1.webp',
+  '/images/opt/appre11.webp',
 ];
 
 const HONORS = [
@@ -135,7 +135,7 @@ const Awards = () => {
   return (
     <>
       <style>{`
-        .awd-page{--awd-navy:#03163e;--awd-cyan:#00a3da;--awd-gold:#d4af37;--awd-ink:#0f1c2e;--awd-muted:#5f7183;background:#fff;color:var(--awd-ink);font-family:'Open Sans',sans-serif;overflow-x:hidden}
+        .awd-page{--awd-navy:#03163e;--awd-cyan:#00a3da;--awd-gold:#d4af37;--awd-ink:#0f1c2e;--awd-muted:#5f7183;background:#fff;color:var(--awd-ink);font-family:'Figtree', 'Open Sans',sans-serif;overflow-x:hidden}
         .awd-page *,.awd-page *::before,.awd-page *::after{box-sizing:border-box}
         .awd-page h1,.awd-page h2,.awd-page h3,.awd-page p,.awd-page figure,.awd-page blockquote{margin:0}
         .awd-page p{text-align:left}
@@ -143,7 +143,7 @@ const Awards = () => {
 
         /* ---------- TOP STRIP ---------- */
         .awd-strip{display:flex;align-items:center;justify-content:center;min-height:64px;margin-top:20px;padding:16px 20px;text-align:center;background:linear-gradient(90deg,#009bd4 0%,#0285c3 25%,#046fb1 50%,#074d97 75%,#083d8b 100%)}
-        .awd-strip span{font-family:'Montserrat',sans-serif;font-size:20px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+        .awd-strip span{font-family:'Montserrat',sans-serif;font-size:18px;font-weight:700;letter-spacing:.02em;text-transform:none;color:#fff}
 
         /* ---------- HERO ---------- */
         .awd-hero{position:relative;overflow:hidden;padding:clamp(60px,7.5vw,98px) 20px;color:#03163e;background:#ffffff;border-bottom:1px solid #eef4f8}
@@ -172,7 +172,7 @@ const Awards = () => {
         /* ---------- SECTION HEADS ---------- */
         .awd-section-head{max-width:720px;margin:0 auto clamp(30px,4vw,46px);text-align:center}
         .awd-section-head h2{margin:14px 0 12px;font-family:'Montserrat',sans-serif;font-size:clamp(28px,3.6vw,42px);font-weight:800;letter-spacing:-.02em;line-height:1.12;color:#03163e}
-        .awd-section-head h2 span{color:#00a3da;background-image:linear-gradient(transparent 68%,rgba(212,175,55,.38) 68%);background-repeat:no-repeat;padding:0 2px}
+        .awd-section-head h2 span{color:#00a3da}
         .awd-section-head p{max-width:560px;margin:0 auto;font-size:15px;line-height:1.75;text-align:center;color:#5f7183}
 
         /* ---------- AWARDS ---------- */
@@ -260,7 +260,7 @@ const Awards = () => {
         }
         @media (max-width:760px){
           .awd-strip{min-height:54px;margin-top:14px;padding:13px 16px}
-          .awd-strip span{font-size:15px;letter-spacing:.1em}
+          .awd-strip span{font-size:16px;letter-spacing:.02em}
           .awd-grid,.awd-letter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
           .awd-honor-grid{grid-template-columns:1fr}
           .awd-card-body span{font-size:11.5px}
@@ -272,6 +272,14 @@ const Awards = () => {
           .awd-float strong{font-size:19px}
           .awd-cta-inner{align-items:flex-start;flex-direction:column}
         }
+        @media (max-width:767px){
+          .awd-strip{background:#046fb1}
+          .awd-btn{background:#00a3da}
+          .awd-awards,.awd-honors{background:#f6fafc}
+          .awd-honor::before{background:#00a3da}
+          .awd-cta-inner{background:#062c52}
+          .awd-hero-media img{aspect-ratio:4 / 3;object-fit:contain;background:#f4fafd}
+        }
       `}</style>
 
       <div className="awd-page">
@@ -282,10 +290,6 @@ const Awards = () => {
         <section className="awd-hero">
           <div className="awd-hero-inner">
             <div className="awd-hero-copy">
-              <span className="awd-eyebrow awd-eyebrow-light">
-                <span className="awd-dot" aria-hidden="true" />
-                Recognition &amp; Honour
-              </span>
               <h1>
                 Awards &amp; <span>Achievements</span>
               </h1>
@@ -323,10 +327,6 @@ const Awards = () => {
 
         <section className="awd-awards" id="achievements" aria-labelledby="awd-awards-title">
           <div className="awd-section-head awd-reveal">
-            <span className="awd-eyebrow">
-              <span className="awd-dot" aria-hidden="true" />
-              Our Achievements
-            </span>
             <h2 id="awd-awards-title">
               Honours that <span>inspire us</span>
             </h2>
@@ -359,10 +359,6 @@ const Awards = () => {
 
         <section className="awd-letters" aria-labelledby="awd-letters-title">
           <div className="awd-section-head awd-reveal">
-            <span className="awd-eyebrow">
-              <span className="awd-dot" aria-hidden="true" />
-              In Their Words
-            </span>
             <h2 id="awd-letters-title">
               Appreciation <span>Letters</span>
             </h2>
@@ -400,10 +396,6 @@ const Awards = () => {
 
         <section className="awd-honors" aria-labelledby="awd-honors-title">
           <div className="awd-section-head awd-reveal">
-            <span className="awd-eyebrow">
-              <span className="awd-dot" aria-hidden="true" />
-              Our Honours
-            </span>
             <h2 id="awd-honors-title">
               Recognition that <span>matters</span>
             </h2>
@@ -424,10 +416,6 @@ const Awards = () => {
 
         <section className="awd-quotes" aria-labelledby="awd-quotes-title">
           <div className="awd-section-head awd-reveal">
-            <span className="awd-eyebrow">
-              <span className="awd-dot" aria-hidden="true" />
-              Testimonials
-            </span>
             <h2 id="awd-quotes-title">
               Recognised by <span>leaders</span>
             </h2>

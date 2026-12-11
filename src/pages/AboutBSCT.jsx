@@ -31,7 +31,7 @@ const AboutBSCT = () => {
           --text-mid: #4a5568;
         }
 
-        .about-page { font-family: 'Open Sans', sans-serif; color: var(--text-dark); scroll-behavior: smooth; }
+        .about-page { font-family: 'Figtree', 'Open Sans', sans-serif; color: var(--text-dark); scroll-behavior: smooth; }
 
         .about-page .tax-box {
           width: 100%; height: 70px; display: flex; justify-content: center; align-items: center;
@@ -228,12 +228,13 @@ const AboutBSCT = () => {
           .about-page .tax-box { margin: 0; }
           .about-page .hero {
             grid-template-columns: 1fr; min-height: auto; padding: 60px 5% 40px;
-            gap: 40px; text-align: center; align-items: center !important;
+            gap: 40px; text-align: left; align-items: center !important;
           }
-          .about-page .hero-content { padding-left: 0; margin: 0; text-align: center; }
+          .about-page .hero-content { padding-left: 0; margin: 0; text-align: left; }
           .about-page .hero h1 { font-size: 42px; }
           .about-page .hero p { font-size: 16px; }
-          .about-page .hero-buttons { justify-content: center; }
+          .about-page .hero-buttons { justify-content: flex-start; }
+          .about-page .hero-buttons .donate-btn { margin-left: 0; margin-right: 0; width: auto; }
           .about-page .hero-image img { max-width: 90%; }
           .about-page .floating-card.card1 { left: 5%; }
           .about-page .floating-card.card2 { right: 5%; }
@@ -249,8 +250,8 @@ const AboutBSCT = () => {
 
         @media(max-width: 550px) {
           .about-page .hero { padding: 30px 5%; gap: 20px; }
-          .about-page .hero h1 { font-size: 28px; }
-          .about-page .hero p { font-size: 13px; }
+          .about-page .hero h1 { font-size: 30px; }
+          .about-page .hero p { font-size: 15px; line-height: 1.7; }
           .about-page .hero-image img { max-width: 100%; border-radius: 16px; }
           .about-page .floating-card { padding: 6px 10px; border-radius: 12px; }
           .about-page .floating-card h3 { font-size: 14px; }
@@ -262,13 +263,13 @@ const AboutBSCT = () => {
           .about-page .value-card { padding: 20px 16px; border-radius: 18px; }
           .about-page .value-card .val-icon { font-size: 1.6rem; margin-bottom: 10px; }
           .about-page .value-card h3 { font-size: 1rem; }
-          .about-page .value-card p { font-size: 0.8rem; }
+          .about-page .value-card p { font-size: 0.875rem; }
           .about-page .stats-section { padding: 28px 12px; }
           .about-page .stats-grid { gap: 16px; }
           .about-page .stat-item { gap: 6px; min-width: 100px; }
           .about-page .stat-icon { width: 48px; height: 48px; font-size: 1.2rem; }
           .about-page .stat-num { font-size: 1.35rem; }
-          .about-page .stat-label { font-size: 0.72rem; }
+          .about-page .stat-label { font-size: 0.78rem; }
         }
 
         @media (max-width: 768px) {
@@ -286,7 +287,6 @@ const AboutBSCT = () => {
         {/* HERO SECTION */}
         <section className="hero" id="home">
           <div className="hero-content">
-            <span className="tag">BEING SEVAK CHARITABLE TRUST</span>
             <h1>
               Serving Society <br />
               With <span>Compassion & Dignity</span>
@@ -311,7 +311,7 @@ const AboutBSCT = () => {
               <h3>7</h3>
               <p>Active Missions</p>
             </div>
-            <img src="/images/aboutus1.jpeg" alt="BSCT" />
+            <img src="/images/opt/aboutus1.webp" alt="BSCT" />
           </div>
 
           <div className="blur blur1"></div>
@@ -321,7 +321,7 @@ const AboutBSCT = () => {
         {/* ABOUT US 2-COL GRID */}
         <section className="about-grid-wrap reveal" id="about">
           <div className="about-image-col">
-            <img src="/images/aboutus2.jpeg" alt="BSCT Community Work" loading="lazy" />
+            <img src="/images/opt/aboutus2.webp" alt="BSCT Community Work" loading="lazy" />
           </div>
           <div className="about-content-col">
             <h2 className="section-label section-label-custom">ABOUT US</h2>

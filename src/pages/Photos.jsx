@@ -2,21 +2,21 @@ import { Link } from 'react-router-dom';
 import { useEffect, useState, useCallback } from 'react';
 
 const galleryItems = [
-  { category: 'campaigns', img: '/images/annapurna 2.png', title: 'Mission Annapurna', desc: 'Food distribution drive reaching thousands of families', wide: true },
-  { category: 'education', img: '/images/KIT.png', title: 'Mission Vidhya', desc: 'Education kits distributed to underprivileged children' },
-  { category: 'community', img: '/images/Aurat 2.png', title: 'Mission Aurat', desc: 'Sanitary pad & hygiene kit distribution drives' },
-  { category: 'community', img: '/images/Aatmnirbhar 1.png', title: 'Mission Atma Nirbhar', desc: 'Employment & self-reliance support programs' },
-  { category: 'health', img: '/images/Dialysis Centre.png', title: 'Dialysis Centre', desc: 'Affordable medical & dialysis support for all' },
-  { category: 'campaigns', img: '/images/BEACH.png', title: 'Mission Beach Sevak', desc: 'Beach cleaning & environmental awareness drives' },
-  { category: 'community', img: '/images/Animal.png', title: 'Mission Bezubaan', desc: 'Animal care & feeding initiative for strays' },
-  { category: 'health', img: '/images/eye.jpg', title: 'Sevak Eye Health Programme', desc: 'Free eye screenings & cataract surgeries' },
-  { category: 'education', img: '/images/vidhya 1.png', title: 'Digital Education', desc: 'Digital education centers bridging the gap' },
-  { category: 'campaigns', img: '/images/tree plantion 2.png', title: 'Sevak Eco Initiative', desc: 'Plantation drives & eco-awareness campaigns', wide: true },
+  { category: 'campaigns', img: '/images/opt/annapurna 2.webp', title: 'Mission Annapurna', desc: 'Food distribution drive reaching thousands of families', wide: true },
+  { category: 'education', img: '/images/opt/KIT.webp', title: 'Mission Vidhya', desc: 'Education kits distributed to underprivileged children' },
+  { category: 'community', img: '/images/opt/Aurat 2.webp', title: 'Mission Aurat', desc: 'Sanitary pad & hygiene kit distribution drives' },
+  { category: 'community', img: '/images/opt/Aatmnirbhar 1.webp', title: 'Mission Atma Nirbhar', desc: 'Employment & self-reliance support programs' },
+  { category: 'health', img: '/images/opt/Dialysis Centre.webp', title: 'Dialysis Centre', desc: 'Affordable medical & dialysis support for all' },
+  { category: 'campaigns', img: '/images/opt/BEACH.webp', title: 'Mission Beach Sevak', desc: 'Beach cleaning & environmental awareness drives' },
+  { category: 'community', img: '/images/opt/Animal.webp', title: 'Mission Bezubaan', desc: 'Animal care & feeding initiative for strays' },
+  { category: 'health', img: '/images/opt/eye.webp', title: 'Sevak Eye Health Programme', desc: 'Free eye screenings & cataract surgeries' },
+  { category: 'education', img: '/images/opt/vidhya 1.webp', title: 'Digital Education', desc: 'Digital education centers bridging the gap' },
+  { category: 'campaigns', img: '/images/opt/tree plantion 2.webp', title: 'Sevak Eco Initiative', desc: 'Plantation drives & eco-awareness campaigns', wide: true },
   { category: 'events', img: 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=600&auto=format&fit=crop', title: 'Community Outreach', desc: 'Engaging with local communities across regions' },
   { category: 'events', img: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=600&auto=format&fit=crop', title: 'Awareness Drive', desc: 'Spreading awareness in rural communities' },
   { category: 'campaigns', img: '/images/KIT 1.png', title: 'Stationery Distribution', desc: 'School supplies for underprivileged students' },
-  { category: 'health', img: '/images/h2.png', title: 'Project H2O', desc: 'School renovation & hygiene facility projects' },
-  { category: 'community', img: '/images/babycare.png', title: 'Baby Care Center', desc: 'Infant nutrition & care programs' },
+  { category: 'health', img: '/images/h2.jpeg', title: 'Project H2O', desc: 'School renovation & hygiene facility projects' },
+  { category: 'community', img: '/images/opt/BabyCare.webp', title: 'Baby Care Center', desc: 'Infant nutrition & care programs' },
 ];
 
 const moreItems = [
@@ -75,7 +75,7 @@ const Photos = () => {
       <style>{`
         *, *::before, *::after{box-sizing:border-box;margin:0;padding:0;}
         :root{--navy:#03163E;--mid:#315371;--cyan:#00A2D9;--cyan-light:#33bce8;--green:#2eb85c;--white:#ffffff;--light-bg:#f4f7fb;--text-dark:#1a1a2e;--text-mid:#4a5568;--gold:#D4AF37;}
-        body{font-family:'Open Sans',sans-serif;color:var(--text-dark);background:var(--light-bg);}
+        body{font-family:'Figtree', 'Open Sans',sans-serif;color:var(--text-dark);background:var(--light-bg);}
         .page-hero{background:linear-gradient(rgba(3,22,62,0.75), rgba(3,22,62,0.75)), url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1600&q=80') center/cover no-repeat;padding:85px 24px;text-align:center;color:white;}
         .page-hero h1{font-family:'Montserrat',sans-serif;font-weight:900;font-size:2.8rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;}
         .page-hero h1 span{color:var(--cyan-light);}
@@ -169,9 +169,9 @@ const Photos = () => {
         <button className="lightbox-close" onClick={closeLightbox}><i className="fas fa-times"></i></button>
         <button className="lightbox-nav prev" onClick={() => navigateLightbox(-1)}><i className="fas fa-chevron-left"></i></button>
         <button className="lightbox-nav next" onClick={() => navigateLightbox(1)}><i className="fas fa-chevron-right"></i></button>
-        <img className="lightbox-img" src={visibleItems[lightboxIndex]?.img} alt="" />
+        <img className="lightbox-img" src={visibleItems[lightboxIndex]?.img || undefined} alt="" />
         <div className="lightbox-caption">
-          {visibleItems[lightboxIndex]?.title} {visibleItems[lightboxIndex]?.desc ? `— ${visibleItems[lightboxIndex]?.desc}` : ''}
+          {visibleItems[lightboxIndex]?.title} {visibleItems[lightboxIndex]?.desc ? `,  ${visibleItems[lightboxIndex]?.desc}` : ''}
         </div>
       </div>
     </>

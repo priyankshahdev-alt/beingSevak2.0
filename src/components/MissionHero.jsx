@@ -25,7 +25,7 @@ function renderBold(text) {
 export default function MissionHero({ mission }) {
   const cfg = missions[mission];
   if (!cfg || !cfg.hero) return null;
-  const { kicker, lines, paragraph } = cfg.hero;
+  const { lines, paragraph } = cfg.hero;
 
   return (
     <>
@@ -90,7 +90,6 @@ export default function MissionHero({ mission }) {
       `}</style>
 
       <section className="mission-hero-text">
-        {kicker && <span className="mission-hero-kicker">{kicker}</span>}
         <h2 className="mission-hero-title">
           {lines.map((line, li) => (
             <span key={li}>

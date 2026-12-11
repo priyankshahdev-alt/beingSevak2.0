@@ -74,10 +74,39 @@ function ScrollToTop() {
   return null;
 }
 
+function JustifyDescriptions() {
+  const { pathname, key } = useLocation();
+
+  useLayoutEffect(() => {
+    const apply = () => {
+      document.querySelectorAll('p').forEach((p) => {
+        p.classList.remove('is-long-description');
+        if (
+          p.closest(
+            '.footer, .navbar, .mobile-menu, .testimonial-card, .cause-card, .about-box, .value-card, .floating-card, .project-card, .activity-card, .gi-card, .mp-feature, .mp-card, .awd-card, .awd-honor, .awd-quote, .mgt-card, .press-card, .news-card, .card, .basket-panel, .month-modal, .impact-ticker, form'
+          )
+        ) {
+          return;
+        }
+        if (p.textContent.trim().length >= 100) {
+          p.classList.add('is-long-description');
+        }
+      });
+    };
+
+    apply();
+    const timer = setTimeout(apply, 250);
+    return () => clearTimeout(timer);
+  }, [pathname, key]);
+
+  return null;
+}
+
 function App() {
   return (
     <Router>
       <ScrollToTop />
+      <JustifyDescriptions />
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />

@@ -29,7 +29,7 @@ const VALUES = [
     icon: 'fa-chart-line',
     color: 'violet',
     title: 'Measurable change',
-    desc: 'Programmes designed for long-term, measurable impact — not one-off moments of giving.',
+    desc: 'Programmes designed for long-term, measurable impact, not one-off moments of giving.',
   },
   {
     icon: 'fa-shield-halved',
@@ -66,13 +66,12 @@ const CSR = () => {
         <div className="gi-wrap">
           <div className="gi-csr-intro">
             <div className="gi-head">
-              <span className="gi-kicker">Together for Good</span>
               <h2>When corporates and NGOs <span>join hands</span></h2>
               <p>
                 The partnership between corporates and non-government organisations creates a powerful and sustainable impact. While corporates contribute valuable resources, expertise, and CSR support, NGOs bring deep grassroots understanding, community reach, and effective implementation capabilities.
               </p>
               <p style={{ marginTop: '14px' }}>
-                Being Sevak Charitable Trust has been actively working across healthcare, education, women empowerment, skill development, disability inclusion, livelihood generation, and community welfare — serving underprivileged and specially-abled individuals with compassion and commitment.
+                Being Sevak Charitable Trust has been actively working across healthcare, education, women empowerment, skill development, disability inclusion, livelihood generation, and community welfare - serving underprivileged and specially-abled individuals with compassion and commitment.
               </p>
               <a href="#initiatives" className="gi-link-arrow" style={{ marginTop: '22px' }}>
                 See where your CSR can go <i className="fas fa-arrow-right" aria-hidden="true" />
@@ -105,7 +104,6 @@ const CSR = () => {
       <section className="gi-section gi-section--soft gi-anchor" id="initiatives">
         <div className="gi-wrap">
           <div className="gi-head gi-head--center">
-            <span className="gi-kicker">What We Focus On</span>
             <h2>Our <span>initiatives</span></h2>
             <p>These programmes strengthen our role as a trusted NGO in India for CSR projects.</p>
           </div>
@@ -127,7 +125,6 @@ const CSR = () => {
       <section className="gi-section">
         <div className="gi-wrap">
           <div className="gi-head gi-head--center">
-            <span className="gi-kicker">How We Work</span>
             <h2>From conversation to <span>community impact</span></h2>
             <p>A simple, accountable partnership model that keeps you informed at every stage.</p>
           </div>
@@ -150,7 +147,6 @@ const CSR = () => {
           <div className="gi-cta">
             <div className="gi-cta__row">
               <div>
-                <span className="gi-eyebrow">Let's Build Together</span>
                 <h2 style={{ marginTop: '14px' }}>Partner with <span>Being Sevak</span></h2>
                 <p>We welcome corporates, institutions, and partners to collaborate with us in building an inclusive, empowered, and better society for all.</p>
                 <div className="gi-cta__actions">
