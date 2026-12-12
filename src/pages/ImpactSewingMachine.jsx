@@ -13,11 +13,11 @@ export default function ImpactSewingMachine() {
       --green: #2eb85c; --gold: #D4AF37; --white: #ffffff; --light-bg: #f4f7fb;
       --text-dark: #1a1a2e; --text-mid: #4a5568;
     }
-    body { font-family: 'Open Sans', sans-serif; color: var(--text-dark); overflow-x: hidden; }
+    body { font-family: 'Figtree', 'Open Sans', sans-serif; color: var(--text-dark); overflow-x: clip; }
 
     .sewing-success-section { background: #fff; padding: 100px 8%; overflow: hidden; }
     .sewing-container { max-width: 1300px; margin: auto; }
-    .sewing-heading { text-align: center; max-width: 850px; margin: auto; margin-bottom: 70px; }
+    .sewing-heading { text-align: left; max-width: 850px; margin: auto; margin-bottom: 70px; }
     .sewing-tag { display: inline-block; padding: 10px 25px; background: rgba(0,163,218,.12); color: #00a3da; border-radius: 50px; font-size: 13px; font-weight: 700; letter-spacing: 1px; margin-bottom: 20px; }
     .sewing-heading h2 { font-size: 52px; color: #111; margin-bottom: 20px; }
     .sewing-heading p { color: #666; line-height: 1.9; font-size: 17px; }
@@ -50,7 +50,7 @@ export default function ImpactSewingMachine() {
     }
 
     .shital-gallery-section { padding: 90px 8%; background: #fff; }
-    .shital-gallery-heading { text-align: center; max-width: 800px; margin: 0 auto 50px; }
+    .shital-gallery-heading { text-align: left; max-width: 800px; margin: 0 auto 50px; }
     .shital-gallery-heading span { display: inline-block; padding: 10px 24px; background: rgba(0,163,218,.12); color: #00a3da; border-radius: 50px; font-size: 13px; font-weight: 700; letter-spacing: 1px; margin-bottom: 18px; }
     .shital-gallery-heading h2 { font-size: 48px; color: #111; margin-bottom: 15px; }
     .shital-gallery-heading p { color: #666; font-size: 17px; line-height: 1.8; }
@@ -70,10 +70,9 @@ export default function ImpactSewingMachine() {
       <section className="sewing-success-section">
         <div className="sewing-container">
           <div className="sewing-heading">
-            <span className="sewing-tag">WOMEN EMPOWERMENT PROGRAM</span>
             <h2>Sewing Machine </h2>
             <p>
-              A sewing machine is more than a tool — it is a pathway to
+              A sewing machine is more than a tool - it is a pathway to
               dignity, financial independence, and a brighter future.
               Through this initiative, Being Sevak Charitable Trust provides
               sewing machines to visually impaired and economically challenged
@@ -139,7 +138,6 @@ export default function ImpactSewingMachine() {
 
       <section className="shital-gallery-section">
         <div className="shital-gallery-heading">
-          <span>PROJECT GALLERY</span>
           <h2>Moments of Impact</h2>
           <p>Explore glimpses of our initiatives, community outreach programs, and the positive impact created through collective efforts.</p>
         </div>

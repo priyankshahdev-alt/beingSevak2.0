@@ -350,7 +350,7 @@ window.BSCT_IMAGES = {
   },
   missionatmanirbhar: {
     gallery: {
-      2a1: "/images/2a1.jpeg",
+      "2a1": "/images/2a1.jpeg",
       at1: "/images/at1.jpg",
       at3: "/images/at3.jpeg",
       at5: "/images/at5.jpg",

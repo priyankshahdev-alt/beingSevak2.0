@@ -4,14 +4,14 @@ import { useEffect, useState, useCallback } from 'react';
 const newspaperDataInit = [
   { url: "/images/newspaperpress/1.jpg", label: "Mumbai Edition", year: 2023 },
   { url: "/images/newspaperpress/2.jpg", label: "National Daily", year: 2023 },
-  { url: "/images/newspaperpress/3.jpg", label: "City Times", year: 2023 },
-  { url: "/images/newspaperpress/4.jpg", label: "The Chronicle", year: 2023 },
+  { url: "/images/opt/newspaperpress/3.webp", label: "City Times", year: 2023 },
+  { url: "/images/opt/newspaperpress/4.webp", label: "The Chronicle", year: 2023 },
   { url: "/images/newspaperpress/5.jpg", label: "Morning Herald", year: 2023 },
-  { url: "/images/newspaperpress/6.jpg", label: "Press Gazette", year: 2023 },
+  { url: "/images/opt/newspaperpress/6.webp", label: "Press Gazette", year: 2023 },
   { url: "/images/newspaperpress/7.jpg", label: "Community Voice", year: 2023 },
-  { url: "/images/newspaperpress/8.jpg", label: "Daily Post", year: 2023 },
-  { url: "/images/newspaperpress/9.jpg", label: "Metro News", year: 2023 },
-  { url: "/images/newspaperpress/10.jpg", label: "Regional Times", year: 2023 },
+  { url: "/images/opt/newspaperpress/8.webp", label: "Daily Post", year: 2023 },
+  { url: "/images/opt/newspaperpress/9.webp", label: "Metro News", year: 2023 },
+  { url: "/images/opt/newspaperpress/10.webp", label: "Regional Times", year: 2023 },
   { url: "/images/newspaperpress/11.jpg", label: "The Guardian Post", year: 2023 },
   { url: "/images/newspaperpress/12.jpg", label: "Front Page", year: 2023 }
 ];
@@ -68,7 +68,7 @@ const Newspaper = () => {
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         h1, h2, h3, h4, .tag, .section-title { text-align: left; text-justify: auto; hyphens: manual; -webkit-hyphens: manual; word-spacing: normal; }
         :root{--navy:#03163E;--mid:#315371;--cyan:#00A2D9;--cyan-light:#33bce8;--green:#2eb85c;--white:#ffffff;--light-bg:#f4f7fb;--text-dark:#1a1a2e;--text-mid:#4a5568;--gold:#D4AF37;}
-        body{font-family:'Open Sans',sans-serif;color:var(--text-dark);background:#fff;}
+        body{font-family:'Figtree', 'Open Sans',sans-serif;color:var(--text-dark);background:#fff;}
         .tax-box{width:100%;height:70px;display:flex;justify-content:center;align-items:center;text-align:center;background:linear-gradient(to right, #009BD4 0%, #0285C3 25%, #046FB1 50%, #074D97 75%, #083D8B 100%);color:#fff;border-radius:0px;margin:20px 0;padding:10px;}
         .tax-box h1{font-family:'Montserrat',sans-serif;font-size:28px;font-weight:800;letter-spacing:2px;color:#fff;margin:0;}
         .hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0px;position:relative;overflow:hidden;padding:10px 8%;}
@@ -156,7 +156,6 @@ const Newspaper = () => {
 
       <section className="hero" id="home">
         <div className="hero-content">
-          <span className="tag">BEING SEVAK CHARITABLE TRUST</span>
           <h1>As Featured In <span>Newspapers</span></h1>
           <p>Browse through scanned clippings of newspaper articles featuring Being Sevak Charitable Trust's initiatives, achievements, and community impact across India.</p>
           <div className="hero-buttons">
@@ -164,7 +163,7 @@ const Newspaper = () => {
           </div>
         </div>
         <div className="hero-image">
-          <img src="/images/newapperhero.jpeg" alt="Newspaper" />
+          <img src="/images/opt/newapperhero.webp" alt="Newspaper" />
         </div>
         <div className="blur blur1"></div>
         <div className="blur blur2"></div>
@@ -204,7 +203,7 @@ const Newspaper = () => {
             <p>Each newspaper clipping tells a story of compassion, dedication, and the collective effort to build a better tomorrow. Click on any image to explore the full article.</p>
           </div>
           <div className="news-featured-image" onClick={() => openLightbox(0)}>
-            <img src={newspaperData[featuredIndex]?.url} alt="Featured newspaper" />
+            <img src={newspaperData[featuredIndex]?.url || undefined} alt="Featured newspaper" />
             <div className="play-overlay">
               <span>{newspaperData[featuredIndex]?.label}</span>
               <i className="fas fa-expand-alt"></i>
@@ -234,7 +233,7 @@ const Newspaper = () => {
       <div className={`lightbox${lightboxOpen ? ' open' : ''}`} onClick={(e) => { if (e.target === e.currentTarget) closeLightbox(); }}>
         <button className="lightbox-close" onClick={closeLightbox}><i className="fas fa-times"></i></button>
         <button className="lightbox-prev" onClick={() => navigateLightbox(-1)}><i className="fas fa-chevron-left"></i></button>
-        <img className="lightbox-img" src={newspaperData[currentIndex]?.url} alt="newspaper scan" />
+        <img className="lightbox-img" src={newspaperData[currentIndex]?.url || undefined} alt="newspaper scan" />
         <button className="lightbox-next" onClick={() => navigateLightbox(1)}><i className="fas fa-chevron-right"></i></button>
         <div className="lightbox-counter">{currentIndex + 1} / {newspaperData.length}</div>
       </div>

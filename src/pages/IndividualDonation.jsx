@@ -6,11 +6,11 @@ import '../styles/getInvolved.css';
 const UNIT_PRICE = { annapurna: 500, vidhya: 400, aurat: 300, atma: 600, bezubaan: 200 };
 
 const missions = [
-  { key: 'annapurna', icon: '\u{1F33E}', tag: 'Nutrition', name: 'Mission Annapurna', desc: 'Dry ration kits & mid-day meals for visually impaired & underprivileged individuals.' },
-  { key: 'vidhya', icon: '\u{1F4DA}', tag: 'Education', name: 'Mission Vidhya', desc: 'Free digital education, writing pads & stationery kits for children who need them.' },
-  { key: 'aurat', icon: '\u{1F469}', tag: 'Dignity', name: 'Mission Aurat', desc: 'Sanitary pad & hygiene kit distribution for underprivileged women.' },
-  { key: 'atma', icon: '\u{1F4AA}', tag: 'Livelihood', name: 'Mission Atma Nirbhar', desc: 'Rozgaar booths, wheelchairs, tricycles, sewing machines & flour mills for self-reliance.' },
-  { key: 'bezubaan', icon: '\u{1F43E}', tag: 'Compassion', name: 'Mission Bezubaan', desc: 'Animal feeding centres with biscuits, milk & pedigrees for stray animals.' },
+  { key: 'annapurna', icon: 'fa-wheat-awn', tag: 'Nutrition', name: 'Mission Annapurna', desc: 'Dry ration kits & mid-day meals for visually impaired & underprivileged individuals.' },
+  { key: 'vidhya', icon: 'fa-book-open', tag: 'Education', name: 'Mission Vidhya', desc: 'Free digital education, writing pads & stationery kits for children who need them.' },
+  { key: 'aurat', icon: 'fa-hand-holding-heart', tag: 'Dignity', name: 'Mission Aurat', desc: 'Sanitary pad & hygiene kit distribution for underprivileged women.' },
+  { key: 'atma', icon: 'fa-briefcase', tag: 'Livelihood', name: 'Mission Atma Nirbhar', desc: 'Rozgaar booths, wheelchairs, tricycles, sewing machines & flour mills for self-reliance.' },
+  { key: 'bezubaan', icon: 'fa-paw', tag: 'Compassion', name: 'Mission Bezubaan', desc: 'Animal feeding centres with biscuits, milk & pedigrees for stray animals.' },
 ];
 
 const STEPS = [
@@ -22,7 +22,7 @@ const STEPS = [
   {
     icon: 'fa-basket-shopping',
     title: 'Build your basket',
-    desc: 'Adjust the quantity of each item. Your total updates instantly — no hidden charges.',
+    desc: 'Adjust the quantity of each item. Your total updates instantly - no hidden charges.',
   },
   {
     icon: 'fa-shield-heart',
@@ -33,7 +33,7 @@ const STEPS = [
 
 const TRUST = [
   { icon: 'fa-receipt', title: '80G tax benefit', desc: 'Your contribution may be eligible for tax exemption under Section 80G.' },
-  { icon: 'fa-lock', title: 'Secure payments', desc: 'All payments are processed securely through Razorpay — we never store card details.' },
+  { icon: 'fa-lock', title: 'Secure payments', desc: 'All payments are processed securely through Razorpay - we never store card details.' },
   { icon: 'fa-eye', title: 'Transparent giving', desc: 'Every mission has a defined unit cost, so you know exactly what your money supports.' },
 ];
 
@@ -177,7 +177,6 @@ export default function IndividualDonation() {
         <div className="gi-wrap">
           <div className="gi-section-top">
             <div className="gi-head">
-              <span className="gi-kicker">Choose Your Cause</span>
               <h2>Five missions. <span>One big heart.</span></h2>
               <p>Pick a mission and add it to your basket. You can give to more than one cause in a single checkout.</p>
             </div>
@@ -191,7 +190,9 @@ export default function IndividualDonation() {
               const qty = cartQty[mission.key];
               return (
                 <article className={`gi-mission${qty > 0 ? ' is-added' : ''}`} key={mission.key}>
-                  <div className="gi-mission__icon" aria-hidden="true">{mission.icon}</div>
+                  <div className="gi-mission__icon" aria-hidden="true">
+                  <i className={`fas ${mission.icon}`} />
+                </div>
                   <h3>{mission.name}</h3>
                   <p>{mission.desc}</p>
                   <div className="gi-mission__foot">
@@ -253,9 +254,8 @@ export default function IndividualDonation() {
       <section className="gi-section gi-section--soft gi-anchor" id="how">
         <div className="gi-wrap">
           <div className="gi-head gi-head--center">
-            <span className="gi-kicker">How It Works</span>
             <h2>Three steps to <span>real impact</span></h2>
-            <p>Simple, transparent, and secure — from the moment you choose a cause to the moment it reaches someone.</p>
+            <p>Simple, transparent, and secure - from the moment you choose a cause to the moment it reaches someone.</p>
           </div>
 
           <div className="gi-steps" style={{ marginTop: 'clamp(30px, 4vw, 44px)' }}>
@@ -288,7 +288,6 @@ export default function IndividualDonation() {
           <div className="gi-cta">
             <div className="gi-cta__row">
               <div>
-                <span className="gi-eyebrow">Other Ways to Give</span>
                 <h2 style={{ marginTop: '14px' }}>Every kind of kindness <span>counts</span></h2>
                 <p>Prefer a one-time gift without choosing a mission? Use Quick Donate, or reach out and our team will guide you.</p>
                 <div className="gi-cta__actions">

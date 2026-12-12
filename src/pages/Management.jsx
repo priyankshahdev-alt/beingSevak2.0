@@ -72,8 +72,7 @@ const Management = () => {
       /* ---------- HERO INTRO ---------- */
       const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
       intro
-        .from('.mgt-hero .mgt-eyebrow', { y: 20, autoAlpha: 0, duration: 0.6 })
-        .from('.mgt-hero h1', { y: 38, autoAlpha: 0, duration: 0.85 }, '-=0.35')
+        .from('.mgt-hero h1', { y: 38, autoAlpha: 0, duration: 0.85 })
         .from('.mgt-hero-desc', { y: 24, autoAlpha: 0, duration: 0.7 }, '-=0.5');
 
       /* Floating background orbs */
@@ -95,14 +94,6 @@ const Management = () => {
       });
 
       /* ---------- FOUNDER ---------- */
-      gsap.from('.mgt-founder-media', {
-        x: -52,
-        autoAlpha: 0,
-        duration: 0.9,
-        ease: 'power3.out',
-        clearProps: 'transform',
-        scrollTrigger: { trigger: '.mgt-founder', start: 'top 78%', once: true },
-      });
       gsap.from('.mgt-founder-content > *', {
         y: 26,
         autoAlpha: 0,
@@ -111,17 +102,6 @@ const Management = () => {
         ease: 'power3.out',
         scrollTrigger: { trigger: '.mgt-founder', start: 'top 78%', once: true },
       });
-      gsap.to('.mgt-founder-media img', {
-        yPercent: 5,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.mgt-founder',
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: true,
-        },
-      });
-
       /* Cards carry a CSS hover transition; pause it while GSAP moves them,
          then hand the element back to CSS so hover stays smooth. */
       const revealCards = (selector, vars) => {
@@ -198,7 +178,7 @@ const Management = () => {
   return (
     <>
       <style>{`
-        .mgt-page{background:#fff;color:#0f1c2e;font-family:'Open Sans',sans-serif;overflow-x:hidden}
+        .mgt-page{background:#fff;color:#0f1c2e;font-family:'Figtree', 'Open Sans',sans-serif;overflow-x:hidden}
         .mgt-page *,.mgt-page *::before,.mgt-page *::after{box-sizing:border-box}
         .mgt-page h1,.mgt-page h2,.mgt-page h3,.mgt-page p,.mgt-page blockquote,.mgt-page figure{margin:0}
         .mgt-page img{max-width:100%}
@@ -222,7 +202,7 @@ const Management = () => {
         /* ---------- HEADINGS ---------- */
         .mgt-section-head{max-width:720px;margin:0 auto clamp(34px,4vw,52px);padding:0 20px;text-align:center}
         .mgt-section-head h2{margin:16px 0 12px;font-family:'Montserrat',sans-serif;font-size:clamp(28px,3.6vw,42px);font-weight:800;letter-spacing:-.02em;line-height:1.12;color:#03163e}
-        .mgt-section-head h2 span{color:#00a3da;background-image:linear-gradient(transparent 68%,rgba(212,175,55,.38) 68%);background-repeat:no-repeat;padding:0 2px}
+        .mgt-section-head h2 span{color:#00a3da}
         .mgt-section-head p{max-width:560px;margin:0 auto;font-size:15.5px;line-height:1.75;text-align:center;color:#5f7183}
 
         /* ---------- FOUNDER ---------- */
@@ -329,10 +309,6 @@ const Management = () => {
           <span className="mgt-orb mgt-orb-a" aria-hidden="true" />
           <span className="mgt-orb mgt-orb-b" aria-hidden="true" />
           <div className="mgt-hero-inner">
-            <span className="mgt-eyebrow">
-              <span className="mgt-dot" aria-hidden="true" />
-              Leadership &amp; Governance
-            </span>
             <h1>
               Our <span>Management</span>
             </h1>
@@ -345,22 +321,7 @@ const Management = () => {
 
         <section className="mgt-founder" aria-labelledby="mgt-founder-name">
           <div className="mgt-founder-inner">
-            <figure className="mgt-founder-media">
-              <img src="/images/managesir.png" alt="Priyank Shah, Founder Chairman of Being Sevak Charitable Trust" />
-              <figcaption className="mgt-founder-badge">
-                <i className="fas fa-award" aria-hidden="true" />
-                <div>
-                  <strong>Founder Chairman</strong>
-                  <span>Being Sevak Charitable Trust</span>
-                </div>
-              </figcaption>
-            </figure>
-
             <div className="mgt-founder-content">
-              <span className="mgt-eyebrow">
-                <span className="mgt-dot" aria-hidden="true" />
-                A Message From Our Founder
-              </span>
               <h2 id="mgt-founder-name">Priyank Shah</h2>
               <p className="mgt-founder-role">Being Sevak Charitable Trust</p>
               <blockquote className="mgt-founder-quote">
@@ -389,10 +350,6 @@ const Management = () => {
         <section className="mgt-team" aria-labelledby="mgt-team-title">
           <div className="mgt-team-inner">
             <header className="mgt-section-head">
-              <span className="mgt-eyebrow">
-                <span className="mgt-dot" aria-hidden="true" />
-                Our People
-              </span>
               <h2 id="mgt-team-title">
                 Management <span>Team</span>
               </h2>
@@ -446,10 +403,6 @@ const Management = () => {
         <section className="mgt-values" aria-labelledby="mgt-values-title">
           <div className="mgt-values-inner">
             <header className="mgt-section-head">
-              <span className="mgt-eyebrow">
-                <span className="mgt-dot" aria-hidden="true" />
-                Our Leadership
-              </span>
               <h2 id="mgt-values-title">
                 Meet Our <span>Guiding Force</span>
               </h2>
@@ -472,10 +425,6 @@ const Management = () => {
         <section className="mgt-quotes" aria-labelledby="mgt-quotes-title">
           <div className="mgt-quotes-inner">
             <header className="mgt-section-head">
-              <span className="mgt-eyebrow">
-                <span className="mgt-dot" aria-hidden="true" />
-                Testimonials
-              </span>
               <h2 id="mgt-quotes-title">
                 What Partners <span>Say</span>
               </h2>

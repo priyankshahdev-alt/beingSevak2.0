@@ -230,7 +230,6 @@ export default function SevakSevaKendra() {
 
         <section className="hero-section">
           <div className="hero-left">
-            <span className="tag">Sevak Seva Kendra</span>
             <h1>Building A Better Community Through Care &amp; Development</h1>
             <p>
               Sevak Niwas Kendra by Being Sevak Charitable Trust provides education,
@@ -258,7 +257,7 @@ export default function SevakSevaKendra() {
 
         <section className="about-section" id="about">
           <div className="about-image">
-            <img src="/images/p12.jpg" alt="Library" />
+            <img src="/images/opt/p12.webp" alt="Library" />
           </div>
           <div className="about-content">
             <span className="mini-title">Library</span>
@@ -299,7 +298,7 @@ export default function SevakSevaKendra() {
           <div className="techvision-container">
             <div className="techvision-image-side">
               <div className="techvision-image-box">
-                <img src="/images/III.png" alt="AI Digital Centre" />
+                <img src="/images/opt/III.webp" alt="AI Digital Centre" />
               </div>
             </div>
             <div className="techvision-content-side">
@@ -355,7 +354,7 @@ export default function SevakSevaKendra() {
             </div>
           </div>
           <div className="about-image">
-            <img src="/images/y1.jpeg" alt="Physiotherapy" />
+            <img src="/images/opt/y1.webp" alt="Physiotherapy" />
           </div>
         </section>
 
@@ -376,7 +375,7 @@ export default function SevakSevaKendra() {
           <div className="techvision-container">
             <div className="techvision-image-side">
               <div className="techvision-image-box">
-                <img src="/images/r1.jpeg" alt="Rasoi Ghar" />
+                <img src="/images/opt/r1.webp" alt="Rasoi Ghar" />
               </div>
             </div>
             <div className="techvision-content-side">
@@ -417,7 +416,6 @@ export default function SevakSevaKendra() {
         <section className="sevak-donation" id="donate">
           <div className="sevak-donation-content">
             <div className="sevak-left">
-              <span className="sevak-tag">Mission Sevak Niwas</span>
               <h2 className="sevak-title">Providing Shelter & Support</h2>
               <p className="sevak-desc">
                 Your donation provides housing, care and dignity to visually impaired individuals and families in need.

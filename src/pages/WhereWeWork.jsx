@@ -1,19 +1,22 @@
 import { useEffect, useRef, useCallback } from 'react';
 
 const locations = [
-  { loc: 'maharashtra', top: '58%', left: '20%', name: 'Maharashtra', projects: 12, beneficiaries: '2.5L+', desc: 'Education, food distribution & health camps', icon: 'fas fa-city' },
-  { loc: 'gujarat', top: '47%', left: '12%', name: 'Gujarat', projects: 8, beneficiaries: '1.2L+', desc: 'Women empowerment & hygiene programs', icon: 'fas fa-building' },
-  { loc: 'uttarakhand', top: '26%', left: '35%', name: 'Uttarakhand', projects: 10, beneficiaries: '1.8L+', desc: 'Digital education & skill development', icon: 'fas fa-graduation-cap' },
-  { loc: 'west-bengal', top: '47%', left: '67%', name: 'West Bengal', projects: 6, beneficiaries: '80K+', desc: 'Rural development & livelihood support', icon: 'fas fa-tractor' },
-  { loc: 'delhi', top: '27%', left: '30%', name: 'Delhi', projects: 7, beneficiaries: '1L+', desc: 'Vocational training & self-reliance', icon: 'fas fa-industry' },
-  { loc: 'rajasthan', top: '35%', left: '20%', name: 'Rajasthan', projects: 9, beneficiaries: '1.5L+', desc: 'Mid-day meals & child nutrition', icon: 'fas fa-sun' },
-  { loc: 'punjab', top: '22%', left: '25%', name: 'Punjab', projects: 4, beneficiaries: '50K+', desc: 'Food distribution & community kitchens', icon: 'fas fa-wheat-awn' },
-  { loc: 'haryana', top: '28%', left: '27%', name: 'Haryana', projects: 6, beneficiaries: '90K+', desc: 'School renovation & education drives', icon: 'fas fa-school' },
-  { loc: 'uttar-pradesh', top: '36%', left: '41%', name: 'Uttar Pradesh', projects: 11, beneficiaries: '2L+', desc: 'Healthcare camps & hygiene kits', icon: 'fas fa-mosque' },
-  { loc: 'madhya-pradesh', top: '46%', left: '32%', name: 'Madhya Pradesh', projects: 8, beneficiaries: '1.3L+', desc: 'Environment & animal welfare programs', icon: 'fas fa-tree' },
-  { loc: 'odisha', top: '54%', left: '58%', name: 'Odisha', projects: 7, beneficiaries: '1.1L+', desc: 'Disaster relief & community support', icon: 'fas fa-fish' },
-  { loc: 'tamil-nadu', top: '78%', left: '34%', name: 'Tamil Nadu', projects: 10, beneficiaries: '1.6L+', desc: 'Multi-focus community outreach', icon: 'fas fa-praying-hands' },
-  { loc: 'mizoram', top: '48%', left: '83%', name: 'Mizoram', projects: 5, beneficiaries: '60K+', desc: 'Rural development & community welfare', icon: 'fas fa-mountain' },
+  { loc: 'maharashtra', top: '57%', left: '22.7%', name: 'Mumbai Maharashtra', projects: 12, beneficiaries: '2.5L+', desc: 'Education, food distribution & health camps', icon: 'fas fa-city' },
+  { loc: 'gujarat', top: '43.8%', left: '12.7%', name: 'Gujarat', projects: 8, beneficiaries: '1.2L+', desc: 'Women empowerment & hygiene programs', icon: 'fas fa-building' },
+  { loc: 'haryana', top: '21.9%', left: '27.3%', name: 'Haryana', projects: 6, beneficiaries: '90K+', desc: 'School renovation & education drives', icon: 'fas fa-school' },
+  { loc: 'punjab', top: '18%', left: '27.8%', name: 'Punjab', projects: 4, beneficiaries: '50K+', desc: 'Food distribution & community kitchens', icon: 'fas fa-wheat-awn' },
+  { loc: 'odisha', top: '55.5%', left: '54.7%', name: 'Odisha', projects: 7, beneficiaries: '1.1L+', desc: 'Disaster relief & community support', icon: 'fas fa-fish' },
+  { loc: 'tamil-nadu', top: '86.7%', left: '35.2%', name: 'TamilNadu', projects: 10, beneficiaries: '1.6L+', desc: 'Multi-focus community outreach', icon: 'fas fa-praying-hands' },
+  { loc: 'west-bengal', top: '46.9%', left: '63.3%', name: 'West Bengal', projects: 6, beneficiaries: '80K+', desc: 'Rural development & livelihood support', icon: 'fas fa-tractor' },
+  { loc: 'rajasthan', top: '32%', left: '20.8%', name: 'Rajasthan', projects: 9, beneficiaries: '1.5L+', desc: 'Mid-day meals & child nutrition', icon: 'fas fa-sun' },
+  { loc: 'uttarakhand', top: '21.4%', left: '40.3%', name: 'Uttarakhand', projects: 10, beneficiaries: '1.8L+', desc: 'Digital education & skill development', icon: 'fas fa-graduation-cap' },
+  { loc: 'uttar-pradesh', top: '32.2%', left: '43.6%', name: 'Uttar Pradesh', projects: 11, beneficiaries: '2L+', desc: 'Healthcare camps & hygiene kits', icon: 'fas fa-mosque' },
+  { loc: 'madhya-pradesh', top: '44.5%', left: '35.6%', name: 'Madhya Pradesh', projects: 8, beneficiaries: '1.3L+', desc: 'Environment & animal welfare programs', icon: 'fas fa-tree' },
+  { loc: 'tripura', top: '46.1%', left: '71.9%', name: 'Tripura', projects: null, beneficiaries: null, desc: 'Community welfare & rural outreach', icon: 'fas fa-mountain' },
+  { loc: 'assam', top: '32%', left: '77.7%', name: 'Assam', projects: null, beneficiaries: null, desc: 'Education, health & livelihood support', icon: 'fas fa-leaf' },
+  { loc: 'delhi', top: '26.1%', left: '30.5%', name: 'New Delhi', projects: 7, beneficiaries: '1L+', desc: 'Vocational training & self-reliance', icon: 'fas fa-industry' },
+  { loc: 'mizoram', top: '44.5%', left: '81.3%', name: 'Aizawl Mizoram', projects: 5, beneficiaries: '60K+', desc: 'Rural development & community welfare', icon: 'fas fa-mountain' },
+  { loc: 'arunachal-pradesh', top: '24.2%', left: '88.3%', name: 'Arunachal Pradesh', projects: null, beneficiaries: null, desc: 'Community partnerships & outreach', icon: 'fas fa-mountain' },
 ];
 
 const WhereWeWork = () => {
@@ -187,7 +190,7 @@ const WhereWeWork = () => {
       <style>{`
         *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
         :root{--navy:#03163E;--mid:#315371;--cyan:#00A2D9;--cyan-light:#33bce8;--green:#2eb85c;--white:#ffffff;--light-bg:#f4f7fb;--text-dark:#1a1a2e;--text-mid:#4a5568;--gold:#D4AF37}
-        body{font-family:'Open Sans',sans-serif;color:var(--text-dark);scroll-behavior:smooth}
+        body{font-family:'Figtree', 'Open Sans',sans-serif;color:var(--text-dark);scroll-behavior:smooth}
         .tax-box{width:100%;height:70px;display:flex;justify-content:center;align-items:center;text-align:center;background:linear-gradient(to right,#009BD4 0%,#0285C3 25%,#046FB1 50%,#074D97 75%,#083D8B 100%);color:#fff;border-radius:0;margin:20px 0;padding:10px}
         .tax-box h1{font-family:'Montserrat',sans-serif;font-size:28px;font-weight:800;letter-spacing:2px;color:#fff;margin:0}
         .hero{position:relative;min-height:72vh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:100px 8%}
@@ -226,6 +229,11 @@ const WhereWeWork = () => {
         .www-map-col{position:relative}
         .www-map-wrap{position:relative;width:100%;border-radius:24px;box-shadow:0 20px 50px rgba(0,0,0,0.1);background:#f8fafc;border:2px solid #e2e8f0}
         .www-map-img{width:100%;height:auto;max-width:100%;display:block;object-fit:contain}
+        .www-pin{width:96px;height:34px;transform:translate(-50%,-50%);opacity:1;border-radius:8px;transition:background-color 0.2s ease,box-shadow 0.2s ease}
+        .www-pin::before{display:none}
+        .www-pin-dot,.www-pin-pulse{display:none}
+        .www-pin:hover,.www-pin.active{background:rgba(7,20,33,0.18);box-shadow:inset 0 0 0 2px rgba(255,255,255,0.8)}
+        .www-pin.faded{opacity:1}
         .www-pin{position:absolute;width:22px;height:22px;transform:translate(-50%,-50%);cursor:pointer;z-index:5;transition:opacity 0.4s ease}
         .www-pin-dot{width:100%;height:100%;border-radius:50% 50% 50% 0;background:#e53e3e;border:2.5px solid #fff;box-shadow:0 3px 12px rgba(229,62,62,0.6);position:relative;z-index:2;transition:all 0.3s ease;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center}
         .www-pin-dot i{font-size:11px;color:#fff;transform:rotate(45deg)}
@@ -270,8 +278,8 @@ const WhereWeWork = () => {
         .www-card{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;transition:all 0.35s ease;cursor:pointer;margin-bottom:8px;position:relative;background:#f4f8fb;border:1px solid #d0d8e0;min-height:60px}
         .www-card-icon{width:44px;height:44px;border-radius:12px;background:#00a3da;display:flex;align-items:center;justify-content:center;color:#ffffff;font-size:1.2rem;flex-shrink:0;transition:all 0.35s ease;box-shadow:0 3px 10px rgba(0,163,218,0.2)}
         .www-card-text{flex:1;min-width:0}
-        .www-card-text h4{font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:700;color:#0a1a2a;margin-bottom:3px;transition:color 0.35s ease;line-height:1.3;letter-spacing:0.3px}
-        .www-card-text p{font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#445566;line-height:1.4;transition:color 0.35s ease;margin:0}
+        .www-card-text h4{font-family:'Figtree', 'Open Sans', sans-serif;font-size:16px;font-weight:700;color:#0a1a2a;margin-bottom:3px;transition:color 0.35s ease;line-height:1.3;letter-spacing:0.3px}
+        .www-card-text p{font-family:'Figtree', 'Open Sans', sans-serif;font-size:13px;color:#445566;line-height:1.4;transition:color 0.35s ease;margin:0}
         .www-card:hover,.www-card.active-card{background:#00a3da;transform:translateX(8px);box-shadow:0 8px 25px rgba(0,163,218,0.3);border-color:#00a3da}
         .www-card:hover .www-card-icon,.www-card.active-card .www-card-icon{background:rgba(255,255,255,0.3);color:#fff;box-shadow:none}
         .www-card:hover .www-card-text h4,.www-card:hover .www-card-text p,.www-card.active-card .www-card-text h4,.www-card.active-card .www-card-text p{color:#ffffff}
@@ -320,15 +328,14 @@ const WhereWeWork = () => {
       <section className="tax-box"><h1>Where We Work</h1></section>
 
       <section className="hero" id="home">
-        <img className="hero-bg-img" src="/images/Where We Work1.jpeg" alt="Where We Work" />
+        <img className="hero-bg-img" src="/images/opt/Where We Work1.webp" alt="Where We Work" />
         <div className="hero-overlay"></div>
         <div className="hero-content">
-          <span className="tag">BEING SEVAK CHARITABLE TRUST</span>
           <h1>Where We <span>Work</span></h1>
           <p>Actively working across multiple states in India through initiatives focused on education, nourishment, healthcare, empowerment and social welfare.</p>
           <div className="hero-buttons"><a href="#locations" className="donate-btn">Explore Locations</a></div>
         </div>
-        <div className="floating-card card1"><h3>13</h3><p>States</p></div>
+        <div className="floating-card card1"><h3>16</h3><p>States</p></div>
         <div className="floating-card card2"><h3>5,000+</h3><p>Volunteers Connected</p></div>
       </section>
 
@@ -336,7 +343,7 @@ const WhereWeWork = () => {
         <div className="www-container">
           <div className="www-header"><h2 className="www-title">Where We <span>Work</span></h2><p className="www-subtitle">Serving communities across India through education, healthcare, empowerment, sustainability and humanitarian initiatives.</p></div>
           <div className="www-counter">
-            <div className="www-counter-item"><span className="www-counter-num" data-target="13">0</span><span className="www-counter-plus">+</span><span className="www-counter-label">States</span></div>
+            <div className="www-counter-item"><span className="www-counter-num" data-target="16">0</span><span className="www-counter-label">States</span></div>
             <div className="www-counter-divider"></div>
             <div className="www-counter-item"><span className="www-counter-num" data-target="100">0</span><span className="www-counter-plus">+</span><span className="www-counter-label">Projects</span></div>
             <div className="www-counter-divider"></div>
@@ -345,7 +352,7 @@ const WhereWeWork = () => {
           <div className="www-grid">
             <div className="www-map-col">
               <div className="www-map-wrap">
-                <img src="/images/Map2.jpeg" alt="India Map" className="www-map-img" />
+                <img src="/images/opt/where-we-work-map.webp" alt="India map showing Being Sevak's 16 states" className="www-map-img" />
                 {locations.map(loc => {
                   const leftPct = parseFloat(loc.left);
                   const topPct = parseFloat(loc.top);
@@ -364,15 +371,16 @@ const WhereWeWork = () => {
                           <span className="www-tip-name">{loc.name}</span>
                         </div>
                         <p className="www-tip-desc">{loc.desc}</p>
-                        <div className="www-tip-stats">
-                          <span><strong>{loc.projects}</strong> Projects</span>
-                          <span><strong>{loc.beneficiaries}</strong> Beneficiaries</span>
-                        </div>
+                        {loc.projects != null && loc.beneficiaries != null && (
+                          <div className="www-tip-stats">
+                            <span><strong>{loc.projects}</strong> Projects</span>
+                            <span><strong>{loc.beneficiaries}</strong> Beneficiaries</span>
+                          </div>
+                        )}
                       </div>
                     </div>
                   );
                 })}
-                <div className="www-legend"><span className="www-legend-title">Map Legend</span><div className="www-legend-items"><span className="www-legend-item"><i className="fas fa-map-marker-alt" style={{ color: '#e53e3e' }}></i> NGO Location</span><span className="www-legend-item"><i className="fas fa-book-open" style={{ color: '#00a3da' }}></i> Education</span><span className="www-legend-item"><i className="fas fa-heartbeat" style={{ color: '#ff6b00' }}></i> Healthcare</span><span className="www-legend-item"><i className="fas fa-female" style={{ color: '#e91e63' }}></i> Women Empower</span><span className="www-legend-item"><i className="fas fa-leaf" style={{ color: '#4caf50' }}></i> Sustainability</span></div></div>
               </div>
 
               <div className="www-impact-stats" style={{ marginTop: '24px' }}>
@@ -432,14 +440,16 @@ const WhereWeWork = () => {
               </div>
             </div>
             <div className="www-list-col" id="locations">
-              <div className="www-list-header"><h3>Our <span>States</span></h3><p>Click a location to see its impact</p></div>
+              <div className="www-list-header"><h3>Our <span>States</span></h3><p>Select a state to see its impact</p></div>
               <div className="www-list-scroll">
                 {locations.map(loc => (
                   <div key={loc.loc} className="www-card" data-loc={loc.loc}>
                     <div className="www-card-icon"><i className={loc.icon}></i></div>
                     <div className="www-card-text">
                       <h4>{loc.name}</h4>
-                      <p><strong>Projects:</strong> {loc.projects} &nbsp;&nbsp; <strong>Beneficiaries:</strong> {loc.beneficiaries}</p>
+                      {loc.projects != null && loc.beneficiaries != null && (
+                        <p><strong>Projects:</strong> {loc.projects} &nbsp;&nbsp; <strong>Beneficiaries:</strong> {loc.beneficiaries}</p>
+                      )}
                       <p>{loc.desc}</p>
                     </div>
                   </div>
@@ -458,17 +468,6 @@ const WhereWeWork = () => {
             <div className="value-card reveal"><div className="val-icon"><i className="fas fa-city"></i></div><h3>Urban Outreach</h3><p>Working in major cities including Mumbai, Pune, Kolkata, and Rajkot.</p></div>
             <div className="value-card reveal"><div className="val-icon"><i className="fas fa-tree"></i></div><h3>Rural Development</h3><p>Extending support to rural communities in Dwarka, Narmada, and Jalgaon.</p></div>
             <div className="value-card reveal"><div className="val-icon"><i className="fas fa-people-group"></i></div><h3>10+ Locations</h3><p>Establishing presence in multiple states to maximize community impact.</p></div>
-          </div>
-        </div>
-      </section>
-
-      <section className="testimonials-section">
-        <div className="testimonials-inner">
-          <div style={{ textAlign: 'center' }}><span style={{ color: 'var(--cyan)', fontWeight: 700, fontSize: '1.5rem', letterSpacing: 1, display: 'block', marginBottom: 8 }}>TESTIMONIALS</span><h2 style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '2rem', color: 'var(--navy)' }}>Voices from the Field</h2></div>
-          <div className="testimonial-grid">
-            <div className="testimonial-card reveal"><div><div className="quote-icon"><i className="fas fa-quote-left"></i></div><p>BSCT's work in our village has brought education and healthcare to children who had no access before.</p></div><div><h4>Suresh Patil</h4><span>Village Head, Jalgaon</span></div></div>
-            <div className="testimonial-card reveal"><div><div className="quote-icon"><i className="fas fa-quote-left"></i></div><p>The impact of their midday meal program in Mumbai slums is remarkable. No child goes hungry.</p></div><div><h4>Asha Devi</h4><span>Community Volunteer</span></div></div>
-            <div className="testimonial-card reveal"><div><div className="quote-icon"><i className="fas fa-quote-left"></i></div><p>From Gujarat to Tamil Nadu, BSCT's reach is expanding every year. A truly national NGO.</p></div><div><h4>Dr. Karthik Rao</h4><span>Social Researcher</span></div></div>
           </div>
         </div>
       </section>

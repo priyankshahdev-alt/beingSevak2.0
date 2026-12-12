@@ -210,7 +210,7 @@ const ContactUs = () => {
           --ct-line: #e2edf5;
           --ct-soft: #f4f9fc;
           --ct-green: #1f9d5a;
-          font-family: 'Open Sans', 'Segoe UI', sans-serif;
+          font-family: 'Figtree', 'Open Sans', 'Segoe UI', sans-serif;
           color: var(--ct-ink);
           background:
             radial-gradient(820px 380px at 8% -6%, rgba(0, 163, 218, 0.10), transparent 62%),
@@ -368,10 +368,10 @@ const ContactUs = () => {
         .ct-field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
         .ct-field label {
           font-family: 'Montserrat', sans-serif;
-          font-size: 11px;
-          font-weight: 700;
-          letter-spacing: 0.07em;
-          text-transform: uppercase;
+          font-size: 12px;
+          font-weight: 600;
+          letter-spacing: 0.01em;
+          text-transform: none;
           color: var(--ct-navy);
         }
         .ct-field label span { color: #e21f3f; }
@@ -380,13 +380,14 @@ const ContactUs = () => {
         .ct-field select,
         .ct-field textarea {
           width: 100%;
-          padding: 13px 15px;
+          padding: 14px 15px;
+          min-height: 48px;
           border: 1.5px solid var(--ct-line);
           border-radius: 14px;
           background: #f9fcfe;
           color: var(--ct-ink);
           font-family: inherit;
-          font-size: 14px;
+          font-size: 16px;
           outline: none;
           transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
         }
@@ -822,12 +823,11 @@ const ContactUs = () => {
 
       <section className="ct-intro">
         <div className="ct-wrap">
-          <span className="ct-kicker">We're here to help</span>
           <h2>
             Let's build something <span>good</span>, together.
           </h2>
           <p className="ct-intro-text">
-            Questions, ideas, volunteering or partnerships — reach out and our team will get back
+            Questions, ideas, volunteering or partnerships, reach out and our team will get back
             to you within one working day.
           </p>
 
@@ -839,7 +839,7 @@ const ContactUs = () => {
               <i className="fas fa-envelope" aria-hidden="true" /> being.sevak@gmail.com
             </a>
             <span>
-              <i className="fas fa-clock" aria-hidden="true" /> Mon – Sat · 10:00 AM – 6:30 PM
+              <i className="fas fa-clock" aria-hidden="true" /> Mon - Sat, 10:00 AM - 6:30 PM
             </span>
           </div>
         </div>
@@ -850,9 +850,6 @@ const ContactUs = () => {
           <div className="ct-grid">
             <div className="ct-card ct-form-card ct-reveal">
               <div className="ct-card-head">
-                <span className="ct-tag">
-                  <i className="fas fa-paper-plane" aria-hidden="true" /> Message us
-                </span>
                 <h3>Send us a message</h3>
                 <p>Fill in the form below and our team will get back to you within 24 hours.</p>
               </div>
@@ -990,7 +987,6 @@ const ContactUs = () => {
 
             <aside className="ct-side">
               <div className="ct-panel ct-reveal">
-                <span className="ct-kicker">Direct line</span>
                 <h3>Talk to a real person</h3>
                 <p>Questions about our work, volunteering or partnerships? We're happy to help.</p>
 
@@ -1047,7 +1043,7 @@ const ContactUs = () => {
                   <h4>Quick response, real answers</h4>
                   <p>
                     We reply to every message within one working day, Monday to Saturday,
-                    10:00 AM – 6:30 PM.
+                    10:00 AM - 6:30 PM.
                   </p>
                 </div>
               </div>
@@ -1059,9 +1055,8 @@ const ContactUs = () => {
       <section className="ct-offices">
         <div className="ct-wrap">
           <div className="ct-sec-head ct-reveal">
-            <span className="ct-kicker">Across India</span>
             <h2>Our offices</h2>
-            <p>Six teams, one mission — find the office closest to you.</p>
+            <p>Six teams, one mission - find the office closest to you.</p>
           </div>
 
           <div className="ct-office-grid">
@@ -1081,10 +1076,9 @@ const ContactUs = () => {
       <section className="ct-bank">
         <div className="ct-wrap">
           <div className="ct-sec-head ct-reveal">
-            <span className="ct-kicker">Support our work</span>
             <h2>Donation bank details</h2>
             <p>
-              Prefer a direct transfer? Use the account details below — every contribution goes
+              Prefer a direct transfer? Use the account details below, every contribution goes
               towards our on-ground programmes.
             </p>
           </div>
@@ -1120,9 +1114,8 @@ const ContactUs = () => {
       <section className="ct-map-sec">
         <div className="ct-wrap">
           <div className="ct-sec-head ct-reveal">
-            <span className="ct-kicker">Visit us</span>
             <h2>Find us in Mumbai</h2>
-            <p>Drop by our head office in Kandivali West — we'd love to meet you.</p>
+            <p>Drop by our head office in Kandivali West - we'd love to meet you.</p>
           </div>
 
           <div className="ct-map-card ct-reveal">
@@ -1130,7 +1123,7 @@ const ContactUs = () => {
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d241317.11609981036!2d72.74109991096822!3d19.082197838769528!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c6306644edc1%3A0x5c0d2c4a1c8b8b0b!2sMumbai%2C%20Maharashtra%2C%20India!5e0!3m2!1sen!2s!4v1"
               allowFullScreen
               loading="lazy"
-              title="Google Maps — Mumbai head office"
+              title="Google Maps, Mumbai head office"
             />
             <div className="ct-map-badge">
               <span className="ct-ic">

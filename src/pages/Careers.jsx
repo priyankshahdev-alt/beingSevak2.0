@@ -97,7 +97,6 @@ const Careers = () => {
         <div className="gi-wrap">
           <div className="gi-section-top">
             <div className="gi-head">
-              <span className="gi-kicker">Current Openings</span>
               <h2>Find your place on <span>the team</span></h2>
               <p>We are looking for people who are ready to roll up their sleeves and serve. Pick a role that fits your strengths.</p>
             </div>
@@ -129,7 +128,6 @@ const Careers = () => {
           <div className="gi-split">
             <div>
               <div className="gi-head">
-                <span className="gi-kicker">Why Join Us</span>
                 <h2>A team that serves <span>with heart</span></h2>
                 <p>Being Sevak Charitable Trust offers a meaningful work environment where you can make a real difference. We value passion, integrity, and a commitment to serving communities.</p>
               </div>
@@ -139,7 +137,7 @@ const Careers = () => {
                   <span className="gi-icon"><i className="fas fa-bullseye" aria-hidden="true" /></span>
                   <div>
                     <h4>Purpose first</h4>
-                    <p>Every programme is built around dignity — for the people we serve and the people who serve.</p>
+                    <p>Every programme is built around dignity, for the people we serve and the people who serve.</p>
                   </div>
                 </div>
                 <div className="gi-value">

@@ -139,7 +139,7 @@ export default function QuickDonate() {
       unit: t.unit,
       unitPrice: up,
       qty: null,
-      label: `Any amount – ${t.name}`,
+      label: `Any amount - ${t.name}`,
       amount: null,
     });
   });
@@ -258,10 +258,10 @@ export default function QuickDonate() {
     <>
       <style>{`
         .qd-page {
-          font-family: 'Georgia', 'Times New Roman', serif;
+          font-family: 'Figtree', 'Open Sans', sans-serif;
           background: #e8f3fc;
           color: #1a1a2e;
-          padding: 30px 4% 90px;
+          padding: 30px 4% 96px;
           min-height: 100vh;
         }
         .qd-wrap { max-width: 1200px; margin: 0 auto; }
@@ -269,12 +269,12 @@ export default function QuickDonate() {
         /* Page heading */
         .qd-page-head { margin-bottom: 18px; }
         .qd-page-head h1 {
-          font-family: 'Georgia', 'Times New Roman', serif;
-          font-size: 40px;
-          font-weight: 700;
+          font-family: 'Montserrat', sans-serif;
+          font-size: clamp(30px, 7vw, 40px);
+          font-weight: 800;
           color: #1a2a4a;
           margin: 0 0 6px;
-          letter-spacing: -0.5px;
+          letter-spacing: -0.02em;
         }
         .qd-page-sub-mission {
           font-size: 16px;
@@ -509,7 +509,7 @@ export default function QuickDonate() {
           font-size: 12px;
           font-weight: 700;
           margin-bottom: 14px;
-          font-family: 'Open Sans', sans-serif;
+          font-family: 'Figtree', 'Open Sans', sans-serif;
         }
 
         .qd-fields-grid {
@@ -539,7 +539,7 @@ export default function QuickDonate() {
           height: 40px;
           padding: 0 14px;
           font-size: 15px;
-          font-family: 'Open Sans', sans-serif;
+          font-family: 'Figtree', 'Open Sans', sans-serif;
           color: #16324f;
           border: 1px solid #d0eaf5;
           border-radius: 12px;
@@ -560,7 +560,7 @@ export default function QuickDonate() {
           background: #ffffff !important;
           padding: 12px 14px;
           font-size: 14px;
-          font-family: 'Open Sans', sans-serif;
+          font-family: 'Figtree', 'Open Sans', sans-serif;
         }
         .qd-row select option:checked {
           background: #e1f0fb !important;
@@ -571,7 +571,7 @@ export default function QuickDonate() {
           font-size: 11.5px;
           font-weight: 700;
           margin-top: 5px;
-          font-family: 'Open Sans', sans-serif;
+          font-family: 'Figtree', 'Open Sans', sans-serif;
         }
 
         .qd-check {
@@ -816,7 +816,7 @@ export default function QuickDonate() {
                       >
                         {donationOptions.map((o, i) => (
                           <option key={i} value={`${o.tabId}|${o.qty === null ? 'custom' : o.qty}`}>
-                            {o.label} – {fmtINR(o.amount === null ? displayAmount : o.amount)}
+                            {o.label} - {fmtINR(o.amount === null ? displayAmount : o.amount)}
                           </option>
                         ))}
                       </select>
@@ -863,7 +863,7 @@ export default function QuickDonate() {
 
                     {/* PAN */}
                     <div className="qd-row">
-                      <label>PAN (OPTIONAL) – FOR 80G</label>
+                      <label>PAN (OPTIONAL) - FOR 80G</label>
                       <input type="text" placeholder="ABCDE1234F" value={pan} onChange={(e) => setPan(e.target.value.toUpperCase())} />
                     </div>
 

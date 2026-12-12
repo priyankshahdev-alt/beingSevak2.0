@@ -821,6 +821,527 @@
       0% { opacity: 0; transform: translateY(-4px); }
       100% { opacity: 1; transform: translateY(0); }
     }
+    /* ============================================================
+       PLAIN FORM PASS
+       Quiet chrome, flat surfaces, one accent. Overrides the older
+       gradient and floating-card styling without changing the markup.
+       ============================================================ */
+    body {
+      padding: 0;
+      background: #ffffff;
+      color: #0f2133;
+    }
+
+    .donate-wrap.landscape {
+      max-width: 100%;
+      border: 1px solid #e3ebf2;
+      border-radius: 16px;
+      box-shadow: none;
+      animation: none;
+    }
+
+    .donate-wrap.landscape .form-header {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 20px 22px;
+      background: #074d97;
+    }
+
+    .donate-wrap.landscape .form-header::before {
+      display: none;
+    }
+
+    .donate-wrap.landscape .form-header-left {
+      width: 100%;
+    }
+
+    .donate-wrap.landscape .form-header-left h2 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .donate-wrap.landscape .form-header-left h2 i {
+      color: #8ed8f5;
+      font-size: 1rem;
+    }
+
+    .donate-wrap.landscape .form-header-left p {
+      margin-top: 5px;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    .donate-wrap.landscape .form-header-right {
+      text-align: left;
+    }
+
+    .donate-wrap.landscape .badge-80g {
+      display: inline-block;
+      padding: 4px 9px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 6px;
+      background: transparent;
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .donate-wrap.landscape .dist-section {
+      padding: 14px 16px 0;
+      background: #ffffff;
+    }
+
+    .donate-wrap.landscape .vidya-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      justify-content: stretch;
+      flex-wrap: nowrap;
+    }
+
+    .donate-wrap.landscape .vidya-tab {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 9px;
+      min-width: 0;
+      min-height: 52px;
+      padding: 12px;
+      border: 1px solid #cfe3ef;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #315371;
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.3;
+      text-align: left;
+      white-space: normal;
+      box-shadow: 0 1px 2px rgba(15, 33, 51, 0.05);
+      transform: none;
+      overflow: visible;
+      transition: background-color 0.18s ease, border-color 0.18s ease,
+        color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .donate-wrap.landscape .vidya-tab i {
+      flex: 0 0 16px;
+      margin: 0;
+      color: #009bd4;
+      font-size: 0.9rem;
+      transition: none;
+    }
+
+    .donate-wrap.landscape .vidya-tab:hover {
+      border: 1px solid #8fd2ea;
+      background: #f1f9fe;
+      box-shadow: 0 2px 6px rgba(0, 155, 212, 0.1);
+      transform: none;
+    }
+
+    .donate-wrap.landscape .vidya-tab.active {
+      border: 1px solid #074d97;
+      background: #074d97;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(7, 77, 151, 0.28);
+      transform: none;
+    }
+
+    .donate-wrap.landscape .vidya-tab.active::after {
+      display: none;
+    }
+
+    .donate-wrap.landscape .vidya-tab.active i {
+      color: #ffffff;
+    }
+
+    .donate-wrap.landscape .vidya-tab:active {
+      transform: translateY(1px);
+    }
+
+    .donate-wrap.landscape .form-body {
+      padding: 16px;
+    }
+
+    .donate-wrap.landscape .top-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .donate-wrap.landscape .top-row .col {
+      min-width: 0;
+    }
+
+    .donate-wrap.landscape .field-group {
+      margin-bottom: 14px;
+    }
+
+    .donate-wrap.landscape .field-group > label,
+    .donate-wrap.landscape .form-group > label {
+      display: block;
+      margin-bottom: 6px;
+      color: #315371;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .donate-wrap.landscape .req {
+      color: #d64545;
+    }
+
+    .donate-wrap.landscape .freq-toggle {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 0;
+      padding: 4px;
+      border: 1px solid #d6eaf5;
+      border-radius: 10px;
+      background: #f4fafd;
+    }
+
+    .donate-wrap.landscape .freq-btn {
+      flex: 1;
+      min-height: 36px;
+      padding: 6px 10px;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: #55677a;
+      font-family: 'Figtree', 'Open Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: none;
+    }
+
+    .donate-wrap.landscape .freq-btn.active {
+      background: #009bd4;
+      color: #ffffff;
+      box-shadow: none;
+    }
+
+    .donate-wrap.landscape .amount-row {
+      display: grid;
+      grid-template-columns: 104px minmax(0, 1fr);
+      gap: 8px;
+      align-items: stretch;
+      flex-wrap: nowrap;
+    }
+
+    .donate-wrap.landscape .amount-box {
+      height: 42px;
+      border: 1px solid #d6e5f0;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    .donate-wrap.landscape #donateAmount {
+      width: 100%;
+      min-width: 0;
+      padding: 0 8px 0 0;
+      border: 0;
+      font-family: 'Figtree', 'Open Sans', sans-serif;
+      font-size: 16px;
+      color: #0f2133;
+      background: transparent;
+    }
+
+    .donate-wrap.landscape .preset-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .donate-wrap.landscape .amt-preset {
+      min-height: 42px;
+      padding: 0 10px;
+      border: 1px solid #d6e5f0;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #315371;
+      font-family: 'Figtree', 'Open Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: none;
+    }
+
+    .donate-wrap.landscape .amt-preset.active {
+      border-color: #8fd2ea;
+      background: #e3f4fc;
+      color: #046fb1;
+      box-shadow: none;
+    }
+
+    .donate-wrap.landscape .vidya-desc {
+      margin: 4px 0 16px;
+      padding: 14px 0 0;
+      border: 0;
+      border-top: 1px solid #e3ebf2;
+      border-radius: 0;
+      background: transparent;
+    }
+
+    .donate-wrap.landscape .vidya-desc h3 {
+      margin-bottom: 8px;
+      color: #0f2133;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .donate-wrap.landscape .vidya-desc h3 i {
+      color: #009bd4;
+    }
+
+    .donate-wrap.landscape .vidya-desc p {
+      margin-bottom: 10px;
+      color: #55677a;
+      font-size: 0.86rem;
+      line-height: 1.65;
+      text-align: left;
+    }
+
+    .donate-wrap.landscape .vidya-panel.active {
+      animation: none;
+    }
+
+    .donate-wrap.landscape .vidya-impact {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      border-top: 1px solid #e3ebf2;
+    }
+
+    .donate-wrap.landscape .vidya-impact span {
+      display: flex;
+      flex-direction: row;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+      padding: 10px 0;
+      border: 0;
+      border-bottom: 1px solid #e3ebf2;
+      border-radius: 0;
+      background: transparent;
+      color: #55677a;
+      font-size: 0.82rem;
+    }
+
+    .donate-wrap.landscape .vidya-impact span strong {
+      color: #009bd4;
+      font-size: 0.9rem;
+    }
+
+    .donate-wrap.landscape .vidya-itemnote {
+      margin-top: 10px;
+      color: #7a8a99;
+      font-size: 0.72rem;
+      font-style: normal;
+    }
+
+    .donate-wrap.landscape .form-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    .donate-wrap.landscape .form-grid .full {
+      grid-column: auto;
+    }
+
+    .donate-wrap.landscape .form-group input,
+    .donate-wrap.landscape .form-group textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 11px 12px;
+      border: 1px solid #d6e5f0;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #0f2133;
+      font-family: 'Figtree', 'Open Sans', sans-serif;
+      font-size: 16px;
+    }
+
+    .donate-wrap.landscape .form-group textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .donate-wrap.landscape .action-row {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #e3ebf2;
+    }
+
+    .donate-wrap.landscape .total-box {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .donate-wrap.landscape .total-label {
+      color: #55677a;
+      font-size: 0.8rem;
+    }
+
+    .donate-wrap.landscape .total-val {
+      color: #0f2133;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .donate-wrap.landscape .donate-btn-vidya {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      height: 48px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 10px;
+      background: #009bd4;
+      color: #ffffff;
+      font-family: 'Figtree', 'Open Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .donate-wrap.landscape .donate-btn-vidya:hover {
+      background: #0084b5;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .donate-wrap.landscape .name-error {
+      color: #d64545;
+      font-size: 0.74rem;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      padding: 4px 0 0;
+      animation: none;
+    }
+
+    @media (max-width: 679px) {
+      .donate-wrap.landscape .amount-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .donate-wrap.landscape .amount-box {
+        height: 46px;
+      }
+
+      .donate-wrap.landscape .preset-group {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .donate-wrap.landscape .amt-preset {
+        width: 100%;
+        padding: 0 4px;
+        font-size: 0.76rem;
+      }
+    }
+
+    @media (min-width: 680px) {
+      .donate-wrap.landscape .form-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 24px;
+      }
+
+      .donate-wrap.landscape .form-header-right {
+        text-align: right;
+      }
+
+      .donate-wrap.landscape .dist-section {
+        padding: 16px 20px 0;
+      }
+
+      .donate-wrap.landscape .vidya-tabs {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .donate-wrap.landscape .vidya-tab {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .donate-wrap.landscape .form-body {
+        padding: 20px 22px;
+      }
+
+      .donate-wrap.landscape .top-row {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 16px;
+      }
+
+      .donate-wrap.landscape .amount-row {
+        grid-template-columns: 120px minmax(0, 1fr);
+        align-items: start;
+      }
+
+      .donate-wrap.landscape .preset-group {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .donate-wrap.landscape .amt-preset {
+        width: 100%;
+        padding: 0 6px;
+        font-size: 0.78rem;
+      }
+
+      .donate-wrap.landscape .form-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 12px 14px;
+      }
+
+      .donate-wrap.landscape .form-grid .full {
+        grid-column: 1 / -1;
+      }
+
+      .donate-wrap.landscape .action-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .donate-wrap.landscape .total-box {
+        width: auto;
+        gap: 10px;
+      }
+
+      .donate-wrap.landscape .donate-btn-vidya {
+        width: auto;
+        min-width: 200px;
+        padding: 0 28px;
+      }
+    }
   </style>
 </head>
 
@@ -833,7 +1354,7 @@
         <p id="mfSubtitle"></p>
       </div>
       <div class="form-header-right">
-        <span class="badge-80g">80G TAX EXEMPTION</span>
+        <span class="badge-80g">80G tax exemption</span>
       </div>
     </div>
 
@@ -1289,23 +1810,23 @@
         "rows": [
           {
             "amount": 5000,
-            "label": "1 Student – 1 Month"
+            "label": "1 Student - 1 Month"
           },
           {
             "amount": 10000,
-            "label": "2 Students – 1 Month"
+            "label": "2 Students - 1 Month"
           },
           {
             "amount": 25000,
-            "label": "5 Students – 1 Month"
+            "label": "5 Students - 1 Month"
           },
           {
             "amount": 50000,
-            "label": "10 Students – 1 Month"
+            "label": "10 Students - 1 Month"
           },
           {
             "amount": 125000,
-            "label": "25 Students – 1 Month"
+            "label": "25 Students - 1 Month"
           }
         ],
         "chipAmounts": [
@@ -1319,11 +1840,11 @@
         "cards": [
           {
             "amount": 5000,
-            "label": "1 Student – 1 Month"
+            "label": "1 Student - 1 Month"
           },
           {
             "amount": 125000,
-            "label": "25 Students – 1 Month"
+            "label": "25 Students - 1 Month"
           }
         ]
       },
@@ -1339,23 +1860,23 @@
         "rows": [
           {
             "amount": 3500,
-            "label": "1 Student – 1 Month"
+            "label": "1 Student - 1 Month"
           },
           {
             "amount": 7000,
-            "label": "2 Students – 1 Month"
+            "label": "2 Students - 1 Month"
           },
           {
             "amount": 17500,
-            "label": "5 Students – 1 Month"
+            "label": "5 Students - 1 Month"
           },
           {
             "amount": 35000,
-            "label": "10 Students – 1 Month"
+            "label": "10 Students - 1 Month"
           },
           {
             "amount": 87500,
-            "label": "25 Students – 1 Month"
+            "label": "25 Students - 1 Month"
           }
         ],
         "chipAmounts": [
@@ -1369,11 +1890,11 @@
         "cards": [
           {
             "amount": 3500,
-            "label": "1 Student – 1 Month"
+            "label": "1 Student - 1 Month"
           },
           {
             "amount": 87500,
-            "label": "25 Students – 1 Month"
+            "label": "25 Students - 1 Month"
           }
         ]
       }
@@ -2488,7 +3009,7 @@
     }
 
     function renderShell() {
-      document.title = CFG.title + ' – Donate | BSCT';
+      document.title = CFG.title + ' - Donate | BSCT';
       document.getElementById('mfIcon').className = 'fas ' + CFG.icon;
       document.getElementById('mfTitleText').textContent = CFG.title;
       document.getElementById('mfSubtitle').textContent = CFG.subtitle;
@@ -2667,6 +3188,12 @@
       }
       window.addEventListener('load', function () { setTimeout(sendHeight, 300); });
       window.addEventListener('resize', function () { setTimeout(sendHeight, 200); });
+      if (window.ResizeObserver) {
+        try {
+          new ResizeObserver(function () { sendHeight(); }).observe(document.body);
+        } catch (e) { /* ignore */ }
+      }
+      document.addEventListener('click', function () { setTimeout(sendHeight, 80); });
     })();
   </script>
 

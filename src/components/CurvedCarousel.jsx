@@ -329,7 +329,7 @@ export default function CurvedCarousel({ items, width, height, curve = 0.4, auto
             const x = (i * pitch) - (slides.length * pitch) / 2;
             return (
               <div key={i} style={{ position: 'absolute', left: '50%', top: '50%', width: w, height: h, marginLeft: x - w / 2, marginTop: -h / 2, borderRadius: radius, overflow: 'hidden', background: paper, border: `1px solid ${cardBorder}`, boxSizing: 'border-box' }}>
-                <img src={slide?.image?.src} alt={slide?.image?.alt || slide?.title} draggable={false} decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                <img src={slide?.image?.src || undefined} alt={slide?.image?.alt || slide?.title} draggable={false} decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
               </div>
             );
           })}

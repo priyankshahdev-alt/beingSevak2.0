@@ -50,8 +50,8 @@ function fmtINR(n) {
 // Case-insensitive image fallback map - fixes broken images from case mismatches
 const IMAGE_FALLBACKS = {
   '/images/v5.jpg': '/images/V5.jpg',
-  '/images/v3.jpeg': '/images/V3.jpeg',
-  '/images/hj.png': '/images/a3.jpg',
+  '/images/opt/v3.webp': '/images/opt/V3.webp',
+  '/images/opt/hj.webp': '/images/opt/a3.webp',
 };
 
 function resolveImage(src) {
@@ -294,7 +294,7 @@ export default function MissionDonate({ mission }) {
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
       />
       <style>{`
-        .mission-donate { font-family: 'Montserrat', 'Open Sans', sans-serif; color: #1a1a2e; }
+        .mission-donate { font-family: 'Montserrat', 'Figtree', 'Open Sans', sans-serif; color: #1a1a2e; }
         .mission-donate * { box-sizing: border-box; }
          .mission-donate .md-custom-label, .mission-donate .md-custom-donate, .mission-donate .md-donate-btn { user-select: none; -webkit-user-select: none; }
 
@@ -401,7 +401,7 @@ export default function MissionDonate({ mission }) {
             text-align: right;
           }
           .mission-donate .md-donate-btn {
-            width: 76px; height: 36px; font-size: 0.75rem; line-height: 36px;
+            width: 84px; height: 44px; font-size: 0.8rem; line-height: 44px;
           }
 
           /* Any amount row */
@@ -426,12 +426,12 @@ export default function MissionDonate({ mission }) {
             width: 100%;
             min-width: 0;
           }
-          .mission-donate .md-rupee { font-size: 15px; padding: 10px 12px; height: 44px; }
-          .mission-donate .md-custom-input { width: auto; flex: 1; font-size: 15px; padding: 10px; height: 44px; }
+          .mission-donate .md-rupee { font-size: 16px; padding: 10px 12px; height: 48px; }
+          .mission-donate .md-custom-input { width: auto; flex: 1; font-size: 16px; padding: 10px; height: 48px; }
           .mission-donate .md-custom-donate {
             margin-left: 0;
-            min-width: 92px;
-            height: 42px;
+            min-width: 96px;
+            height: 44px;
             font-size: 14px;
             padding: 0 12px;
             text-align: center;
@@ -441,7 +441,7 @@ export default function MissionDonate({ mission }) {
 
           .mission-donate .md-info { padding: 14px; }
           .mission-donate .md-info h3 { font-size: 1rem; }
-          .mission-donate .md-chip { font-size: 0.72rem; padding: 7px 11px; }
+          .mission-donate .md-chip { font-size: 0.75rem; padding: 7px 11px; }
           .mission-donate .md-g-smalls { gap: 6px; }
           .mission-donate .md-g-big { height: 240px; }
           .mission-donate .md-g-arrow { opacity: 1; width: 30px; height: 30px; }
@@ -513,9 +513,10 @@ export default function MissionDonate({ mission }) {
           overflow-wrap: break-word;
         }
         .mission-donate .md-badge {
+          display: inline-flex; align-items: center;
           flex-shrink: 0; position: relative; z-index: 1;
-          background: #D4AF37; color: #074D97; font-family: 'Montserrat', sans-serif;
-          font-weight: 700; font-size: 0.7rem; padding: 5px 16px; border-radius: 20px;
+          color: #074D97; font-family: 'Montserrat', sans-serif;
+          font-weight: 600; font-size: 0.8rem; padding: 0;
           white-space: nowrap;
         }
 
@@ -596,7 +597,7 @@ font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 1rem;
         .mission-donate .md-custom-wrap { display: inline-flex; align-items: center; border: 2px solid #d0eaf5; border-radius: 8px; overflow: hidden; background: #eef8fc; }
         .mission-donate .md-rupee { padding: 6px 10px; font-size: 0.85rem; font-weight: 700; color: #4a5568; border-right: 2px solid #d0eaf5; }
         .mission-donate .md-custom-input { border: none; outline: none; padding: 6px 10px; font-size: 0.85rem; font-weight: 600; width: 130px; background: transparent; color: #074D97; }
-        .mission-donate .md-custom-error { color: #e53935; font-size: 0.72rem; margin-top: 6px; font-family: 'Open Sans', sans-serif; }
+        .mission-donate .md-custom-error { color: #e53935; font-size: 0.72rem; margin-top: 6px; font-family: 'Figtree', 'Open Sans', sans-serif; }
         .mission-donate .md-custom-donate { flex-shrink: 0; padding: 7px 16px; border: none; border-radius: 20px;
           background: linear-gradient(135deg, #009BD4, #046FB1); color: #fff; font-family: 'Montserrat', sans-serif;
           font-size: 0.75rem; font-weight: 700; cursor: pointer; white-space: nowrap; margin-left: 10px; user-select: none; -webkit-user-select: none;
@@ -719,6 +720,181 @@ background: #f0f8ff; border: 2px solid #d0eaf5; border-radius: 14px;
         }
         .mission-donate .md-g-smalls img:hover { transform: translateY(-3px); }
         .mission-donate .md-g-smalls img.active { border-color: #009BD4; }
+
+        /* Final mobile pass: price rows become readable cards */
+        @media (max-width: 640px) {
+          .mission-donate .md-row {
+            grid-template-columns: minmax(0, 1fr) auto;
+            row-gap: 10px;
+            column-gap: 12px;
+          }
+          .mission-donate .md-row-label {
+            grid-column: 1;
+            grid-row: 1;
+            font-size: 14px;
+            line-height: 1.35;
+            hyphens: none;
+            -webkit-hyphens: none;
+            overflow-wrap: normal;
+            word-break: normal;
+          }
+          .mission-donate .md-row-amt {
+            grid-column: 2;
+            grid-row: 1;
+            white-space: nowrap;
+          }
+          .mission-donate .md-donate-btn {
+            grid-column: 1 / -1;
+            grid-row: 2;
+            width: 100%;
+            height: 44px;
+            font-size: 13px;
+            line-height: 44px;
+          }
+          .mission-donate .md-custom {
+            grid-template-columns: minmax(0, 1fr) auto;
+          }
+          .mission-donate .md-custom-input,
+          .mission-donate .md-rupee {
+            font-size: 16px;
+          }
+          .mission-donate .md-g-arrow {
+            width: 44px;
+            height: 44px;
+          }
+        }
+
+        /* One calm segmented control instead of cards inside the card */
+        .mission-donate .md-tabs {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 8px;
+          margin-bottom: 20px;
+          padding: 0;
+          background: transparent;
+          border: 0;
+          border-radius: 0;
+        }
+        .mission-donate .md-tab {
+          display: flex;
+          align-items: center;
+          justify-content: flex-start;
+          gap: 10px;
+          min-height: 52px;
+          padding: 12px;
+          border: 1px solid #cfe3ef;
+          border-radius: 10px;
+          background: #ffffff;
+          color: #315371;
+          font-family: 'Montserrat', sans-serif;
+          font-size: 13px;
+          font-weight: 600;
+          line-height: 1.3;
+          text-align: left;
+          white-space: normal;
+          word-break: normal;
+          overflow-wrap: normal;
+          hyphens: none;
+          -webkit-hyphens: none;
+          overflow: visible;
+          position: static;
+          transform: none;
+          box-shadow: 0 1px 2px rgba(15, 33, 51, 0.05);
+          transition: background-color 0.18s ease, border-color 0.18s ease,
+            color 0.18s ease, box-shadow 0.18s ease;
+        }
+        .mission-donate .md-tab i {
+          flex: 0 0 18px;
+          font-size: 16px;
+          color: #009BD4;
+          transform: none;
+        }
+        .mission-donate .md-tab:hover {
+          background: #f1f9fe;
+          border: 1px solid #8fd2ea;
+          transform: none;
+          box-shadow: 0 2px 6px rgba(0, 155, 212, 0.1);
+        }
+        .mission-donate .md-tab.active {
+          background: #074d97;
+          border: 1px solid #074d97;
+          color: #ffffff;
+          box-shadow: 0 4px 14px rgba(7, 77, 151, 0.28);
+          transform: none;
+        }
+        .mission-donate .md-tab.active i {
+          color: #ffffff;
+          transform: none;
+        }
+        .mission-donate .md-tab:last-child:nth-child(odd) {
+          grid-column: auto;
+        }
+        .mission-donate .md-g-big {
+          object-fit: contain;
+          background: #f4fafd;
+        }
+
+        @media (max-width: 640px) {
+          .mission-donate .md-tabs {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+          }
+          .mission-donate .md-tab {
+            min-height: 56px;
+            padding: 10px;
+            font-size: 12.5px;
+          }
+          .mission-donate .md-tab i {
+            flex: 0 0 16px;
+            font-size: 14px;
+          }
+        }
+
+        /* Price rows are rows, not cards inside the card */
+        .mission-donate .md-list {
+          gap: 0;
+        }
+        .mission-donate .md-row {
+          min-height: 0;
+          padding: 14px 0;
+          border: 0;
+          border-top: 1px solid #e3eef5;
+          border-radius: 0;
+          background: transparent;
+          box-shadow: none;
+        }
+        .mission-donate .md-row:hover {
+          border-color: #e3eef5;
+          background: transparent;
+        }
+        .mission-donate .md-row.selected {
+          background: transparent;
+          color: inherit;
+        }
+        .mission-donate .md-row.selected .md-row-label,
+        .mission-donate .md-row.selected .md-row-amt {
+          color: inherit;
+        }
+        .mission-donate .md-row-label {
+          font-size: 14px;
+        }
+        .mission-donate .md-row-amt {
+          color: #009BD4;
+        }
+        .mission-donate .md-custom {
+          border: 0;
+          border-top: 1px solid #e3eef5;
+          border-radius: 0;
+          background: transparent;
+          padding: 14px 0;
+        }
+        .mission-donate .md-info {
+          border: 0;
+          border-top: 1px solid #e3eef5;
+          border-radius: 0;
+          background: transparent;
+          padding: 16px 0 0;
+        }
       `}</style>
 
       <div className="mission-donate">
@@ -728,7 +904,7 @@ background: #f0f8ff; border: 2px solid #d0eaf5; border-radius: 14px;
               <h2>{buildDonationTitle(mission)}</h2>
               <div className="md-header-sub">
                 <p>{cfg.subtitle}</p>
-                <span className="md-badge">80G TAX EXEMPTION</span>
+                <span className="md-badge">80G tax exemption</span>
               </div>
             </div>
             <div className="md-body">

@@ -267,9 +267,9 @@ function useCopy() {
 
 /**
  * The Bank Details cards without the section wrapper.
- *  - columns={3}  -> QR, Bank Details 1, Bank Details 2 side by side
- *  - columns={1}  -> stacked in a sidebar
- *  - combined     -> ONE "Bank Details" card holding BOTH bank accounts
+ * - columns={3}  -> QR, Bank Details 1, Bank Details 2 side by side
+ * - columns={1}  -> stacked in a sidebar
+ * - combined     -> ONE "Bank Details" card holding BOTH bank accounts
  */
 export function BankDetailsCards({ columns = 3, showSubTitle = false, combined = false, darkTitles = false, only = 'all' }) {
   const { copied, handleCopy } = useCopy();

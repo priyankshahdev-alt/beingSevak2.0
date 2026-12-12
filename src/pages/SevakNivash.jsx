@@ -1,93 +1,78 @@
 import { Link } from 'react-router-dom';
 
+const opt = (src) => {
+  if (!src || /^(https?:|data:)/.test(src) || src.includes('/images/opt/')) return src;
+  const clean = src.replace(/^\/?images\//, '');
+  const base = clean.replace(/\.(png|jpe?g|webp|gif)$/i, '');
+  return `/images/opt/${base}.webp`;
+};
+
 const facilities = [
   {
     title: 'Help, Support & Counseling Center',
     desc: 'Professional guidance, emotional support and counseling services for individuals in need.',
     fullDesc: 'Your support helps us provide professional counseling, emotional assistance, guidance, and rehabilitation services for visually impaired, disabled, and underprivileged individuals. Through this facility, we empower beneficiaries to overcome challenges, build confidence, and lead independent lives with dignity and hope.',
-    amount: '',
-    img: '/images/z1.jpeg',
-    side: 'left',
+    img: '/images/opt/z1.webp',
   },
   {
     title: 'Vocational Training & Youth Skill Development Unit',
     desc: 'Supporting skill development and livelihood opportunities for a brighter future.',
     fullDesc: 'This facility provides vocational education, practical skill training, and career guidance to youth and individuals from underserved communities. Your contribution helps create employment opportunities, encourage self-reliance, and empower beneficiaries with the skills needed for a sustainable future.',
-    amount: '',
-    img: '/images/e1.jpeg',
-    side: 'right',
+    img: '/images/opt/e1.webp',
   },
   {
-    title: 'Library – Study and Explore',
+    title: 'Library - Study and Explore',
     desc: 'Providing accessible books, learning resources, and educational opportunities for all.',
     fullDesc: 'This facility provides an inclusive learning space equipped with books, study materials, Braille resources, audio learning tools, and digital educational content. Your support helps visually impaired, disabled, and underprivileged individuals access knowledge, enhance their education, and unlock new opportunities for personal and professional growth.',
-    amount: '',
-    img: '/images/zz.jpeg',
-    side: 'left',
+    img: '/images/opt/zz.webp',
   },
   {
     title: 'BPO & Employment Training Unit',
     desc: 'Creating employment opportunities through professional training and workplace readiness.',
     fullDesc: 'This facility equips visually impaired, disabled, and underprivileged individuals with professional communication, computer, and workplace skills required for BPO and corporate employment opportunities. Your support helps beneficiaries gain industry-relevant training, improve employability, and achieve financial independence through sustainable careers.',
-    amount: '',
-    img: '/images/l1.jpeg',
-    side: 'right',
+    img: '/images/opt/l1.webp',
   },
   {
     title: 'Computer Training Lab',
     desc: 'Providing digital education, computer skills, and technology-based learning opportunities.',
     fullDesc: "This facility equips visually impaired, disabled, and underprivileged individuals with essential computer and digital skills required in today's technology-driven world. Your support helps provide access to computers, assistive technologies, software training, and digital literacy programs, enabling beneficiaries to pursue education, employment, and greater independence.",
-    amount: '',
-    img: '/images/u1.jpeg',
-    side: 'left',
+    img: '/images/opt/u1.webp',
   },
   {
     title: 'Communication & Personality Development Center',
     desc: 'Building confidence, communication skills, and leadership qualities for a brighter future.',
     fullDesc: 'This facility helps individuals enhance their communication, leadership, confidence, and interpersonal skills through structured training and personal development programs. Your support empowers beneficiaries to build self-confidence, improve public interaction, and prepare for educational, professional, and social success.',
-    amount: '',
-    img: '/images/pr1.jpg',
-    side: 'right',
+    img: '/images/opt/pr1.webp',
   },
   {
     title: 'Career Guidance & Placement Center',
     desc: 'Guiding individuals towards meaningful careers and sustainable employment opportunities.',
     fullDesc: 'This facility provides career counseling, job readiness training, placement support, and professional guidance for visually impaired, disabled, and underprivileged individuals. Your support helps beneficiaries identify suitable career paths, develop workplace skills, and connect with employment opportunities, paving the way for financial independence and long-term success.',
-    amount: '',
-    img: '/images/j11.jpeg',
-    side: 'left',
+    img: '/images/opt/j11.webp',
   },
   {
     title: 'AI & Digital Innovation Lab',
     desc: 'Empowering future innovators through AI, technology, and digital skill development.',
     fullDesc: 'This facility provides access to emerging technologies, artificial intelligence, digital tools, and innovation-driven learning opportunities. Your support helps individuals develop future-ready skills, explore digital careers, and participate in a technology-enabled world with confidence and independence.',
-    amount: '',
-    img: '/images/III.png',
-    side: 'right',
+    img: '/images/opt/III.webp',
   },
   {
     title: 'Physiotherapy & Wellness Room',
     desc: 'Supporting physical well-being, mobility, and rehabilitation through specialized care.',
     fullDesc: 'This facility provides physiotherapy, rehabilitation support, and wellness services for visually impaired, disabled, and underprivileged individuals. Your contribution helps improve mobility, physical health, independence, and overall quality of life by ensuring access to essential therapeutic care and wellness resources.',
-    amount: '',
-    img: '/images/y1.jpeg',
-    side: 'left',
+    img: '/images/opt/y1.webp',
   },
   {
     title: 'Women Empowerment & Self Employment Unit',
     desc: 'Empowering women with skills, confidence, and opportunities for self-reliance.',
     fullDesc: 'This facility supports women through skill development, entrepreneurship training, and livelihood opportunities. Your contribution helps women become financially independent, build self-confidence, and create sustainable sources of income for themselves and their families.',
-    amount: '',
-    img: '/images/t2.jpg',
-    side: 'right',
+    img: '/images/opt/t2.webp',
   },
   {
     title: 'Community Kitchen (Rasoi Ghar)',
     desc: 'Providing nutritious meals and food support to those in need with dignity and care.',
     fullDesc: 'This facility serves freshly prepared and nutritious meals to visually impaired individuals, persons with disabilities, underprivileged families, and those facing food insecurity. Your support helps ensure that no one goes hungry while promoting health, dignity, and community care through regular meal assistance programs.',
-    amount: '',
-    img: '/images/s1.jpeg',
-    side: 'left',
+    img: '/images/opt/s1.webp',
   },
 ];
 
@@ -95,251 +80,309 @@ export default function SevakNivash() {
   return (
     <>
       <style>{`
-        .sevak-nivash * { margin: 0; padding: 0; box-sizing: border-box; }
-        .sevak-nivash { font-family: 'Montserrat', sans-serif; background: #fff; color: #111827; overflow-x: hidden; }
-        .sevak-nivash img { width: 100%; display: block; }
+        .sn-page,
+        .sn-page * { box-sizing: border-box; }
+        .sn-page {
+          --ink: #0f2133;
+          --muted: #55677a;
+          --line: #e3ebf2;
+          --accent: #009bd4;
+          --accent-deep: #046fb1;
+          --soft: #f5f9fc;
+          background: #fff;
+          color: var(--ink);
+          font-family: 'Figtree', 'Open Sans', sans-serif;
+          overflow-x: hidden;
+        }
+        .sn-page h1,
+        .sn-page h2,
+        .sn-page h3,
+        .sn-page p { margin: 0; padding: 0; }
+        .sn-page img { display: block; max-width: 100%; }
 
-        .sevak-nivash .tax-box {
-          width: 100%; height: 70px; display: flex; justify-content: center; align-items: center;
-          text-align: center; background: linear-gradient(to right, #009BD4 0%, #0285C3 25%, #046FB1 50%, #074D97 75%, #083D8B 100%);
-          color: #fff; margin: 20px 0; padding: 10px; position: relative; overflow: hidden; transition: 0.4s ease;
-        }
-        .sevak-nivash .tax-box h1 { font-size: 1.4rem; font-weight: 700; font-family: 'Montserrat', sans-serif; position: relative; z-index: 2; }
-        .sevak-nivash .tax-box::before {
-          content: ""; position: absolute; width: 200%; height: 200%;
-          background: radial-gradient(circle, rgba(255,255,255,0.15), transparent);
-          top: -50%; left: -50%; animation: snShine 6s linear infinite;
-        }
-        .sevak-nivash .tax-box:hover { transform: translateY(-5px) scale(1.01); box-shadow: 0 25px 60px rgba(0,163,218,0.35); }
-        @keyframes snShine { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .sn-shell { width: min(1180px, 100%); margin: 0 auto; padding: 0 20px; }
 
-        .sevak-nivash .anndaan-hero-banner { position: relative; width: 100%; height: 700px; overflow: hidden; }
-        .sevak-nivash .anndaan-hero-banner img { width: 100%; height: 700px; object-fit: cover; display: block; }
-        .sevak-nivash .anndaan-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.25), rgba(0,0,0,0.55)); }
-        .sevak-nivash .anndaan-content {
-          position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
-          text-align: center; width: 100%; padding: 20px; z-index: 5;
+        .sn-hero {
+          position: relative;
+          display: flex;
+          align-items: flex-end;
+          min-height: 500px;
+          padding: 120px 0 56px;
+          background: #0b1d2e;
+          overflow: hidden;
         }
-        .sevak-nivash .anndaan-content h1 { font-size: 40px; color: #fff; font-weight: 900; letter-spacing: 5px; text-shadow: 0 15px 35px rgba(0,0,0,0.4); animation: snZoomfade 1.5s ease; }
-        .sevak-nivash .anndaan-content p { color: #fff; font-size: 26px; margin-top: 15px; letter-spacing: 2px; text-shadow: 0 10px 25px rgba(0,0,0,0.4); text-align: center; }
-        @keyframes snZoomfade { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: scale(1); } }
+        .sn-hero > img {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+        .sn-hero::after {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(180deg, rgba(7, 20, 33, 0.45), rgba(7, 20, 33, 0.86));
+        }
+        .sn-hero .sn-shell { position: relative; z-index: 2; }
+        .sn-eyebrow {
+          margin-bottom: 12px;
+          color: #e6f6fd;
+          font-size: 13px;
+          font-weight: 600;
+          text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
+        }
+        .sn-hero h1 {
+          max-width: 900px;
+          color: #fff;
+          font-family: 'Montserrat', sans-serif;
+          font-size: clamp(30px, 4.4vw, 52px);
+          font-weight: 700;
+          line-height: 1.12;
+          letter-spacing: -0.02em;
+        }
+        .sn-hero-text {
+          max-width: 720px;
+          margin-top: 14px;
+          color: rgba(255, 255, 255, 0.82);
+          font-size: 16px;
+          line-height: 1.7;
+        }
+        .sn-btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          min-height: 46px;
+          margin-top: 26px;
+          padding: 0 22px;
+          border: 1px solid transparent;
+          border-radius: 10px;
+          background: var(--accent);
+          color: #fff;
+          font-size: 15px;
+          font-weight: 600;
+          text-decoration: none;
+          transition: background-color 0.2s ease;
+        }
+        .sn-btn:hover { background: #0084b5; }
 
-        .sevak-nivash .sevak-food-main-wrap { width: 100%; background: #fff; }
-        .sevak-nivash .annaseva-hero-zone {
-          position: relative; min-height: 100vh; display: flex; justify-content: center; align-items: center;
-          text-align: center; padding: 80px 8%; overflow: hidden;
-          background: linear-gradient(to bottom right, #ffffff, #f3fbff);
-        }
-        .sevak-nivash .annaseva-hero-content { max-width: 900px; position: relative; z-index: 5; }
-        .sevak-nivash .annaseva-mini-title {
-          display: inline-block; background: #00a3da15; color: #00a3da; padding: 12px 25px;
-          border-radius: 50px; font-weight: 700; letter-spacing: 2px; margin-bottom: 25px;
-        }
-        .sevak-nivash .annaseva-hero-content h1 { font-size: 75px; line-height: 1.1; font-weight: 900; color: #111; margin-bottom: 25px; }
-        .sevak-nivash .annaseva-hero-content p { font-size: 20px; line-height: 1.8; color: #555; margin-bottom: 40px; text-align: justify; }
-        .sevak-nivash .annaseva-hero-buttons { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
-        .sevak-nivash .annaseva-btn-main {
-          padding: 18px 38px; border-radius: 60px; text-decoration: none; font-weight: 700; transition: 0.4s;
-          background: #00a3da; color: #fff; box-shadow: 0 15px 40px #00a3da50;
-        }
-        .sevak-nivash .annaseva-btn-main:hover { transform: translateY(-8px); }
-        .sevak-nivash .annaseva-floating-circle { position: absolute; border-radius: 50%; background: #00a3da12; animation: snFloatmove 8s infinite ease-in-out; }
-        .sevak-nivash .annaseva-floating-circle.one { width: 320px; height: 320px; top: -100px; left: -80px; }
-        .sevak-nivash .annaseva-floating-circle.two { width: 250px; height: 250px; bottom: 40px; right: -50px; }
-        .sevak-nivash .annaseva-floating-circle.three { width: 180px; height: 180px; bottom: 120px; left: 20%; }
-        @keyframes snFloatmove { 50% { transform: translateY(-30px); } }
+        .sn-main { padding: 52px 0 8px; }
 
-        .sevak-nivash .sevak-section { padding: 20px 15px; text-align: center; }
-        .sevak-nivash .sevak-container { display: flex; justify-content: center; gap: 15px; margin-top: 20px; flex-wrap: wrap; }
-        .sevak-nivash .sevak-box {
-          background: linear-gradient(135deg, #009BD4, #083D8B); color: #fff; padding: 25px; width: 500px;
-          border-radius: 8px; transition: 0.3s ease; cursor: pointer; box-shadow: 0 10px 30px rgba(0,90,160,0.25);
+        .sn-vm {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 32px;
+          padding-bottom: 40px;
+          border-bottom: 1px solid var(--line);
         }
-        .sevak-nivash .sevak-box:hover { background: linear-gradient(135deg, #083D8B, #009BD4); transform: translateY(-5px); }
-        .sevak-nivash .sevak-box h3 { margin-bottom: 30px; }
-        .sevak-nivash .sevak-box h3, .sevak-nivash .sevak-box p { color: #fff; }
-        .sevak-nivash .sevak-box p { font-size: 20px; line-height: 1.5; text-align: justify; }
+        .sn-vm h2 {
+          margin-bottom: 10px;
+          color: var(--ink);
+          font-family: 'Montserrat', sans-serif;
+          font-size: 18px;
+          font-weight: 600;
+          line-height: 1.3;
+        }
+        .sn-vm p {
+          color: var(--muted);
+          font-size: 15px;
+          line-height: 1.7;
+          text-align: left;
+        }
 
-        .sevak-nivash .about-sevak { padding: 20px 4%; background: #fff; }
-        .sevak-nivash .section-heading { text-align: center; max-width: 1000px; margin: auto; }
-        .sevak-nivash .section-heading h2 { color: #00a3da; font-size: 42px; margin-bottom: 15px; font-weight: 700; }
-        .sevak-nivash .section-heading p { color: #555; line-height: 1.8; font-size: 16px; text-align: justify; }
-        .sevak-nivash .facility-title { text-align: center; margin: 25px 0 15px; }
-        .sevak-nivash .facility-title h2 { color: #00a3da; font-size: 36px; font-weight: 700; }
-        .sevak-nivash .facility-wrapper { display: flex; gap: 30px; align-items: flex-start; }
+        .sn-about { max-width: 780px; padding: 44px 0 8px; }
+        .sn-about h2,
+        .sn-facilities > h2,
+        .sn-end h2 {
+          color: var(--ink);
+          font-family: 'Montserrat', sans-serif;
+          font-size: clamp(24px, 3vw, 34px);
+          font-weight: 700;
+          line-height: 1.2;
+          letter-spacing: -0.01em;
+        }
+        .sn-about p,
+        .sn-end p {
+          margin-top: 12px;
+          color: var(--muted);
+          font-size: 16px;
+          line-height: 1.75;
+          text-align: left;
+        }
 
-        .sevak-nivash .donation-card {
-          width: 480px; flex-shrink: 0; background: #fff; border-radius: 24px; padding: 14px;
-          box-shadow: 0 15px 35px rgba(0,58,189,0.08), 0 5px 15px rgba(0,0,0,0.05);
-          transition: 0.4s; position: sticky; top: 20px;
+        .sn-facilities { padding: 36px 0 8px; }
+        .sn-list { margin-top: 8px; }
+        .sn-facility {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+          gap: 44px;
+          align-items: center;
+          padding: 36px 0;
+          border-top: 1px solid var(--line);
         }
-        .sevak-nivash .donation-card:hover { transform: translateY(-8px); }
-        .sevak-nivash .facility-image { overflow: hidden; border-radius: 18px; }
-        .sevak-nivash .facility-image img { width: 100%; height: 380px; object-fit: cover; display: block; transition: 0.5s; }
-        .sevak-nivash .donation-card:hover .facility-image img { transform: scale(1.08); }
-        .sevak-nivash .donation-card h3 { color: #00a3da; font-size: 22px; margin-bottom: 12px; }
-        .sevak-nivash .donation-card p { color: #666; line-height: 1.7; text-align: justify; }
-        .sevak-nivash .amount { display: none; }
-        .sevak-nivash .donate-btn {
-          display: block; text-align: center; background: linear-gradient(135deg, #009BD4, #083D8B); color: #fff; text-decoration: none;
-          padding: 14px; border-radius: 12px; font-weight: 600; transition: 0.3s; margin-top: 14px;
+        .sn-facility.is-reverse .sn-media { order: 2; }
+        .sn-facility.is-reverse .sn-copy { order: 1; }
+        .sn-media img {
+          width: 100%;
+          aspect-ratio: 4 / 3;
+          object-fit: cover;
+          border-radius: 12px;
         }
-        .sevak-nivash .donate-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0,90,160,0.35); }
+        .sn-copy h3 {
+          margin-bottom: 12px;
+          color: var(--ink);
+          font-family: 'Montserrat', sans-serif;
+          font-size: clamp(20px, 2.2vw, 24px);
+          font-weight: 700;
+          line-height: 1.28;
+          letter-spacing: -0.01em;
+        }
+        .sn-copy p {
+          color: var(--muted);
+          font-size: 16px;
+          line-height: 1.75;
+          text-align: left;
+        }
 
-        .sevak-nivash .facility-content { flex: 1; display: flex; flex-direction: column; justify-content: center; }
-        .sevak-nivash .facility-tag {
-          display: inline-block; width: fit-content; background: #eef4ff; color: #00a3da;
-          padding: 4px 14px; border-radius: 30px; font-size: 13px; font-weight: 600; margin-bottom: 5px;
+        .sn-end {
+          margin: 40px 0 0;
+          padding: 32px 0 40px;
+          border-top: 1px solid var(--line);
         }
-        .sevak-nivash .facility-content h3 { font-size: 30px; color: #00a3da; line-height: 1.25; margin-bottom: 8px; font-weight: 700; }
-        .sevak-nivash .facility-content h2 { font-size: 30px; color: #00a3da; line-height: 1.25; margin-bottom: 8px; font-weight: 700; }
-        .sevak-nivash .facility-content p { font-size: 18px; line-height: 1.9; color: #555; max-width: 700px; text-align: justify; }
 
-        .sevak-nivash .facility-section { padding: 50px 6%; background: #fff; }
-        .sevak-nivash .facility-section .facility-wrapper { align-items: center; justify-content: space-between; gap: 40px; }
-        .sevak-nivash .facility-section .facility-content { padding-right: 20px; }
-        .sevak-nivash .facility-section .donation-card { width: 480px; border: 1px solid #eee; }
-        .sevak-nivash .facility-section .donation-card h3 { font-size: 22px; }
-        .sevak-nivash .facility-section .amount { display: none; }
+        .sn-tax {
+          margin: 0 0 64px;
+          padding: 18px 20px;
+          border: 1px solid var(--line);
+          border-radius: 12px;
+          background: var(--soft);
+          text-align: center;
+        }
+        .sn-tax p {
+          color: var(--muted);
+          font-size: 14px;
+          line-height: 1.6;
+        }
+        .sn-tax b { color: var(--ink); font-weight: 600; }
 
-        @media (max-width: 991px) {
-          .sevak-nivash .anndaan-hero-banner { height: 350px; }
-          .sevak-nivash .anndaan-hero-banner img { height: 350px; }
-          .sevak-nivash .anndaan-content h1 { font-size: 40px; }
-          .sevak-nivash .anndaan-content p { font-size: 18px; }
-          .sevak-nivash .annaseva-hero-content h1 { font-size: 48px; }
-          .sevak-nivash .facility-wrapper { flex-direction: column; overflow: visible; }
-          .sevak-nivash .donation-card { width: 100%; position: relative; top: 0; overflow: visible; }
-          .sevak-nivash .facility-content h3, .sevak-nivash .facility-content h2 { font-size: 24px; }
-          .sevak-nivash .facility-section .facility-wrapper { gap: 25px; }
-          .sevak-nivash .facility-section .donation-card { width: 100%; overflow: visible; }
+        @media (max-width: 860px) {
+          .sn-vm { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+          .sn-facility { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+          .sn-facility.is-reverse .sn-media { order: 0; }
+          .sn-facility.is-reverse .sn-copy { order: 0; }
         }
-        @media (max-width: 768px) {
-          .sevak-nivash .facility-wrapper { align-items: stretch; overflow: visible; }
-          .sevak-nivash .facility-content { width: 100%; padding-right: 0; }
-          .sevak-nivash .facility-content h3, .sevak-nivash .facility-content h2 { font-size: 24px; }
-          .sevak-nivash .facility-content p { font-size: 16px; }
-          .sevak-nivash .facility-section .donation-card { width: 100%; }
-          .sevak-nivash .about-sevak .facility-wrapper { overflow: visible; }
-          .sevak-nivash .about-sevak { overflow: visible; }
-          .sevak-nivash .facility-section { overflow: visible; }
-        }
-        @media (max-width: 600px) {
-          .sevak-nivash .annaseva-hero-content h1 { font-size: 38px; }
-          .sevak-nivash .sevak-box { width: 100%; }
-          .sevak-nivash .donation-card { position: relative; top: 0; overflow: visible; display: block; visibility: visible; opacity: 1; width: 100%; max-width: 100%; height: auto; transform: none; }
-          .sevak-nivash .donation-card .facility-image { overflow: visible; transform: none; height: auto; }
-          .sevak-nivash .donation-card .facility-image img { height: auto; }          .sevak-nivash .donation-card h3 { display: block; visibility: visible; opacity: 1; overflow: visible; }
-          .sevak-nivash .donation-card p { display: block; visibility: visible; opacity: 1; overflow: visible; }
-          .sevak-nivash .donation-card .amount { display: block; visibility: visible; opacity: 1; overflow: visible; }
-          .sevak-nivash .donation-card .donate-btn { display: block; visibility: visible; opacity: 1; overflow: visible; }
-          .sevak-nivash .facility-section .donation-card { width: 100%; border: 1px solid #eee; }
-          .sevak-nivash .facility-section .facility-wrapper { flex-direction: column; gap: 25px; overflow: visible; }
-          .sevak-nivash .about-sevak .facility-wrapper { flex-direction: column; gap: 25px; overflow: visible; }
-          .sevak-nivash { overflow-x: visible; overflow-y: visible; }
+
+        @media (max-width: 640px) {
+          .sn-hero { min-height: 440px; padding: 96px 0 36px; }
+          .sn-hero h1 { font-size: 30px; }
+          .sn-hero-text { font-size: 15px; }
+          .sn-btn { width: 100%; }
+          .sn-main { padding: 34px 0 4px; }
+          .sn-vm { padding-bottom: 30px; }
+          .sn-about { padding-top: 32px; }
+          .sn-about h2,
+          .sn-facilities > h2,
+          .sn-end h2 { font-size: 24px; }
+          .sn-about p,
+          .sn-end p { font-size: 15px; }
+          .sn-facility { padding: 28px 0; }
+          .sn-copy h3 { font-size: 20px; }
+          .sn-copy p { font-size: 15px; }
+          .sn-tax { margin-bottom: 40px; }
         }
       `}</style>
 
-      <div className="sevak-nivash">
-        <section className="anndaan-hero-banner">
-          <img src="/images/sevaknivash.jpeg" alt="Sevak Niwas Banner" />
-          <div className="anndaan-overlay"></div>
-          <div className="anndaan-content">
-            <br /><br />
-            <h1>Sevakनिवास</h1>
-            <p>Providing Shelter, Care & Opportunities for Independent Living</p>
-          </div>
-        </section>
-
-        <section className="sevak-food-main-wrap">
-          <div className="annaseva-hero-zone">
-            <div className="annaseva-floating-circle one"></div>
-            <div className="annaseva-floating-circle two"></div>
-            <div className="annaseva-floating-circle three"></div>
-            <div className="annaseva-hero-content">
-              <span className="annaseva-mini-title">Being Sevak Charitable Trust</span>
-              <h1>Providing Shelter <br />& Support Through Sevak Niwas</h1>
-              <p>
-                Sevak Niwas offers a safe, accessible, and supportive temporary
-                accommodation facility for visually impaired students. By providing
-                a comfortable living environment, we help students focus on their
-                education, skill development, personal growth, and journey toward
-                an independent and dignified future.
-              </p>
-              <div className="annaseva-hero-buttons">
-                <Link to="/donate" className="annaseva-btn-main">Support Sevak Niwas</Link>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="sevak-section">
-          <div className="sevak-container">
-            <div className="sevak-box">
-              <h3>OUR VISION</h3>
-              <p>To build an inclusive society where every individual, regardless of ability or background, gets equal opportunity to learn, grow, and live with dignity.</p>
-            </div>
-            <div className="sevak-box">
-              <h3>OUR MISSION</h3>
-              <p>To provide education, skill training, employment opportunities, health care, and a supportive environment for overall development and independence.</p>
-            </div>
-          </div>
-        </section>
-
-        <section className="about-sevak">
-          <div className="section-heading">
-            <h2>Sevak Niwas</h2>
-            <p>
-              Sevak Seva Kendra is a one-stop hub with 12 dedicated facilities
-              aimed at education, skill development, employment, wellness,
-              and independent living. We envision a society where every
-              individual is respected, empowered, and included.
+      <div className="sn-page">
+        <section className="sn-hero">
+          <img
+            src={opt('/images/opt/sevaknivash.webp')}
+            alt="Sevak Niwas accommodation and care centre"
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+          />
+          <div className="sn-shell">
+            <p className="sn-eyebrow">Sevak Niwas</p>
+            <h1>Providing shelter and support through Sevak Niwas</h1>
+            <p className="sn-hero-text">
+              Sevak Niwas offers safe, accessible, and supportive temporary accommodation for
+              visually impaired students, so they can focus on education, skill development, and
+              personal growth.
             </p>
-          </div>
-          <div className="facility-title">
-            <h2>OUR FACILITIES & PROGRAMS</h2>
+            <Link to="/donate" className="sn-btn">Support Sevak Niwas</Link>
           </div>
         </section>
 
-        {facilities.map((f, i) => {
-          const Section = i % 2 === 0 ? 'section' : 'section';
-          const sectionClass = i % 2 === 0 ? 'about-sevak' : 'facility-section';
-          return (
-            <section key={i} className={sectionClass}>
-              <div className="facility-wrapper">
-                {f.side === 'left' ? (
-                  <>
-                    <div className="donation-card">
-                      <div className="facility-image">
-                        <img src={f.img} alt={f.title} />
-                      </div>
-                      <Link to="/donate" className="donate-btn">Donate Now</Link>
-                    </div>
-                    <div className="facility-content">
-                      <span className="facility-tag">OUR FACILITY</span>
-                      <h3>{f.title}</h3>
-                      <p>{f.fullDesc}</p>
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <div className="facility-content">
-                      <span className="facility-tag">OUR FACILITY</span>
-                      <h2>{f.title}</h2>
-                      <p>{f.fullDesc}</p>
-                    </div>
-                    <div className="donation-card">
-                      <div className="facility-image">
-                        <img src={f.img} alt={f.title} />
-                      </div>
-                      <Link to="/donate" className="donate-btn">Donate Now</Link>
-                    </div>
-                  </>
-                )}
+        <main className="sn-main">
+          <div className="sn-shell">
+            <section className="sn-vm">
+              <div>
+                <h2>Our vision</h2>
+                <p>
+                  To build an inclusive society where every individual, regardless of ability or
+                  background, gets equal opportunity to learn, grow, and live with dignity.
+                </p>
+              </div>
+              <div>
+                <h2>Our mission</h2>
+                <p>
+                  To provide education, skill training, employment opportunities, health care, and
+                  a supportive environment for overall development and independence.
+                </p>
               </div>
             </section>
-          );
-        })}
+
+            <section className="sn-about">
+              <h2>Sevak Niwas</h2>
+              <p>
+                Sevak Seva Kendra is a one-stop hub with 12 dedicated facilities aimed at
+                education, skill development, employment, wellness, and independent living. We
+                envision a society where every individual is respected, empowered, and included.
+              </p>
+            </section>
+
+            <section className="sn-facilities">
+              <h2>Our facilities and programmes</h2>
+              <div className="sn-list">
+                {facilities.map((facility, index) => (
+                  <article
+                    className={`sn-facility${index % 2 === 1 ? ' is-reverse' : ''}`}
+                    key={facility.title}
+                  >
+                    <div className="sn-media">
+                      <img
+                        src={opt(facility.img)}
+                        alt={facility.title}
+                        loading={index < 2 ? 'eager' : 'lazy'}
+                        decoding="async"
+                      />
+                    </div>
+                    <div className="sn-copy">
+                      <h3>{facility.title}</h3>
+                      <p>{facility.fullDesc}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section className="sn-end">
+              <h2>Help us keep these facilities running</h2>
+              <p>
+                Every contribution supports the classrooms, care services, and daily meals that
+                keep Sevak Niwas open to the people who need it.
+              </p>
+              <Link to="/donate" className="sn-btn">Support Sevak Niwas</Link>
+            </section>
+
+            <section className="sn-tax">
+              <p>
+                Get <b>50% tax exemption</b> on your donation under <b>Section 80G of the Income Tax
+                Act, 1961</b>.
+              </p>
+            </section>
+          </div>
+        </main>
       </div>
     </>
   );

@@ -10,7 +10,7 @@ const PILLARS = [
 const PROGRAMMES = [
   { icon: 'fa-bullhorn', title: 'Awareness Sessions', desc: 'Interactive activities that create awareness about social inequalities and community welfare.' },
   { icon: 'fa-users', title: 'Student Engagement', desc: 'Meaningful participation programmes that encourage kindness and empathy among students.' },
-  { icon: 'fa-hands-holding-heart', title: 'Social Responsibility', desc: 'Inspiring children to become responsible citizens dedicated to building a better society.' },
+  { icon: 'fa-hand-holding-heart', title: 'Social Responsibility', desc: 'Inspiring children to become responsible citizens dedicated to building a better society.' },
 ];
 
 export default function SchoolCollaboration() {
@@ -23,7 +23,6 @@ export default function SchoolCollaboration() {
           <div className="gi-school-grid">
             <div>
               <div className="gi-head">
-                <span className="gi-kicker">Why It Matters</span>
                 <h2>Building compassionate <span>future citizens</span></h2>
                 <p>
                   Instilling compassion, empathy, and social responsibility at an early age helps shape responsible individuals and future leaders.
@@ -91,7 +90,7 @@ export default function SchoolCollaboration() {
           <div className="gi-note-card">
             <h3>Impact beyond the classroom</h3>
             <p>
-              Every session and activity is designed to leave a lasting impression — shaping students into compassionate, responsible, and socially aware citizens who carry the spirit of service into their everyday lives.
+              Every session and activity is designed to leave a lasting impression - shaping students into compassionate, responsible, and socially aware citizens who carry the spirit of service into their everyday lives.
             </p>
           </div>
         </div>
@@ -100,7 +99,6 @@ export default function SchoolCollaboration() {
       <section className="gi-section" style={{ paddingTop: 0 }}>
         <div className="gi-wrap">
           <div className="gi-cta">
-            <span className="gi-eyebrow">Partner With Us</span>
             <h2 style={{ marginTop: '14px' }}>Together, let us inspire the <span>next generation</span></h2>
             <p>
               Invite the Joy Of Giving programme to your school or institute, or co-create a session that fits your students.
