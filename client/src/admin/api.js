@@ -43,7 +43,9 @@ export async function api(path, options = {}) {
     if (!message) {
       message =
         response.status === 404
-          ? 'The admin API is not running. Start the app with `npm run dev`.'
+          ? import.meta.env.DEV
+            ? 'The admin API is not running. Start the app with `npm run dev`.'
+            : 'The admin service is not available right now. Please try again shortly.'
           : `The request failed (${response.status}).`;
     }
 

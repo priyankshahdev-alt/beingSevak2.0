@@ -19,14 +19,14 @@ server/                 all backend code
   scripts/              local API server, realtime proof
   router.js             one dispatcher shared by Vercel and local dev
   drizzle.config.js
-api/[...path].js        the only file Vercel sees; forwards to server/router.js
+api/index.js            the only file Vercel sees; forwards every /api/* rewrite to server/router.js
 scripts/                repo tooling (node_modules link)
 docs/                   project notes
 neon.ts                 Neon project configuration
 vercel.json             install, build, output
 ```
 
-There is exactly one physical `node_modules`, in `client/`. A root junction points at it so `server/`, `db` scripts and Drizzle resolve the same packages without a second install.
+There is exactly one physical `node_modules`, in `client/`, for local development. A root junction points at it so `server/`, `db` scripts and Drizzle resolve the same packages without a second install. On Vercel, the root server dependencies (`drizzle-orm`, `@neondatabase/serverless`, `cloudinary`, `@neon/realtime`, `ws`, `zod`) are installed into a real root `node_modules` so the serverless function bundle includes them.
 
 ## First run
 
@@ -134,6 +134,6 @@ In the browser, the admin Overview uses `useLiveQuery` with a sealed query serve
 
 ## Deploy
 
-**Vercel:** install `npm --prefix client install && node scripts/link-node-modules.mjs`, build `npm --prefix client run build`, output `client/dist`. Add `DATABASE_URL`, `AUTH_SECRET`, `NEON_REALTIME_URL`, `NEON_REALTIME_SECRET`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` (or `CLOUDINARY_URL`) to the project.
+**Vercel:** install `npm --prefix client install && npm ci --omit=dev --no-audit --no-fund`, build `npm --prefix client run build`, output `client/dist`. `vercel.json` routes `/api/*` to `api/index.js` and excludes the API namespace from the SPA fallback. Add `DATABASE_URL`, `AUTH_SECRET`, `NEON_REALTIME_URL`, `NEON_REALTIME_SECRET`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` (or `CLOUDINARY_URL`) to the project.
 
 **GitHub Action:** `.github/workflows/deploy-being.yml` builds the client and rsyncs `client/dist/` to the EC2 host. That uploads the static site only — `/api/*` needs the Vercel deployment or a Node process on the same host, and the domain must point at whichever one serves both.

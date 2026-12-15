@@ -19,7 +19,7 @@ import { send } from './lib/http.js';
 
 /**
  * One dispatcher for both environments:
- * - Vercel: api/[...path].js forwards every /api/* request here.
+ * - Vercel: api/index.js forwards every /api/* request (via vercel.json rewrite) here.
  * - Local dev: server/scripts/dev-api.mjs mounts this on port 3001.
  */
 const routes = [

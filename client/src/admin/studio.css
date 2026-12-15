@@ -2601,12 +2601,18 @@ html.adm-scroll::-webkit-scrollbar-thumb {
   position: relative;
   z-index: 1;
   width: min(440px, 100%);
+  max-width: 100%;
+  min-width: 0;
   padding: 34px 32px 30px;
   border: 1px solid var(--line);
   border-radius: 28px;
   background: rgba(255, 253, 251, 0.95);
   box-shadow: 0 24px 70px rgba(11, 27, 51, 0.1);
   backdrop-filter: blur(6px);
+}
+
+.studio-auth-card .adm-alert {
+  overflow-wrap: anywhere;
 }
 
 .studio-auth-brand {

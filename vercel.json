@@ -1,8 +1,14 @@
 {
-  "installCommand": "npm --prefix client install && node scripts/link-node-modules.mjs --replace",
+  "installCommand": "npm --prefix client install && npm ci --omit=dev --no-audit --no-fund",
   "buildCommand": "npm --prefix client run build",
   "outputDirectory": "client/dist",
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "server/**"
+    }
+  },
   "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
 }
