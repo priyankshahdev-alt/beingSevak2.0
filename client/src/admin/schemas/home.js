@@ -15,6 +15,7 @@ export const HOME_SCHEMA = {
           key: 'slides',
           label: 'Slides',
           itemLabel: 'Slide',
+          maxItems: 12,
           fields: [
             { type: 'image', key: 'image', label: 'Background image' },
             { type: 'text', key: 'alt', label: 'Alt text (optional)' },

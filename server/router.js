@@ -5,6 +5,7 @@ import logout from './api/admin/logout.js';
 import me from './api/admin/me.js';
 import password from './api/admin/password.js';
 import overview from './api/admin/overview.js';
+import activity from './api/admin/activity.js';
 import settings from './api/admin/settings.js';
 import upload from './api/admin/upload.js';
 import notices from './api/admin/notices.js';
@@ -29,6 +30,7 @@ const routes = [
   [/^\/api\/admin\/me\/?$/, me],
   [/^\/api\/admin\/password\/?$/, password],
   [/^\/api\/admin\/overview\/?$/, overview],
+  [/^\/api\/admin\/activity\/?$/, activity],
   [/^\/api\/admin\/settings\/?$/, settings],
   [/^\/api\/admin\/upload\/?$/, upload],
   [/^\/api\/admin\/notices\/?$/, notices],

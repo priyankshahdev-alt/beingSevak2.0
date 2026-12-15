@@ -59,14 +59,17 @@ The admin is at **http://localhost:5180/admin**. It is not linked from the publi
 
 The admin has:
 
+- **Dashboard** — published sections, media uploads, last publish, recent changes and a page grid.
 - **Home** — 18 editable sections (hero, about, ticker, appeals, stories, celebrity notes, metro, partners, stats, testimonials, updates, projects, newsletter).
 - **Missions** — hero, stat strip, about, feature cards, gallery and donate copy, using the existing mission template.
 - **About** and **Mission / Vision** — full page editors.
 - **Pages** — every imported record; mission rows open the mission editor.
+- **Activity** — the real audit trail of page, media and account changes.
+- **Version history** — every save keeps the previous snapshot; load any earlier version into the editor and publish it again when ready.
 
-Every editor has a sticky **live preview** beside the form: images, text, lists, uploads and deletes update as you type. Saving clears the content cache, tells open public tabs to refetch, and the live page shows the update on refresh.
+Every editor has a sticky **live preview** with desktop, tablet and mobile sizes. The preview is built from the unsaved draft, so it reflects edits before you publish. Saving clears the content cache, tells open public tabs to refetch, and the live page shows the update on refresh. Leaving a page with unsaved edits asks for confirmation.
 
-Impact-story and static-page editors come next. New uploads go to Cloudinary; images are resized to 1600px and converted to WebP in the browser first, and files are limited to 2.5 MB. The `media` table stores the Cloudinary URL and public id.
+New uploads go to Cloudinary; images are resized to 1600px and converted to WebP in the browser first, and files are limited to 2.5 MB. The `media` table stores the Cloudinary URL and public id. Imported pages without a section editor remain linked and are shown as read-only in the studio.
 
 ## Images on Cloudinary
 

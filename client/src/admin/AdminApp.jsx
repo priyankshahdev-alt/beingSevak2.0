@@ -4,13 +4,16 @@ import { RealtimeProvider } from '@neon/realtime-react';
 import { api } from './api';
 import { realtimeClient } from './realtime';
 import './admin.css';
+import './studio.css';
 import AdminLogin from './AdminLogin';
 import AdminShell from './AdminShell';
 import Overview from './Overview';
+import Activity from './Activity';
 import PagesList from './PagesList';
 import PageEditor from './PageEditor';
 import ChangePassword from './ChangePassword';
 import { Alert, EmptyState, SkeletonRows } from './ui';
+import { ToastProvider } from './Toast';
 
 function Splash() {
   return (
@@ -179,6 +182,7 @@ export default function AdminApp() {
         }
       >
         <Route index element={<Overview />} />
+        <Route path="activity" element={<Activity />} />
         <Route path="home" element={<HomeRedirect />} />
         <Route path="pages" element={<PagesList />} />
         <Route path="pages/:id" element={<PageEditor />} />
@@ -188,7 +192,9 @@ export default function AdminApp() {
     </Routes>
   );
 
-  if (!realtimeClient) return routes;
+  const app = <ToastProvider>{routes}</ToastProvider>;
 
-  return <RealtimeProvider client={realtimeClient}>{routes}</RealtimeProvider>;
+  if (!realtimeClient) return app;
+
+  return <RealtimeProvider client={realtimeClient}>{app}</RealtimeProvider>;
 }

@@ -1,6 +1,6 @@
-import { eq } from 'drizzle-orm';
+import { desc, eq } from 'drizzle-orm';
 import { getDb } from '../../../lib/db.js';
-import { contentVersions, pages } from '../../../db/schema.js';
+import { adminUsers, contentVersions, pages } from '../../../db/schema.js';
 import { ApiError, clientIp, readJson, route, send } from '../../../lib/http.js';
 import { requireAdmin } from '../../../lib/auth.js';
 import { pageUpdateInput } from '../../../lib/schemas.js';
@@ -25,7 +25,21 @@ export default route(async (req, res) => {
   if (!current) throw new ApiError(404, 'That record was not found.');
 
   if (method === 'GET') {
-    return send(res, 200, { page: current });
+    const versions = await db
+      .select({
+        id: contentVersions.id,
+        version: contentVersions.version,
+        createdAt: contentVersions.createdAt,
+        createdBy: adminUsers.email,
+        data: contentVersions.data,
+      })
+      .from(contentVersions)
+      .leftJoin(adminUsers, eq(contentVersions.createdBy, adminUsers.id))
+      .where(eq(contentVersions.pageId, id))
+      .orderBy(desc(contentVersions.version))
+      .limit(20);
+
+    return send(res, 200, { page: current, versions });
   }
 
   if (method === 'PUT' || method === 'PATCH') {

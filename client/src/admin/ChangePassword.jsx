@@ -49,12 +49,13 @@ export default function ChangePassword() {
     <>
       <header className="adm-page-head">
         <div>
+          <span className="studio-eyebrow">Account</span>
           <h1>Password</h1>
           <p>Signed in as {user.email}. Other devices are signed out after a change.</p>
         </div>
       </header>
 
-      <div style={{ maxWidth: 440 }}>
+      <div style={{ maxWidth: 480 }}>
         {user.mustChangePassword ? (
           <div style={{ marginBottom: 16 }}>
             <Alert tone="info" icon="fa-key">
@@ -79,7 +80,7 @@ export default function ChangePassword() {
           </div>
         ) : null}
 
-        <form className="adm-card adm-card-body" onSubmit={handleSubmit}>
+        <form className="studio-form-card" onSubmit={handleSubmit}>
           <div className="adm-field">
             <label className="adm-label" htmlFor="adm-current">
               Current password

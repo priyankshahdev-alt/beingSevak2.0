@@ -80,6 +80,7 @@ export const MISSION_SCHEMA = {
           key: 'photos',
           label: 'Photos',
           itemLabel: 'Photo',
+          maxItems: 8,
           fields: [
             { type: 'image', key: 'src', label: 'Image' },
             { type: 'text', key: 'alt', label: 'Alt text' },

@@ -29,94 +29,89 @@ export default function AdminLogin({ initialError, onSignedIn }) {
   return (
     <div className="adm">
       <main className="adm-auth">
-        <aside className="adm-auth-media" aria-hidden="true">
-          <img src="https://res.cloudinary.com/dtd7q0yi/image/upload/f_auto,q_auto/v1797246192/Beingsevak/images/opt/annapurna_1.webp" alt="" />
-          <div className="adm-auth-media-foot">
-            <h2>Content from the field, kept current.</h2>
-            <p>
-              Photos, reports and mission pages for Being Sevak Charitable Trust, edited in one
-              place.
-            </p>
-          </div>
-        </aside>
+        <span className="studio-auth-blob is-one" aria-hidden="true" />
+        <span className="studio-auth-blob is-two" aria-hidden="true" />
 
-        <div className="adm-auth-main">
-          <div className="adm-auth-box">
-            <div className="adm-brand">
-              <img src="https://res.cloudinary.com/dtd7q0yi/image/upload/f_auto,q_auto/v1797246326/Beingsevak/logo11.webp" alt="" />
-              <div className="adm-brand-copy">
-                <span className="adm-brand-name">Being Sevak Charitable Trust</span>
-                <span className="adm-brand-role">Content admin</span>
-              </div>
+        <div className="studio-auth-card">
+          <div className="studio-auth-brand">
+            <span className="studio-auth-logo">
+              <img
+                src="https://res.cloudinary.com/dtd7q0yi/image/upload/f_auto,q_auto/v1797246326/Beingsevak/logo11.webp"
+                alt=""
+              />
+            </span>
+            <div>
+              <div className="studio-auth-brand-name">Being Sevak</div>
+              <div className="studio-auth-brand-role">Charitable Trust</div>
+            </div>
+          </div>
+
+          <span className="studio-eyebrow">Admin access</span>
+          <h1>Content Studio</h1>
+          <p>Sign in to edit the website, preview changes and publish to the live site.</p>
+
+          {error ? (
+            <div className="studio-auth-error">
+              <Alert tone="error" icon="fa-triangle-exclamation">
+                {error}
+              </Alert>
+            </div>
+          ) : null}
+
+          <form className="studio-auth-form" onSubmit={handleSubmit}>
+            <div className="adm-field">
+              <label className="adm-label" htmlFor="adm-email">
+                Email address
+              </label>
+              <input
+                id="adm-email"
+                className="adm-input"
+                type="email"
+                name="email"
+                autoComplete="username"
+                inputMode="email"
+                autoCapitalize="none"
+                spellCheck="false"
+                required
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+              />
             </div>
 
-            <h1>Sign in</h1>
-            <p>Use the staff account to edit the website.</p>
-
-            {error ? (
-              <div className="adm-auth-error">
-                <Alert tone="error" icon="fa-triangle-exclamation">
-                  {error}
-                </Alert>
-              </div>
-            ) : null}
-
-            <form onSubmit={handleSubmit} noValidate={false}>
-              <div className="adm-field">
-                <label className="adm-label" htmlFor="adm-email">
-                  Email
+            <div className="adm-field">
+              <div className="adm-field-row">
+                <label className="adm-label" htmlFor="adm-password">
+                  Password
                 </label>
-                <input
-                  id="adm-email"
-                  className="adm-input"
-                  type="email"
-                  name="email"
-                  autoComplete="username"
-                  inputMode="email"
-                  autoCapitalize="none"
-                  spellCheck="false"
-                  required
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                />
+                <button
+                  type="button"
+                  className="adm-link-btn"
+                  onClick={() => setShowPassword((value) => !value)}
+                  aria-pressed={showPassword}
+                >
+                  {showPassword ? 'Hide' : 'Show'}
+                </button>
               </div>
+              <input
+                id="adm-password"
+                className="adm-input"
+                type={showPassword ? 'text' : 'password'}
+                name="password"
+                autoComplete="current-password"
+                required
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+              />
+            </div>
 
-              <div className="adm-field">
-                <div className="adm-field-row">
-                  <label className="adm-label" htmlFor="adm-password">
-                    Password
-                  </label>
-                  <button
-                    type="button"
-                    className="adm-link-btn"
-                    onClick={() => setShowPassword((value) => !value)}
-                    aria-pressed={showPassword}
-                  >
-                    {showPassword ? 'Hide' : 'Show'}
-                  </button>
-                </div>
-                <input
-                  id="adm-password"
-                  className="adm-input"
-                  type={showPassword ? 'text' : 'password'}
-                  name="password"
-                  autoComplete="current-password"
-                  required
-                  value={password}
-                  onChange={(event) => setPassword(event.target.value)}
-                />
-              </div>
+            <button className="studio-auth-submit" type="submit" disabled={busy}>
+              {busy ? 'Signing in…' : 'Sign in'}
+            </button>
+          </form>
 
-              <button className="adm-btn adm-btn-block" type="submit" disabled={busy}>
-                {busy ? 'Signing in…' : 'Sign in'}
-              </button>
-            </form>
-
-            <p className="adm-auth-help">
-              Authorised staff only. If you are locked out, ask the site owner to reset your
-              password.
-            </p>
-          </div>
+          <p className="studio-auth-help">
+            Authorised staff only. If you are locked out, ask the site owner to reset your password.
+          </p>
         </div>
       </main>
     </div>
