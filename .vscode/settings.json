@@ -1,0 +1,15 @@
+{
+  "files.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    ".kilo": true,
+    ".taste-skill": true,
+    ".neon": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    ".taste-skill": true
+  },
+  "explorer.compactFolders": false
+}
