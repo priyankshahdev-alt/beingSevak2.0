@@ -1,5 +1,5 @@
 {
-  "installCommand": "npm --prefix client install && npm ci --omit=dev --no-audit --no-fund",
+  "installCommand": "npm ci --omit=dev --no-audit --no-fund && npm --prefix client ci --include=dev --no-audit --no-fund",
   "buildCommand": "npm --prefix client run build",
   "outputDirectory": "client/dist",
   "functions": {

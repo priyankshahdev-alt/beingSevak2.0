@@ -134,6 +134,6 @@ In the browser, the admin Overview uses `useLiveQuery` with a sealed query serve
 
 ## Deploy
 
-**Vercel:** install `npm --prefix client install && npm ci --omit=dev --no-audit --no-fund`, build `npm --prefix client run build`, output `client/dist`. `vercel.json` routes `/api/*` to `api/index.js` and excludes the API namespace from the SPA fallback. Add `DATABASE_URL`, `AUTH_SECRET`, `NEON_REALTIME_URL`, `NEON_REALTIME_SECRET`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` (or `CLOUDINARY_URL`) to the project.
+**Vercel:** install `npm ci --omit=dev --no-audit --no-fund && npm --prefix client ci --include=dev --no-audit --no-fund`, build `npm --prefix client run build`, output `client/dist`. The root install must run before the client install so it cannot clear a cached root `node_modules` link into the client. `vercel.json` routes `/api/*` to `api/index.js` and excludes the API namespace from the SPA fallback. Add `DATABASE_URL`, `AUTH_SECRET`, `NEON_REALTIME_URL`, `NEON_REALTIME_SECRET`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` (or `CLOUDINARY_URL`) to the project.
 
 **GitHub Action:** `.github/workflows/deploy-being.yml` builds the client and rsyncs `client/dist/` to the EC2 host. That uploads the static site only — `/api/*` needs the Vercel deployment or a Node process on the same host, and the domain must point at whichever one serves both.
