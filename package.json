@@ -14,10 +14,10 @@
   },
   "scripts": {
     "setup": "npm --prefix client install && node scripts/link-node-modules.mjs",
-    "postinstall": "node scripts/ci-postinstall.mjs",
+    "postinstall": "node scripts/link-node-modules.mjs --soft",
     "dev": "node scripts/link-node-modules.mjs && node scripts/dev.mjs",
     "dev:api": "node server/scripts/dev-api.mjs",
-    "build": "node scripts/link-node-modules.mjs && npm --prefix client run build && node scripts/mirror-dist.mjs",
+    "build": "node scripts/link-node-modules.mjs && npm --prefix client run build",
     "lint": "node scripts/link-node-modules.mjs && npm --prefix client run lint",
     "preview": "node scripts/link-node-modules.mjs && npm --prefix client run preview",
     "db:generate": "node scripts/link-node-modules.mjs && drizzle-kit generate --config=server/drizzle.config.js",
