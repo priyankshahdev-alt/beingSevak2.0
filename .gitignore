@@ -35,3 +35,8 @@ server/cloudinary-map.json
 *.sln
 *.sw?
 .neon
+
+
+.env.local
+.env.example
+.env

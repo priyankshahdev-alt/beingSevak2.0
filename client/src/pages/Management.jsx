@@ -7,7 +7,7 @@ gsap.registerPlugin(ScrollTrigger);
 const LEADERS = [
   { name: 'Priyank Shah', role: 'Founder & Chairperson', image: 'https://res.cloudinary.com/dtd7q0yi/image/upload/f_auto,q_auto/v1797246282/Beingsevak/images/priyank-shah.webp' },
   { name: 'Shweta Shah', role: 'President', image: 'https://res.cloudinary.com/dtd7q0yi/image/upload/f_auto,q_auto/v1797246306/Beingsevak/images/swethashah.webp' },
-  { name: 'Riddhi Patel', role: 'Treasurer', image: 'https://res.cloudinary.com/dtd7q0yi/image/upload/f_auto,q_auto/v1797246287/Beingsevak/images/riddhi.webp' },
+  { name: '', role: 'Treasurer', image: '' },
 ];
 
 const CORE_TEAM = [
@@ -94,7 +94,7 @@ const Management = () => {
       });
 
       /* ---------- FOUNDER ---------- */
-      gsap.from('.mgt-founder-content > *', {
+      gsap.from('.mgt-founder-content > *, .mgt-founder-body > *', {
         y: 26,
         autoAlpha: 0,
         duration: 0.7,
@@ -206,27 +206,27 @@ const Management = () => {
         .mgt-section-head p{max-width:560px;margin:0 auto;font-size:15.5px;line-height:1.75;text-align:center;color:#5f7183}
 
         /* ---------- FOUNDER ---------- */
-        .mgt-founder{padding:clamp(56px,7vw,100px) 20px}
-        .mgt-founder-inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:360px minmax(0,1fr);gap:clamp(30px,4.5vw,60px);align-items:center}
-        .mgt-founder-media{position:relative}
-        .mgt-founder-media img{display:block;width:100%;aspect-ratio:4 / 5;object-fit:cover;object-position:top center;border-radius:26px;background:#eaf4f9;box-shadow:0 34px 62px -36px rgba(3,22,62,.6)}
-        .mgt-founder-media::before{content:'';position:absolute;inset:20px -16px -16px 20px;border:2px solid rgba(0,163,218,.32);border-radius:26px;z-index:-1}
-        .mgt-founder-badge{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.94);box-shadow:0 18px 34px -20px rgba(3,22,62,.6)}
-        .mgt-founder-badge i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(0,163,218,.12);color:#00a3da;font-size:14px}
-        .mgt-founder-badge strong{display:block;font-family:'Montserrat',sans-serif;font-size:12.5px;line-height:1.2;color:#03163e}
-        .mgt-founder-badge span{display:block;margin-top:2px;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#7a8b9a}
-        .mgt-founder-content h2{margin:14px 0 6px;font-family:'Montserrat',sans-serif;font-size:clamp(30px,3.6vw,44px);font-weight:800;letter-spacing:-.02em;color:#03163e}
-        .mgt-page .mgt-founder-role{margin:0 0 22px;font-family:'Montserrat',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#00a3da}
-        .mgt-founder-quote{margin:0 0 22px;padding:18px 22px;border-left:3px solid #00a3da;border-radius:0 16px 16px 0;background:#f4fafd;font-size:16px;line-height:1.75;color:#0f2c4a}
-        .mgt-founder-content p{font-size:15px;line-height:1.85;text-align:left;color:#5b6b7b;margin-bottom:12px}
-        .mgt-founder-content p:last-child{margin-bottom:0}
+        .mgt-founder{padding:clamp(48px,5vw,76px) 20px clamp(16px,2vw,28px)}
+        .mgt-founder-inner{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:minmax(0,0.92fr) minmax(0,1.08fr);gap:clamp(32px,5vw,68px);align-items:start}
+        .mgt-founder-eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 14px 8px 12px;border-radius:999px;background:rgba(0,163,218,.09);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1;color:#007c9f}
+        .mgt-founder-content h2{margin:16px 0 6px;font-family:'Montserrat',sans-serif;font-size:clamp(30px,3.6vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.1;color:#03163e}
+        .mgt-page .mgt-founder-role{margin:0 0 24px;font-family:'Montserrat',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#00a3da}
+        .mgt-founder-quote{margin:0;padding:22px 24px;border-left:3px solid #00a3da;border-radius:0 16px 16px 0;background:linear-gradient(135deg,#f4fafd,#eef8fc);font-size:16px;line-height:1.75;color:#0f2c4a}
+        .mgt-founder-body{display:flex;flex-direction:column;gap:16px;padding-top:8px}
+        .mgt-founder-body p{font-size:15.5px;line-height:1.9;text-align:left;color:#5b6b7b;margin:0}
+        .mgt-founder-body p:first-child{font-size:16.5px;line-height:1.85;color:#1c3a56;font-weight:500}
+        .mgt-founder-body p + p{padding-top:16px;border-top:1px solid #e8f0f5}
 
         /* ---------- TEAM ---------- */
-        .mgt-team{padding:clamp(56px,7vw,96px) 20px;background:linear-gradient(180deg,#f5fafd 0%,#ffffff 100%)}
+        .mgt-team{padding:clamp(28px,3.5vw,48px) 20px clamp(56px,7vw,96px);background:linear-gradient(180deg,#f5fafd 0%,#ffffff 100%)}
         .mgt-team-inner{max-width:1180px;margin:0 auto}
         .mgt-lead-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:980px;margin:0 auto}
         .mgt-lead-card{position:relative;overflow:hidden;border-radius:24px;aspect-ratio:4 / 4.6;background:#eaf4f9;box-shadow:0 24px 48px -34px rgba(3,22,62,.55);transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s ease}
         .mgt-lead-card:hover{transform:translateY(-6px);box-shadow:0 32px 58px -30px rgba(3,22,62,.5)}
+        .mgt-lead-card.is-empty{background:linear-gradient(145deg,#f4fafd,#e6f2f9);box-shadow:inset 0 0 0 1px rgba(0,163,218,.14),0 24px 48px -34px rgba(3,22,62,.35);cursor:default}
+        .mgt-lead-card.is-empty::after{display:none}
+        .mgt-lead-card.is-empty:hover{box-shadow:inset 0 0 0 1px rgba(0,163,218,.22),0 32px 58px -30px rgba(3,22,62,.4)}
+        .mgt-lead-card.is-empty .mgt-lead-info p{color:#007c9f}
         .mgt-lead-card img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .7s cubic-bezier(.22,1,.36,1)}
         .mgt-lead-card:hover img{transform:scale(1.05)}
         .mgt-lead-card::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,22,62,0) 46%,rgba(3,22,62,.42) 70%,rgba(3,22,62,.9) 100%)}
@@ -270,14 +270,13 @@ const Management = () => {
 
         /* ---------- RESPONSIVE ---------- */
         @media (max-width:1024px){
-          .mgt-founder-inner{grid-template-columns:300px minmax(0,1fr)}
+          .mgt-founder-inner{grid-template-columns:minmax(0,1fr)}
           .mgt-core-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
           .mgt-values-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
           .mgt-quotes-grid{grid-template-columns:1fr;max-width:640px;margin:0 auto}
         }
         @media (max-width:860px){
-          .mgt-founder-inner{grid-template-columns:1fr;max-width:540px}
-          .mgt-founder-media{max-width:340px;margin:0 auto}
+          .mgt-founder-inner{max-width:620px}
           .mgt-lead-info{padding:16px}
           .mgt-lead-info h3{font-size:16px}
           .mgt-lead-info p{font-size:9.5px;gap:7px}
@@ -286,6 +285,7 @@ const Management = () => {
         @media (max-width:700px){
           .mgt-lead-grid{grid-template-columns:1fr;max-width:520px;gap:12px}
           .mgt-lead-card{display:flex;align-items:center;gap:14px;aspect-ratio:auto;padding:12px;border:1px solid #e6eef4;border-radius:18px;background:#fff;box-shadow:0 14px 30px -30px rgba(3,22,62,.55)}
+          .mgt-lead-card.is-empty{min-height:88px}
           .mgt-lead-card::after{display:none}
           .mgt-lead-card img{flex:0 0 64px;width:64px;height:64px;border-radius:50%;border:2px solid rgba(0,163,218,.25)}
           .mgt-lead-info{position:static;padding:0}
@@ -299,7 +299,6 @@ const Management = () => {
           .mgt-hero-desc{font-size:14.5px}
           .mgt-core-grid{grid-template-columns:1fr;max-width:520px}
           .mgt-values-grid{grid-template-columns:1fr}
-          .mgt-founder-badge{padding:8px 12px}
           .mgt-quote{padding:24px}
         }
       `}</style>
@@ -322,12 +321,18 @@ const Management = () => {
         <section className="mgt-founder" aria-labelledby="mgt-founder-name">
           <div className="mgt-founder-inner">
             <div className="mgt-founder-content">
+              <span className="mgt-founder-eyebrow">
+                <span className="mgt-dot" aria-hidden="true" />
+                Founder &amp; Chairperson
+              </span>
               <h2 id="mgt-founder-name">Priyank Shah</h2>
               <p className="mgt-founder-role">Being Sevak Charitable Trust</p>
               <blockquote className="mgt-founder-quote">
                 Our mission is to serve humanity with compassion, dignity, and purpose,
                 ensuring that no individual is left behind.
               </blockquote>
+            </div>
+            <div className="mgt-founder-body">
               <p>
                 Being Sevak Charitable Trust is driven by a vision of creating meaningful
                 social impact through healthcare, education, environmental sustainability,
@@ -361,20 +366,31 @@ const Management = () => {
             </header>
 
             <div className="mgt-lead-grid">
-              {LEADERS.map((leader) => (
-                <article className="mgt-lead-card" key={leader.name}>
-                  <img
-                    src={leader.image}
-                    alt={`${leader.name}, ${leader.role}`}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <div className="mgt-lead-info">
-                    <h3>{leader.name}</h3>
-                    <p>{leader.role}</p>
-                  </div>
-                </article>
-              ))}
+              {LEADERS.map((leader, index) => {
+                const isEmpty = !leader.name && !leader.image;
+                return (
+                  <article
+                    className={`mgt-lead-card${isEmpty ? ' is-empty' : ''}`}
+                    key={leader.name || `empty-${index}`}
+                    aria-hidden={isEmpty || undefined}
+                  >
+                    {leader.image && (
+                      <img
+                        src={leader.image}
+                        alt={`${leader.name}, ${leader.role}`}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    )}
+                    {(!isEmpty || leader.role) && (
+                      <div className="mgt-lead-info">
+                        {leader.name && <h3>{leader.name}</h3>}
+                        {leader.role && <p>{leader.role}</p>}
+                      </div>
+                    )}
+                  </article>
+                );
+              })}
             </div>
 
             <div className="mgt-core-label">
