@@ -1,4 +1,8 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import QrZoomModal from './QrZoomModal';
+
+const FOOTER_QR_IMAGE = 'https://res.cloudinary.com/dtd7q0yi/image/upload/f_auto,q_auto/v1797246254/Beingsevak/images/opt/Qrcode.webp';
 
 const ABOUT_LINKS = [
   { label: 'About BSCT', to: '/about' },
@@ -34,6 +38,7 @@ const SOCIAL_LINKS = [
 
 export default function Footer() {
   const year = new Date().getFullYear();
+  const [qrOpen, setQrOpen] = useState(false);
 
   return (
     <footer className="footer">
@@ -127,10 +132,18 @@ export default function Footer() {
             <span>Download Brochure</span>
             <i className="fas fa-arrow-right footer-brochure-arrow" aria-hidden="true"></i>
           </a>
-          <div className="footer-qr">
-            <img src="https://res.cloudinary.com/dtd7q0yi/image/upload/f_auto,q_auto/v1797246254/Beingsevak/images/opt/Qrcode.webp" alt="QR code to donate to Being Sevak Charitable Trust" />
+          <button
+            type="button"
+            className="footer-qr"
+            onClick={() => setQrOpen(true)}
+            aria-label="Enlarge donation QR code"
+          >
+            <img
+              src={FOOTER_QR_IMAGE}
+              alt="QR code to donate to Being Sevak Charitable Trust"
+            />
             <span>Scan to Donate</span>
-          </div>
+          </button>
         </div>
       </div>
 
@@ -141,6 +154,38 @@ export default function Footer() {
           <Link to="/terms">Terms &amp; Conditions</Link>
         </div>
       </div>
+
+      <QrZoomModal
+        open={qrOpen}
+        image={FOOTER_QR_IMAGE}
+        caption="Scan to Donate via UPI"
+        onClose={() => setQrOpen(false)}
+      />
+
+      <style>{`
+        button.footer-qr {
+          background: none;
+          border: 0;
+          padding: 0;
+          font: inherit;
+          color: inherit;
+          cursor: zoom-in;
+          text-align: left;
+        }
+        button.footer-qr img {
+          transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        button.footer-qr:hover img,
+        button.footer-qr:focus-visible img {
+          transform: translateY(-2px);
+          box-shadow: 0 22px 38px -18px rgba(0, 155, 212, 0.7);
+        }
+        button.footer-qr:focus-visible {
+          outline: 2px solid #57cdf1;
+          outline-offset: 4px;
+          border-radius: 12px;
+        }
+      `}</style>
     </footer>
   );
 }

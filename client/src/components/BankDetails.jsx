@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import BANK_DETAILS from '../data/bankDetails';
+import QrZoomModal from './QrZoomModal';
 
 const CARD_STYLES = `
   .bd-card {
@@ -90,6 +91,18 @@ const CARD_STYLES = `
     object-fit: contain;
     image-rendering: crisp-edges;
     display: block;
+  }
+  .bd-qr-wrapper {
+    position: relative;
+    cursor: zoom-in;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .bd-qr-wrapper:hover,
+  .bd-qr-wrapper:focus-visible {
+    border-color: #009BD4;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(0, 155, 212, 0.18);
+    outline: none;
   }
   .bd-qr-caption {
     font-size: 14px;
@@ -273,6 +286,7 @@ function useCopy() {
  */
 export function BankDetailsCards({ columns = 3, showSubTitle = false, combined = false, darkTitles = false, only = 'all' }) {
   const { copied, handleCopy } = useCopy();
+  const [qrModal, setQrModal] = useState(null);
 
   const qrCard = BANK_DETAILS.cards.find((c) => c.id === 'qr');
   const bankCards = BANK_DETAILS.cards.filter((c) => c.id !== 'qr');
@@ -311,7 +325,19 @@ export function BankDetailsCards({ columns = 3, showSubTitle = false, combined =
         {card.title}
       </h3>
       <div className="bd-card-body">
-        <div className="bd-qr-wrapper">
+        <div
+          className="bd-qr-wrapper"
+          role="button"
+          tabIndex={0}
+          aria-label="Enlarge donation QR code"
+          onClick={() => setQrModal({ image: card.qrImage, caption: card.caption })}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setQrModal({ image: card.qrImage, caption: card.caption });
+            }
+          }}
+        >
           <img
             src={card.qrImage}
             alt="UPI QR Code for Donation"
@@ -387,6 +413,15 @@ export function BankDetailsCards({ columns = 3, showSubTitle = false, combined =
     </>
   );
 
+  const qrModalEl = (
+    <QrZoomModal
+      open={!!qrModal}
+      image={qrModal?.image}
+      caption={qrModal?.caption}
+      onClose={() => setQrModal(null)}
+    />
+  );
+
   if (combined) {
     const showQr = only !== 'banks' && !!qrCard;
     const showBanks = only !== 'qr';
@@ -412,6 +447,7 @@ export function BankDetailsCards({ columns = 3, showSubTitle = false, combined =
           </div>
           )}
         </div>
+        {qrModalEl}
       </>
     );
   }
@@ -435,6 +471,7 @@ export function BankDetailsCards({ columns = 3, showSubTitle = false, combined =
           );
         })}
       </div>
+      {qrModalEl}
     </>
   );
 }

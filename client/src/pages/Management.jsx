@@ -7,13 +7,12 @@ gsap.registerPlugin(ScrollTrigger);
 const LEADERS = [
   { name: 'Priyank Shah', role: 'Founder & Chairperson', image: 'https://res.cloudinary.com/dtd7q0yi/image/upload/f_auto,q_auto/v1797246282/Beingsevak/images/priyank-shah.webp' },
   { name: 'Shweta Shah', role: 'President', image: 'https://res.cloudinary.com/dtd7q0yi/image/upload/f_auto,q_auto/v1797246306/Beingsevak/images/swethashah.webp' },
-  { name: '', role: 'Treasurer', image: '' },
+  { name: 'Vaishali Sawant', role: 'Treasurer', image: 'https://res.cloudinary.com/dtd7q0yi/image/upload/f_auto,q_auto/v1797246316/Beingsevak/images/vaishalisawant.webp' },
 ];
 
 const CORE_TEAM = [
   { name: 'Mahendra Pal', image: 'https://res.cloudinary.com/dtd7q0yi/image/upload/f_auto,q_auto/v1797246163/Beingsevak/images/Mahendrapal.webp' },
   { name: 'Ashutosh Pawar', image: 'https://res.cloudinary.com/dtd7q0yi/image/upload/f_auto,q_auto/v1797246086/Beingsevak/images/ashutoshpawar.webp' },
-  { name: 'Vaishali Sawant', image: 'https://res.cloudinary.com/dtd7q0yi/image/upload/f_auto,q_auto/v1797246316/Beingsevak/images/vaishalisawant.webp' },
   { name: 'Sakshi Singh', image: 'https://res.cloudinary.com/dtd7q0yi/image/upload/f_auto,q_auto/v1797246291/Beingsevak/images/SakshiSingh.webp' },
   { name: 'Jatin Nirmal', image: 'https://res.cloudinary.com/dtd7q0yi/image/upload/f_auto,q_auto/v1797246155/Beingsevak/images/jatinnirmal.webp' },
   { name: 'Mahima Redkar', image: 'https://res.cloudinary.com/dtd7q0yi/image/upload/f_auto,q_auto/v1797246314/Beingsevak/images/v1.webp' },
@@ -218,7 +217,7 @@ const Management = () => {
         .mgt-founder-body p + p{padding-top:16px;border-top:1px solid #e8f0f5}
 
         /* ---------- TEAM ---------- */
-        .mgt-team{padding:clamp(28px,3.5vw,48px) 20px clamp(56px,7vw,96px);background:linear-gradient(180deg,#f5fafd 0%,#ffffff 100%)}
+        .mgt-team{padding:clamp(28px,3.5vw,48px) 20px clamp(28px,3.5vw,44px);background:linear-gradient(180deg,#f5fafd 0%,#ffffff 100%)}
         .mgt-team-inner{max-width:1180px;margin:0 auto}
         .mgt-lead-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:980px;margin:0 auto}
         .mgt-lead-card{position:relative;overflow:hidden;border-radius:24px;aspect-ratio:4 / 4.6;background:#eaf4f9;box-shadow:0 24px 48px -34px rgba(3,22,62,.55);transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s ease}
@@ -237,15 +236,15 @@ const Management = () => {
         .mgt-core-label{display:flex;align-items:center;gap:16px;max-width:1040px;margin:48px auto 22px}
         .mgt-core-label::before,.mgt-core-label::after{content:'';height:1px;flex:1;background:linear-gradient(90deg,transparent,#dbe8f0,transparent)}
         .mgt-core-label span{font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#82919f;white-space:nowrap}
-        .mgt-core-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1040px;margin:0 auto}
-        .mgt-core{display:flex;align-items:center;gap:16px;padding:16px 20px;border:1px solid #e6eef4;border-radius:18px;background:#fff;box-shadow:0 14px 30px -30px rgba(3,22,62,.55);transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+        .mgt-core-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;max-width:1040px;margin:0 auto}
+        .mgt-core{flex:0 0 calc((100% - 32px) / 3);min-width:0;display:flex;align-items:center;gap:16px;padding:16px 20px;border:1px solid #e6eef4;border-radius:18px;background:#fff;box-shadow:0 14px 30px -30px rgba(3,22,62,.55);transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
         .mgt-core:hover{transform:translateY(-3px);border-color:rgba(0,163,218,.4);box-shadow:0 22px 40px -30px rgba(3,22,62,.5)}
         .mgt-core img{flex:0 0 72px;width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:top center;background:#eaf4f9;border:2px solid rgba(0,163,218,.22)}
         .mgt-core h3{font-family:'Montserrat',sans-serif;font-size:17px;font-weight:700;line-height:1.3;color:#03163e}
         .mgt-core p{margin-top:4px;font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#8a99a7}
 
         /* ---------- VALUES ---------- */
-        .mgt-values{padding:clamp(56px,7vw,96px) 20px;background:#fff}
+        .mgt-values{padding:clamp(28px,3.5vw,44px) 20px;background:#fff}
         .mgt-values-inner{max-width:1180px;margin:0 auto}
         .mgt-values-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
         .mgt-value{position:relative;overflow:hidden;padding:28px 24px;border:1px solid #e8f0f5;border-radius:20px;background:#f8fbfd;transition:transform .35s ease,box-shadow .35s ease,background .35s ease}
@@ -257,7 +256,7 @@ const Management = () => {
         .mgt-value p{font-size:13.5px;line-height:1.7;color:#5f7183}
 
         /* ---------- TESTIMONIALS ---------- */
-        .mgt-quotes{padding:clamp(56px,7vw,96px) 20px;background:linear-gradient(180deg,#ffffff 0%,#f4fafd 100%)}
+        .mgt-quotes{padding:clamp(28px,3.5vw,44px) 20px clamp(56px,7vw,96px);background:linear-gradient(180deg,#ffffff 0%,#f4fafd 100%)}
         .mgt-quotes-inner{max-width:1180px;margin:0 auto}
         .mgt-quotes-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
         .mgt-quote{display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:28px;border:1px solid #e6eef4;border-radius:22px;background:#fff;box-shadow:0 20px 44px -38px rgba(3,22,62,.55);transition:transform .35s ease,box-shadow .35s ease}
@@ -271,7 +270,7 @@ const Management = () => {
         /* ---------- RESPONSIVE ---------- */
         @media (max-width:1024px){
           .mgt-founder-inner{grid-template-columns:minmax(0,1fr)}
-          .mgt-core-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+          .mgt-core{flex-basis:calc((100% - 16px) / 2)}
           .mgt-values-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
           .mgt-quotes-grid{grid-template-columns:1fr;max-width:640px;margin:0 auto}
         }
@@ -297,7 +296,8 @@ const Management = () => {
         @media (max-width:560px){
           .mgt-hero{padding:64px 18px 54px}
           .mgt-hero-desc{font-size:14.5px}
-          .mgt-core-grid{grid-template-columns:1fr;max-width:520px}
+          .mgt-core-grid{max-width:520px}
+          .mgt-core{flex-basis:100%}
           .mgt-values-grid{grid-template-columns:1fr}
           .mgt-quote{padding:24px}
         }
